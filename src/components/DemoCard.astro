@@ -1,0 +1,23 @@
+---
+// A thumbnail that links to a video of the Demos page.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { DemoVideo } from '../data/videos';
+import { url } from '../lib/url';
+
+interface Props {
+  video: DemoVideo;
+}
+
+const { video } = Astro.props;
+const posters = import.meta.glob<ImageMetadata>('../assets/posters/*.jpg', { eager: true, import: 'default' });
+---
+
+<a class="demo-card" href={url(`demos/#${video.slug}`)}>
+  <div class="demo-thumb">
+    <Image src={posters[`../assets/posters/${video.slug}.jpg`]} alt="" width={640} />
+    <span class="time">{video.duration}</span>
+  </div>
+  <h3>{video.title}</h3>
+  <p>{video.system}</p>
+</a>

@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const year = site.released.slice(0, 4);
+const bibtex = `@software{molpylot,
+  author  = {Motta, Stefano},
+  title   = {Molpylot: a molecular-modeling suite with a native MCP server},
+  version = {${site.version}},
+  year    = {${year}},
+  url     = {${site.github}}
+}`;
+---
+
+<Base title="Paper and citation" description="The paper on Molpylot and how to cite the software.">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Paper</p>
+      <h1>Paper and citation</h1>
+      <p class="lead">The article that describes Molpylot and validates it, and how to cite the software in your work.</p>
+    </div>
+  </div>
+
+  <div class="wrap page-body">
+    <div class="grid grid-2">
+      <div class="card">
+        <span class="badge">{site.preprintUrl ? 'Preprint' : 'Preprint in preparation'}</span>
+        <h3 style="margin-top:1rem;font-size:1.3rem">{site.paperTitle}</h3>
+        <p>
+          The paper presents the design of Molpylot (one catalog of tools shared by the scientist and the language
+          model, physical checks, undo and provenance) and its validation on simulations of soluble proteins,
+          metalloproteins and membrane receptors.
+        </p>
+        <p style="margin-top:1.2rem">
+          {site.preprintUrl ? (
+            <a class="btn btn-primary btn-small" href={site.preprintUrl}>Read the preprint</a>
+          ) : (
+            <span class="btn btn-small" aria-disabled="true">Link available soon</span>
+          )}
+        </p>
+      </div>
+      <div class="card">
+        <span class="badge">Software</span>
+        <h3 style="margin-top:1rem;font-size:1.3rem">Cite Molpylot</h3>
+        <p>
+          Until the paper is out, cite the software and the version you used. Molpylot also writes a Materials and
+          Methods text, with the references of the methods it ran, in the folder of every calculation.
+        </p>
+        <p style="margin-top:1.2rem;font-size:0.98rem">
+          {site.author}. <em>Molpylot: a molecular-modeling suite with a native MCP server</em>, version
+          {site.version} ({year}). {site.affiliation}.
+        </p>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:2.5rem">
+      <h2>BibTeX</h2>
+      <pre><code>{bibtex}</code></pre>
+      <h2>The methods behind the tools</h2>
+      <p>
+        Molpylot runs published methods: force fields, charge models, sampling algorithms and analysis techniques.
+        Please cite them too. The <code>MATERIALS_AND_METHODS.md</code> and <code>references.bib</code> files that
+        Molpylot writes next to each calculation list the ones your work used. See the
+        <a href={url('features/#md')}>molecular dynamics features</a>.
+      </p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,57 @@
+---
+// One demo video. With a YouTube id it shows the poster and loads the YouTube player
+// (privacy-enhanced domain) only after a click; without one it plays the local file.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { DemoVideo } from '../data/videos';
+import { url } from '../lib/url';
+
+interface Props {
+  video: DemoVideo;
+  caption?: boolean;
+}
+
+const { video, caption = false } = Astro.props;
+const posters = import.meta.glob<ImageMetadata>('../assets/posters/*.jpg', { eager: true, import: 'default' });
+const poster = await getImage({ src: posters[`../assets/posters/${video.slug}.jpg`], width: 1280, format: 'webp' });
+---
+
+<figure style="margin:0">
+  <div class="demo-frame">
+    {video.youtube ? (
+      <>
+        <img src={poster.src} alt="" loading="lazy" />
+        <button class="demo-play" type="button" data-youtube={video.youtube} aria-label={`Play: ${video.title}`}>
+          <span>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>
+          </span>
+        </button>
+      </>
+    ) : (
+      <video controls playsinline preload="none" poster={poster.src} aria-label={video.title}>
+        <source src={url(`videos/${video.file}`)} type="video/mp4" />
+      </video>
+    )}
+  </div>
+  {caption && (
+    <figcaption class="demo-caption">
+      <span><strong>{video.title}</strong> · {video.system}</span>
+      <span>{video.duration}</span>
+    </figcaption>
+  )}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.demo-play[data-youtube]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const frame = button.parentElement;
+      if (!frame) return;
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${button.dataset.youtube}?autoplay=1&rel=0`;
+      player.title = button.getAttribute('aria-label') ?? 'Video';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      frame.replaceChildren(player);
+    });
+  });
+</script>

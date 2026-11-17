@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { agentPoints, areas } from '../data/features';
+import { videos } from '../data/videos';
+import { url } from '../lib/url';
+
+const demoTitle = (slug: string) => videos.find((video) => video.slug === slug)?.title;
+---
+
+<Base title="Features" description="What Molpylot does, area by area: preparation, parameters, membranes, molecular dynamics, free energies, docking, analysis and figures.">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Features</p>
+      <h1>Everything a simulation project needs</h1>
+      <p class="lead">
+        One catalog of tools, the same in the menus, in Python and for a language model. Here is what it covers.
+      </p>
+      <nav class="area-nav" aria-label="Feature areas">
+        {areas.map((area) => <a href={`#${area.id}`}>{area.title}</a>)}
+        <a href="#agents">For AI agents</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap page-body" style="padding-bottom:0">
+    {areas.map((area, index) => (
+      <article class="area" id={area.id}>
+        <div>
+          <span class="num">{String(index + 1).padStart(2, '0')}</span>
+          <h2>{area.title}</h2>
+          <p class="lead">{area.lead}</p>
+          {area.demo && (
+            <a class="watch" href={url(`demos/#${area.demo}`)}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>
+              Watch: {demoTitle(area.demo)}
+            </a>
+          )}
+        </div>
+        <ul class="ticks">
+          {area.points.map((point) => <li>{point}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+
+  <section class="section-night" id="agents" style="margin-top:2rem">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">For AI agents</p>
+        <h2>A language model as a colleague, not a script generator</h2>
+        <p class="lead">
+          Agents that write their own simulation scripts produce results nobody can check. In Molpylot an agent is
+          restricted to the tools a scientist uses, each one a validated protocol.
+        </p>
+      </div>
+      <div class="ways">
+        {agentPoints.map((point) => (
+          <div class="way">
+            <h3 style="margin-top:0">{point.title}</h3>
+            <p>{point.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

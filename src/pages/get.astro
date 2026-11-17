@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const platforms = [
+  { name: 'Windows', text: 'A native Windows program. It also runs inside WSL (Ubuntu).' },
+  { name: 'Linux', text: 'Desktops and workstations, and clusters without a display for the long calculations.' },
+  { name: 'macOS', text: 'Apple Silicon Macs.' },
+];
+---
+
+<Base title="Get Molpylot" description="How to get Molpylot: platforms, release status and license.">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Get Molpylot</p>
+      <h1>Get Molpylot</h1>
+      <p class="lead">
+        Free for academic and noncommercial use, on Windows, Linux and macOS. The current version is {site.version}.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap page-body">
+    <p class="notice">
+      <strong>The public release is version 1.0.</strong> Molpylot is in beta with a group of collaborating
+      laboratories. Version 1.0 will be published here, with one package per platform that needs no other
+      installation.
+    </p>
+
+    <div class="platforms" style="margin-top:2rem">
+      {platforms.map((item) => (
+        <div class="card">
+          <h3>{item.name}</h3>
+          <p>{item.text}</p>
+          <p style="margin-top:1.2rem">
+            {site.downloadsUrl ? (
+              <a class="btn btn-primary btn-small" href={site.downloadsUrl}>Download</a>
+            ) : (
+              <span class="btn btn-small" aria-disabled="true">Coming with 1.0</span>
+            )}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <div class="prose" style="margin-top:3rem">
+      <h2>What you need</h2>
+      <ul>
+        <li>A 64-bit computer with Windows, Linux or macOS (Apple Silicon).</li>
+        <li>An NVIDIA graphics card speeds up the simulations and the quantum-chemistry steps; it is not required to prepare systems, analyze trajectories or make figures.</li>
+        <li>A few GB of disk space. Optional components (AmberTools, OpenFE, GPU quantum chemistry) are added from <strong>Help → Components…</strong> when you need them.</li>
+      </ul>
+
+      <h2>Using Molpylot with an AI agent</h2>
+      <p>
+        Molpylot includes its MCP server. Start it from the Preferences of the program to let an agent work on the
+        session you see, or run <code>molpylot-mcp</code> for a session without a window. Any client that speaks the
+        Model Context Protocol can connect.
+      </p>
+      <pre><code><span class="c"># the desktop application</span>
+molpylot-gui
+
+<span class="c"># the server for language models, without a window</span>
+molpylot-mcp</code></pre>
+
+      <h2 id="license">License</h2>
+      <p>
+        Molpylot is free for noncommercial use under the PolyForm Strict License 1.0.0: personal use, and use by
+        universities, public research organizations, charities and government institutions, whatever the source of
+        their funding.
+      </p>
+      <p>Three additional permissions say what else is allowed:</p>
+      <ul>
+        <li>modifying the software for your own or your organization's internal use;</li>
+        <li>running it, companies included, to peer review a scientific work or to reproduce published results obtained with it;</li>
+        <li>sharing the scripts and input files you write for Molpylot and the files it produces.</li>
+      </ul>
+      <p>
+        The software and modified versions of it may not be distributed. Commercial use needs a separate written
+        agreement. The license file that comes with the program is the text that counts.
+      </p>
+      <p>
+        The open-source libraries and engines Molpylot uses keep their own licenses, listed in the program's
+        third-party notices. See also <a href={url('paper/')}>how to cite Molpylot</a>.
+      </p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Demo from '../components/Demo.astro';
+import { videos } from '../data/videos';
+---
+
+<Base title="Demos" description="Short videos of Molpylot at work: membrane systems, docking, ligand and metal-site parameters, free energies, metadynamics and QSAR.">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Demos</p>
+      <h1>Molpylot at work</h1>
+      <p class="lead">
+        {videos.length} workflows, about a minute each. Every video is one recording of the real application; waits
+        are shown as time-lapses.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap page-body">
+    {videos.map((video) => (
+      <article class="demo-row" id={video.slug}>
+        <Demo video={video} />
+        <div>
+          <span class="meta">{video.system} · {video.duration}</span>
+          <h2>{video.title}</h2>
+          <p class="summary">{video.summary}</p>
+          <ol class="steps">
+            {video.steps.map((step) => <li>{step}</li>)}
+          </ol>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

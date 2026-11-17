@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.claude/
+npm-debug.log*
+
+# The demo videos are published on YouTube. Local copies, used only to preview the site
+# before the upload, stay out of the repository (see src/data/videos.ts).
+public/videos/*.mp4
+public/videos/*.webm

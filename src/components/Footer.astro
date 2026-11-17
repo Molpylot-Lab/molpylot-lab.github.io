@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-mark.png';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href={url('')}>
+          <Image src={logo} alt="" width={92} />
+          <span>{site.name}</span>
+        </a>
+        <p>
+          A molecular-modeling suite where a scientist and a language model work on the same live session, through
+          the same tools.
+        </p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href={url('features/')}>Features</a></li>
+          <li><a href={url('demos/')}>Demos</a></li>
+          <li><a href={url('tutorials/')}>Tutorials</a></li>
+          <li><a href={url('paper/')}>Paper and citation</a></li>
+          <li><a href={url('get/')}>Get Molpylot</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href={site.github}>GitHub</a></li>
+          <li><a href={url('get/#license')}>License</a></li>
+          <li><a href="https://www.unimib.it/">University of Milano-Bicocca</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">
+      Copyright © {year} {site.copyright}. Created and developed by Dr. {site.author}. Molpylot is free for
+      noncommercial use under the PolyForm Strict License 1.0.0.
+    </p>
+  </div>
+</footer>

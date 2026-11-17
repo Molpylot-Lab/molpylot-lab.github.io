@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Demo from '../components/Demo.astro';
+import DemoCard from '../components/DemoCard.astro';
+import { engines, site, stats } from '../data/site';
+import { areas } from '../data/features';
+import { gallery } from '../data/gallery';
+import { videos } from '../data/videos';
+import { url } from '../lib/url';
+
+const renders = import.meta.glob<ImageMetadata>('../assets/gallery/*.png', { eager: true, import: 'default' });
+const hero = videos[0];
+const moreDemos = videos.filter((video) => ['docking', 'ligand', 'fep'].includes(video.slug));
+
+// One icon per feature area (24 px, stroke).
+const icons: Record<string, string> = {
+  preparation: 'M4 7h16M4 12h10M4 17h6M17 14l2 2 3-4',
+  parameters: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 100 8 4 4 0 000-8z',
+  membranes: 'M3 8h18M3 16h18M7 8v8M12 8v8M17 8v8',
+  md: 'M3 12h3l2-6 4 12 3-9 2 3h4',
+  sampling: 'M3 18c3 0 3-10 6-10s3 6 6 6 3-8 6-8',
+  'drug-discovery': 'M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3',
+  analysis: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  visualization: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',
+  sequences: 'M4 6h16M4 12h16M4 18h10',
+};
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Molecular modeling · human + AI</p>
+        <h1>One workspace for <span class="grad-text">scientists and AI agents</span> in molecular simulation</h1>
+        <p class="lead">
+          Molpylot prepares structures, derives parameters, runs molecular dynamics and free-energy calculations,
+          docks ligands and analyzes trajectories. You work in its window; a language model works on the same
+          session, through the same tools, under the same checks.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={url('demos/')}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>
+            Watch the demos
+          </a>
+          <a class="btn btn-ghost" href={url('get/')}>Get Molpylot</a>
+        </div>
+        <p class="hero-note">Free for academic and noncommercial use · Linux, macOS, Windows</p>
+      </div>
+      <div class="hero-media">
+        <Demo video={hero} caption />
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <dl class="stats">
+      {stats.map((item) => (
+        <div>
+          <dt class="grad-text">{item.value}</dt>
+          <dd>{item.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What it does</p>
+        <h2>From a PDB code to the figure of the paper</h2>
+        <p class="lead">
+          Every step of a simulation project lives in one program, so nothing is lost between a preparation script,
+          a simulation engine and an analysis notebook.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {areas.map((area) => (
+          <a class="card" href={url(`features/#${area.id}`)}>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={icons[area.id]}></path>
+              </svg>
+            </div>
+            <h3>{area.title}</h3>
+            <p>{area.lead}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-night">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three ways in, one live session</h2>
+        <p class="lead">
+          The menus, the Python console and a language model all call the same catalog of tools on the same session.
+          What an agent does appears in your window, and you can take over at any step.
+        </p>
+      </div>
+      <div class="ways">
+        <div class="way">
+          <span class="tag">molpylot-gui</span>
+          <h3>Desktop application</h3>
+          <p>A 3D view, a sequence viewer, linked plots and a window for every workflow, on your own computer.</p>
+        </div>
+        <div class="way">
+          <span class="tag">molpylot-mcp</span>
+          <h3>Server for language models</h3>
+          <p>Any client that speaks the Model Context Protocol drives Molpylot, live in the window or without a display.</p>
+        </div>
+        <div class="way">
+          <span class="tag">import molpylot</span>
+          <h3>Python library</h3>
+          <p>The same functions from a script, a notebook or the console built into the interface.</p>
+        </div>
+      </div>
+      <div class="pipeline">
+        <p>Every call, whoever makes it</p>
+        <ol>
+          <li><strong>Validate</strong><span>arguments against the tool's schema</span></li>
+          <li class="check"><strong>Check inputs</strong><span>errors stop the call</span></li>
+          <li><strong>Run</strong><span>a validated protocol</span></li>
+          <li class="check"><strong>Check results</strong><span>warnings come back with a remedy</span></li>
+          <li><strong>Undo step</strong><span>one call, one step</span></li>
+          <li><strong>Record</strong><span>tool, arguments, caller</span></li>
+        </ol>
+      </div>
+      <p style="margin-top:1.8rem"><a class="btn btn-ghost btn-small" href={url('features/#agents')}>Molpylot for AI agents</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Demos</p>
+        <h2>See it work, one minute at a time</h2>
+        <p class="lead">Each video is a single recording of the real application, with nothing staged.</p>
+      </div>
+      <div class="grid grid-3">
+        {moreDemos.map((video) => <DemoCard video={video} />)}
+      </div>
+      <p style="margin-top:2rem"><a class="btn btn-ghost" href={url('demos/')}>All {videos.length} demos</a></p>
+    </div>
+  </section>
+
+  <section class="section-tint">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Gallery</p>
+        <h2>Soluble proteins, metalloproteins, membranes</h2>
+        <p class="lead">
+          Systems prepared and simulated with Molpylot, drawn with its own 3D view: enzymes with their cofactors,
+          zinc and iron sites, a protein–DNA complex, bilayers and membrane receptors.
+        </p>
+      </div>
+      <div class="gallery">
+        {gallery.map((item) => (
+          <figure>
+            <Image src={renders[`../assets/gallery/gallery_${item.file}.png`]} alt={item.name} width={320} />
+            <figcaption>{item.name}<small>{item.note}</small></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Foundations</p>
+        <h2>Built on open-source engines</h2>
+        <p class="lead">
+          Molpylot does not reinvent the science. It runs established, peer-reviewed engines and force fields, and
+          writes the Materials and Methods of every calculation with their references.
+        </p>
+        <ul class="engines">
+          {engines.map((name) => <li>{name}</li>)}
+        </ul>
+      </div>
+      <div class="cta">
+        <div>
+          <h2>Free for academic research</h2>
+          <p>
+            Molpylot is free for personal use and for universities, public research organizations, charities and
+            government institutions. Commercial use needs a separate agreement. Version {site.version}.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={url('get/')}>Get Molpylot</a>
+          <a class="btn btn-ghost" href={url('paper/')}>Read the paper</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
