@@ -15,6 +15,8 @@ export const site = {
   affiliation: 'University of Milano-Bicocca',
   copyright: 'Università degli Studi di Milano-Bicocca',
   github: 'https://github.com/Molpylot-Lab',
+  // The one address for every question: courses, licenses, collaborations (COMMERCIAL-LICENSE.md).
+  contact: 'stefano.motta@unimib.it',
   // Set when the preprint is online; the Paper page shows "in preparation" until then.
   preprintUrl: '',
   paperTitle: 'Molpylot: a shared workspace for human–AI collaboration in molecular simulation',

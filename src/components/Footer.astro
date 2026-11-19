@@ -39,6 +39,13 @@ const year = new Date().getFullYear();
           <li><a href="https://www.unimib.it/">University of Milano-Bicocca</a></li>
         </ul>
       </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href={`mailto:${site.contact}`}>{site.contact}</a></li>
+        </ul>
+        <p class="footer-note">Questions, courses, licenses and collaborations.</p>
+      </div>
     </div>
     <p class="legal">
       Copyright © {year} {site.copyright}. Created and developed by Dr. {site.author}. Molpylot is free for

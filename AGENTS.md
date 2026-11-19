@@ -24,12 +24,13 @@ The audience is computational chemists and structural biologists who have never 
 - The license summary on the Get page follows the `README.md` of the Molpylot repository word for word
   in substance. The `LICENSE` file of the program is the text that counts: do not paraphrase it further.
 - Plain style: short sentences, no superlatives, no marketing adjectives the program cannot prove.
+- One contact address for every question: `contact` in `site.ts`. Do not add another one.
 
 ## Where things are
 
 | What | Where |
 |---|---|
-| Version, links, headline numbers, engines | `src/data/site.ts` |
+| Version, links, contact address, headline numbers, engines | `src/data/site.ts` |
 | Feature areas (home cards and Features page) | `src/data/features.ts` |
 | Demo videos: titles, steps, YouTube ids | `src/data/videos.ts` |
 | Gallery of systems | `src/data/gallery.ts`, images in `src/assets/gallery/` |
@@ -40,6 +41,8 @@ The audience is computational chemists and structural biologists who have never 
 | All the styling (design tokens at the top) | `src/styles/global.css` |
 
 Text that appears in more than one place lives in `src/data/`: change it there, not in the pages.
+In `.astro` files a line break between a word and an inline element (`<a>`, `<code>`, `<strong>`) is dropped:
+write `See the <a ...>` on one line, never `See the` at the end of one line and `<a ...>` at the start of the next.
 Internal links and public files go through `url()` of `src/lib/url.ts`.
 
 ## Videos

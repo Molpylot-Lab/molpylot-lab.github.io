@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Demo from '../components/Demo.astro';
+import { site } from '../data/site';
 import { aiPoints, formats, loop, reasons, tracks } from '../data/teaching';
 import { tutorial, tutorials } from '../data/tutorials';
 import { videos } from '../data/videos';
@@ -208,6 +209,10 @@ const hours = (minutes: number) => {
           <p>
             Each demo is one recording of the real application, about a minute long: a fair picture of what students
             will see on their screens.
+          </p>
+          <p>
+            Planning a course, or already teaching with Molpylot?
+            Write to <a href={`mailto:${site.contact}`}>{site.contact}</a>.
           </p>
         </div>
         <div class="hero-actions">
