@@ -118,7 +118,7 @@ export const areas: FeatureArea[] = [
       'Labels, distance, angle and dihedral measurements, interaction dashes',
       'A publication look with outlines, and images at any resolution',
       'Movies of trajectories and of camera paths, as MP4 or WebM',
-      'The whole session in one project file; forty steps of undo',
+      'The whole session in one project file',
     ],
   },
   {
@@ -158,7 +158,7 @@ export const agentPoints = [
     text: 'An agent can prepare a window of the interface and leave the start button to the scientist.',
   },
   {
-    title: 'Everything can be undone',
-    text: 'One tool call is one undo step, whoever made it. A call that fails changes nothing.',
+    title: 'Only the folders you allow',
+    text: 'An agent reads and writes files only in the folders the scientist allows, and no tool runs code written by the model.',
   },
 ];

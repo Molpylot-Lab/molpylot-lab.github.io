@@ -24,6 +24,7 @@ The audience is computational chemists and structural biologists who have never 
 - The license summary on the Get page follows the `README.md` of the Molpylot repository word for word
   in substance. The `LICENSE` file of the program is the text that counts: do not paraphrase it further.
 - Plain style: short sentences, no superlatives, no marketing adjectives the program cannot prove.
+- Undo is not a feature to point out: nearly every program has one. Do not list it among what Molpylot offers.
 - One contact address for every question: `contact` in `site.ts`. Do not add another one.
 
 ## Where things are

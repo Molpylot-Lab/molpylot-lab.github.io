@@ -1,6 +1,6 @@
 // The Teaching page. Every statement traces to the Molpylot repository:
 // the tutorials and their data (manual t00), physical checks (manual 18-settings),
-// undo (manual 00-welcome), the Python console and the record of who asked for a
+// the Python console and the record of who asked for a
 // calculation (manual 17-databases-and-mcp, 01-projects-and-files), the license (LICENSE).
 // The tracks and formats are suggestions built from those tutorials, not courses that exist.
 
@@ -26,9 +26,9 @@ export const reasons = [
     text: 'Physical checks run before and after every step. A finding says what is wrong, how serious it is and which tool fixes it; an error stops the step before it gives a meaningless result.',
   },
   {
-    icon: 'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',
-    title: 'Freedom to try',
-    text: 'Every action is one step of undo, forty steps deep. Students change a protonation state, a force field or a selection, look at what changes, and go back.',
+    icon: 'M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z',
+    title: 'Systems from research',
+    text: 'The tutorials work on real cases: KRAS G12C with its covalent inhibitor, HIV-1 protease with indinavir, the zinc site of carbonic anhydrase II, a receptor in a membrane, 16 inhibitors of the kinase TYK2.',
   },
   {
     icon: 'M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14',
@@ -48,7 +48,7 @@ export const loop = [
   },
   {
     title: 'Check',
-    text: 'Findings come with a code, a level and a remedy. Any step can be undone and tried again.',
+    text: 'Physical checks run before and after each step; a finding comes with a code, a level and a remedy.',
   },
   {
     title: 'Report',
@@ -113,8 +113,8 @@ export const aiPoints = [
     text: 'The agent answers how and why questions from Molpylot’s own documentation, the reference of every tool and the workflow guides.',
   },
   {
-    title: 'Undo it and do it by hand',
-    text: 'Each step of an agent is a step of undo like the student’s own: undo it, then repeat it from the menus.',
+    title: 'Prepared, not started',
+    text: 'An agent can fill in a window of the interface and leave the start button to the student, who reads every setting first.',
   },
   {
     title: 'Know who did what',
@@ -126,6 +126,6 @@ export const aiPoints = [
   },
   {
     title: 'Learned in 40 minutes',
-    text: 'The thirteenth tutorial connects a client, has an agent analyze three replicas, reads the record and undoes a step.',
+    text: 'The thirteenth tutorial connects a client, has an agent analyze three replicas and reads the record of what it did.',
   },
 ];
