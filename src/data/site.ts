@@ -34,6 +34,7 @@ export const nav = [
   { href: 'features/', label: 'Features' },
   { href: 'demos/', label: 'Demos' },
   { href: 'tutorials/', label: 'Tutorials' },
+  { href: 'teaching/', label: 'Teaching' },
   { href: 'paper/', label: 'Paper' },
 ];
 

@@ -23,15 +23,19 @@ import { url } from '../lib/url';
       main workflows.
     </p>
     <div class="grid grid-2" style="margin-top:2rem">
-      {tutorials.map((item, index) => (
+      {tutorials.map((item) => (
         <div class="card tutorial">
-          <span class="n">{String(index).padStart(2, '0')}</span>
+          <span class="n">{String(item.n).padStart(2, '0')}</span>
           <div>
             <h3>{item.href ? <a href={url(item.href)}>{item.title}</a> : item.title}</h3>
             <p>{item.text}</p>
+            <p class="tutorial-meta">{item.minutes ? `${item.minutes} min · ` : ''}{item.needs}</p>
           </div>
         </div>
       ))}
     </div>
+    <p style="margin-top:2rem">
+      Teaching a course? <a href={url('teaching/')}>See how the tutorials fit a syllabus</a>.
+    </p>
   </div>
 </Base>

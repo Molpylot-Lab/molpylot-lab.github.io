@@ -33,7 +33,8 @@ The audience is computational chemists and structural biologists who have never 
 | Feature areas (home cards and Features page) | `src/data/features.ts` |
 | Demo videos: titles, steps, YouTube ids | `src/data/videos.ts` |
 | Gallery of systems | `src/data/gallery.ts`, images in `src/assets/gallery/` |
-| Tutorials list | `src/data/tutorials.ts` |
+| Tutorials list, with times and needs from the manual | `src/data/tutorials.ts` |
+| Teaching page: reasons, learning loop, course tracks, formats, AI points | `src/data/teaching.ts` |
 | Pages | `src/pages/*.astro` |
 | Header, footer, video player | `src/components/` |
 | All the styling (design tokens at the top) | `src/styles/global.css` |
