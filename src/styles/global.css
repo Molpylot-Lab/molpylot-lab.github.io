@@ -405,6 +405,26 @@ a.card .more { display: inline-block; margin-top: 0.9rem; font-size: 0.9rem; fon
 }
 @media (max-width: 520px) { .loop { grid-template-columns: 1fr; } }
 
+/* learn by doing, then delegate */
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; counter-reset: stage; }
+.stages li { position: relative; padding: 1.6rem 1.5rem 1.8rem; border-radius: var(--radius); background: var(--night-2); border: 1px solid rgb(255 255 255 / 9%); counter-increment: stage; }
+.stages li::before { content: counter(stage, decimal-leading-zero); display: block; font-family: var(--font-mono); font-size: 0.76rem; color: #6fd6f0; margin-bottom: 0.7rem; }
+.stages li:not(:last-child)::after { content: ''; position: absolute; top: 50%; right: -1.3rem; width: 1rem; height: 2px; background: var(--grad); z-index: 1; }
+.stage-who { display: inline-flex; padding: 0.22rem 0.7rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.02em; color: #6fd6f0; background: rgb(111 214 240 / 10%); border: 1px solid rgb(111 214 240 / 28%); }
+.stages h3 { margin-top: 0.95rem; font-size: 1.35rem; color: #fff; }
+.stages p { margin-top: 0.6rem; color: var(--on-night-muted); font-size: 0.98rem; }
+.stages-label { margin-top: 2.6rem; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-night-muted); }
+.guards { margin-top: 1rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.guards .way { padding: 1.3rem 1.3rem 1.4rem; }
+.guards .way h3 { font-size: 1.05rem; }
+.guards .way p { font-size: 0.93rem; }
+@media (max-width: 960px) {
+  .stages { grid-template-columns: 1fr; gap: 1.1rem; }
+  .stages li:not(:last-child)::after { top: auto; bottom: -0.85rem; right: auto; left: 2rem; width: 2px; height: 0.6rem; }
+  .guards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) { .guards { grid-template-columns: 1fr; } }
+
 .tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .track { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
 .track:last-child:nth-child(odd) { grid-column: 1 / -1; }

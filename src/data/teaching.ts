@@ -1,8 +1,9 @@
 // The Teaching page. Every statement traces to the Molpylot repository:
 // the tutorials and their data (manual t00), physical checks (manual 18-settings),
 // the Python console and the record of who asked for a
-// calculation (manual 17-databases-and-mcp, 01-projects-and-files), the license (LICENSE).
-// The tracks and formats are suggestions built from those tutorials, not courses that exist.
+// calculation (manual 17-databases-and-mcp, 01-projects-and-files), the agent's tools,
+// windows and folders (docs/reference/mcp-server.md), the license (LICENSE).
+// The tracks, formats and stages are suggestions built from those facts, not courses that exist.
 
 export const reasons = [
   {
@@ -32,8 +33,8 @@ export const reasons = [
   },
   {
     icon: 'M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14',
-    title: 'From clicks to code',
-    text: 'Every tool of the menus is a Python function in the console built into the window, checked the same way. A course can move from the menus to scripts without changing program.',
+    title: 'Code only when the course wants it',
+    text: 'Nothing needs a script. For a course in scientific computing, every tool of the menus is also a Python function in the console built into the window, checked the same way.',
   },
 ];
 
@@ -103,18 +104,30 @@ export const formats = [
   },
 ];
 
-export const aiPoints = [
+// Learn by doing, then delegate: the three stages of the Teaching page.
+export const stages = [
   {
-    title: 'Watch it work',
-    text: 'An agent connected through the MCP server acts in the student’s own window: every step appears as it happens.',
+    who: 'Student works',
+    title: 'Learn by doing',
+    text: 'Students prepare, simulate and analyze through the windows, and make the choices of a real study: which protonation states, which force field, how long a run, which analysis. The manual inside the program (F1) explains each one.',
   },
   {
-    title: 'Ask why',
-    text: 'The agent answers how and why questions from Molpylot’s own documentation, the reference of every tool and the workflow guides.',
+    who: 'Agent works, student watches',
+    title: 'Watch an agent do it',
+    text: 'An AI agent connected to the same session repeats a step the student already knows. It works in the student’s window with the tools of the menus, each step appears as it happens, and the student can ask why: the agent answers from Molpylot’s documentation.',
   },
   {
-    title: 'Prepared, not started',
-    text: 'An agent can fill in a window of the interface and leave the start button to the student, who reads every setting first.',
+    who: 'Agent works, student decides',
+    title: 'Delegate what you know',
+    text: 'The student hands over the steps already mastered, such as the same analysis on every replica or a set of figures, and keeps the decisions. An agent can also fill in a window and leave the start button to the student.',
+  },
+];
+
+// What stays true at every stage.
+export const guardrails = [
+  {
+    title: 'Only the tools of the menus',
+    text: 'Through the MCP server an agent calls the tools a student would click; no tool runs code written by the model.',
   },
   {
     title: 'Know who did what',

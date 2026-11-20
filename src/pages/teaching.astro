@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Demo from '../components/Demo.astro';
 import { site } from '../data/site';
-import { aiPoints, formats, loop, reasons, tracks } from '../data/teaching';
+import { formats, guardrails, loop, reasons, stages, tracks } from '../data/teaching';
 import { tutorial, tutorials } from '../data/tutorials';
 import { videos } from '../data/videos';
 import { url } from '../lib/url';
@@ -18,15 +18,16 @@ const hours = (minutes: number) => {
 };
 ---
 
-<Base title="Teaching" description="Molpylot in the classroom: molecular modeling taught on the tools of research, with ready-made simulations, physical checks and a record of every calculation.">
+<Base title="Teaching" description="Molpylot in the classroom: no scripts and no commands to learn, so students learn molecular modeling by doing it, then delegate to an AI agent what they have learned.">
   <section class="hero teach-hero">
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow">Teaching</p>
         <h1>Teach molecular modeling on the <span class="grad-text">tools of research</span></h1>
         <p class="lead">
-          Students learn how a simulation project works (structure, parameters, dynamics, analysis, report) in one
-          program where every step can be seen and checked, instead of learning the syntax of a chain of programs.
+          No scripts and no commands to learn: students learn molecular simulation by doing it, from the structure to
+          the report, in one program where every step can be seen and checked. Once they know a step, they can
+          delegate it to an AI agent.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#tracks">Plan a course</a>
@@ -40,7 +41,39 @@ const hours = (minutes: number) => {
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section class="section-night" id="learn">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Learn by doing, then delegate</p>
+        <h2>First the science, then the agent</h2>
+        <p class="lead">
+          Every step of Molpylot is a window with the choices of a real study, so students start on the first day and
+          spend the lesson on the science, not on a programming language. Only when they have learned a step do they
+          begin, gradually, to hand it to an AI agent.
+        </p>
+      </div>
+      <ol class="stages">
+        {stages.map((stage) => (
+          <li>
+            <span class="stage-who">{stage.who}</span>
+            <h3>{stage.title}</h3>
+            <p>{stage.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="stages-label">At every stage</p>
+      <div class="guards">
+        {guardrails.map((point) => (
+          <div class="way">
+            <h3 style="margin-top:0">{point.title}</h3>
+            <p>{point.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">In the classroom</p>
@@ -142,27 +175,6 @@ const hours = (minutes: number) => {
             <span class="badge">{item.span}</span>
             <h3 style="margin-top:0.9rem">{item.label}</h3>
             <p>{item.text}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section-night">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">AI in the classroom</p>
-        <h2>An agent the student can watch and question</h2>
-        <p class="lead">
-          Language models are already in students’ hands. In Molpylot an agent cannot hide its work in a script: it
-          uses the tools of the window, in the window, and leaves a record.
-        </p>
-      </div>
-      <div class="ways">
-        {aiPoints.map((point) => (
-          <div class="way">
-            <h3 style="margin-top:0">{point.title}</h3>
-            <p>{point.text}</p>
           </div>
         ))}
       </div>
