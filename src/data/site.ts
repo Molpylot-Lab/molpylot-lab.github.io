@@ -14,6 +14,8 @@ export const site = {
   author: 'Stefano Motta',
   affiliation: 'University of Milano-Bicocca',
   copyright: 'Università degli Studi di Milano-Bicocca',
+  // First year of the copyright notice: the footer shows "2026", then "2026–<year of the build>".
+  copyrightSince: 2026,
   github: 'https://github.com/Molpylot-Lab',
   // The one address for every question: courses, licenses, collaborations (COMMERCIAL-LICENSE.md).
   contact: 'stefano.motta@unimib.it',

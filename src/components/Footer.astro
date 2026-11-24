@@ -4,7 +4,9 @@ import logo from '../assets/brand/logo-mark.png';
 import { site } from '../data/site';
 import { url } from '../lib/url';
 
+// The copyright years: the first one, then a range up to the year of the build ("2026–2027").
 const year = new Date().getFullYear();
+const years = year > site.copyrightSince ? `${site.copyrightSince}–${year}` : `${site.copyrightSince}`;
 ---
 
 <footer class="site-footer">
@@ -48,7 +50,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <p class="legal">
-      Copyright © {year} {site.copyright}. Created and developed by Dr. {site.author}. Molpylot is free for
+      Copyright © {years} {site.copyright}. Created and developed by Dr. {site.author}. Molpylot is free for
       noncommercial use under the PolyForm Strict License 1.0.0.
     </p>
   </div>
