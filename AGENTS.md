@@ -27,6 +27,13 @@ The audience is computational chemists and structural biologists who have never 
 - Undo is not a feature to point out: nearly every program has one. Do not list it among what Molpylot offers.
 - One contact address for every question: `contact` in `site.ts`. Do not add another one.
 
+## The look
+
+The site keeps its own look: the palette of the logo (violet, navy, cyan), Sora headings over Inter text, dark
+sections and the mark with the name in the header. On 2026-11-25 the owner compared it, side by side, with a
+version restyled on the Molpylot Design System (commit 707aef5, reverted) and kept this one. Do not restyle the
+site without a request.
+
 ## Where things are
 
 | What | Where |
