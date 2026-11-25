@@ -1,0 +1,105 @@
+---
+// One tutorial. Its body comes from the manual (src/manual/t*.html, written by scripts/sync_manual.py);
+// the page around it is the site's: a bar to move between the tutorials, and the steps beside the text.
+import Base from '../../layouts/Base.astro';
+import manual from '../../data/manual.json';
+import { tutorial, tutorials } from '../../data/tutorials';
+import { isTutorial, pagePath, resolveLinks, tutorialNumber, tutorialSlug, withoutTitle } from '../../lib/manual';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  const pages = manual.pages.filter((page) => isTutorial(page.slug));
+  return pages.map((page, index) => ({
+    params: { slug: tutorialSlug(page.slug) },
+    props: { page, previous: pages[index - 1], next: pages[index + 1] },
+  }));
+}
+
+const bodies = import.meta.glob<string>('../../manual/t*.html', { query: '?raw', import: 'default', eager: true });
+const { page, previous, next } = Astro.props;
+const n = tutorialNumber(page.slug);
+const info = tutorial(n);
+const lessons = tutorials.filter((item) => item.n > 0).length;
+const body = withoutTitle(resolveLinks(bodies[`../../manual/${page.slug}.html`]));
+const sections = page.sections.filter((section) => section.level === 2);
+const two = (value: number) => String(value).padStart(2, '0');
+---
+
+<Base title={`${page.title} · Tutorial`} description={info.text}>
+  <nav class="tut-bar" aria-label="Tutorials">
+    <div class="wrap">
+      {previous ? (
+        <a class="step" href={url(pagePath(previous.slug))}><span aria-hidden="true">←</span><b>{two(tutorialNumber(previous.slug))}</b><span class="name">{tutorial(tutorialNumber(previous.slug)).short}</span></a>
+      ) : <span></span>}
+      <button class="tut-toggle" type="button" aria-expanded="false" aria-controls="tut-list">
+        All tutorials
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l4 4 4-4"></path></svg>
+      </button>
+      {next ? (
+        <a class="step next" href={url(pagePath(next.slug))}><span class="name">{tutorial(tutorialNumber(next.slug)).short}</span><b>{two(tutorialNumber(next.slug))}</b><span aria-hidden="true">→</span></a>
+      ) : <span></span>}
+      <ol class="tut-list" id="tut-list">
+        {tutorials.map((item) => (
+          <li>
+            <a href={url(item.href)} aria-current={item.n === n ? 'page' : undefined}><b>{two(item.n)}</b><span>{item.short}</span>{item.minutes && <small>{item.minutes} min</small>}</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </nav>
+
+  <header class="tut-head">
+    <div class="wrap">
+      <p class="tut-kicker">{n ? `Tutorial ${n} of ${lessons}` : 'Before the tutorials'}</p>
+      <h1>{page.title}</h1>
+      <p class="lead">{info.text}</p>
+      <ul class="tut-facts">
+        {info.minutes && <li>{info.minutes} min</li>}
+        <li>{info.needs}</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="wrap tut-layout">
+    <nav class="tut-steps" aria-label="Sections of this tutorial">
+      <p>In this tutorial</p>
+      <ol>
+        {sections.map((section) => <li><a href={`#${section.anchor}`}>{section.title}</a></li>)}
+      </ol>
+    </nav>
+    <div>
+      <article class="docs-body tut-body" set:html={body} />
+      <nav class="docs-pager" aria-label="Previous and next tutorial">
+        {previous && <a href={url(pagePath(previous.slug))}><span>Previous</span><strong>{previous.title}</strong></a>}
+        {next && <a class="next" href={url(pagePath(next.slug))}><span>Next</span><strong>{next.title}</strong></a>}
+      </nav>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // The list of all the tutorials opens from its button; the step being read is marked in the list beside the text.
+  const bar = document.querySelector<HTMLElement>('.tut-bar');
+  const toggle = bar?.querySelector<HTMLButtonElement>('.tut-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = bar?.toggleAttribute('data-open');
+    toggle.setAttribute('aria-expanded', String(Boolean(open)));
+  });
+
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.tut-steps a')].map((link) => [link.hash.slice(1), link]),
+  );
+  const headings = [...document.querySelectorAll<HTMLElement>('.tut-body h2[id]')];
+  const mark = () => {
+    let current = '';
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top < 160) current = heading.id;
+    }
+    links.forEach((link, id) => {
+      if (id === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>

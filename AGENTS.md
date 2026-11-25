@@ -7,7 +7,9 @@ what is meant to be public.
 ## What the site is
 
 A showcase: what Molpylot does, demo videos, tutorials, the paper and how to get the program, and the
-documentation: the user manual of the program, with a side bar to move through it.
+documentation: the user manual of the program, with a side bar to move through it. The tutorials are apart
+from the documentation: one page each under `tutorials/`, airier than a page of the manual, with a bar to
+move between the tutorials and the steps of the tutorial beside its text.
 The audience is computational chemists and structural biologists who have never seen Molpylot.
 
 ## Rules on content
@@ -73,6 +75,8 @@ and not with a slogan. No headings such as "From X to Y" or "A that works like B
 | The preprint: link, DOI, authors | `src/data/site.ts` |
 | Documentation: the pages of the manual, its contents, its figures | `src/manual/*.html`, `src/data/manual.json`, `public/docs/images/` (written by `scripts/sync_manual.py`, never by hand) |
 | Documentation: side bar, search box, page template | `src/layouts/Docs.astro`, `src/pages/docs/` |
+| Tutorials: the list, and the page of a tutorial (bar, steps, text) | `src/pages/tutorials/index.astro`, `src/pages/tutorials/[slug].astro` |
+| Where a page of the manual is served (`docs/` or `tutorials/`) and how its links are rewritten | `src/lib/manual.ts` |
 | Pages | `src/pages/*.astro` |
 | Header, footer, video player | `src/components/` |
 | All the styling (design tokens at the top) | `src/styles/global.css` |

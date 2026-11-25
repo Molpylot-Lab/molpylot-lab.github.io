@@ -552,3 +552,72 @@ pre .c { color: #8f89bd; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* ---------- tutorials: one page each, airier than the manual ---------- */
+
+/* the bar under the header: previous, all the tutorials, next */
+.tut-bar { border-bottom: 1px solid var(--line); background: var(--surface); }
+.tut-bar .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 1rem; align-items: center; }
+.tut-bar .step { display: inline-flex; align-items: baseline; gap: 0.5rem; min-width: 0; padding: 0.95rem 0; color: var(--muted); font-size: 0.92rem; text-decoration: none; }
+.tut-bar .step:hover { color: var(--violet); }
+.tut-bar .step.next { justify-self: end; }
+.tut-bar .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tut-bar b { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; color: var(--cyan-ink); }
+.tut-toggle { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: 600 0.92rem var(--font-body); cursor: pointer; }
+.tut-toggle:hover { border-color: #cfc8ee; color: var(--violet); }
+.tut-toggle svg { transition: transform 0.15s ease; }
+.tut-bar[data-open] .tut-toggle svg { transform: rotate(180deg); }
+.tut-list { display: none; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0.3rem 0 1.4rem; }
+.tut-bar[data-open] .tut-list { display: grid; }
+.tut-list a { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: baseline; padding: 0.6rem 0.85rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 0.93rem; font-weight: 500; text-decoration: none; }
+.tut-list a:hover { border-color: #b9aeea; color: var(--violet); }
+.tut-list a[aria-current='page'] { border-color: var(--violet); background: var(--tint); color: var(--violet); }
+.tut-list small { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 400; color: var(--muted); }
+
+.tut-head { padding: clamp(2.6rem, 6vw, 4.2rem) 0 clamp(2rem, 4vw, 3rem); }
+.tut-kicker { margin-bottom: 0.7rem; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--violet); }
+.tut-kicker::before { content: ''; display: block; width: 2.7rem; height: 4px; margin-bottom: 1.1rem; background: var(--stripe); }
+.tut-head h1 { max-width: 20ch; font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
+.tut-head .lead { margin-top: 1.1rem; }
+.tut-facts { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.tut-facts li { padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-family: var(--font-mono); font-size: 0.8rem; color: var(--navy); }
+
+.tut-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+.tut-steps { position: sticky; top: calc(68px + 1.5rem); max-height: calc(100vh - 68px - 3rem); overflow-y: auto; font-size: 0.92rem; }
+.tut-steps p { margin-bottom: 0.8rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; }
+.tut-steps ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.tut-steps a { display: block; margin-left: -2px; padding: 0.42rem 0 0.42rem 1.1rem; border-left: 2px solid transparent; color: var(--muted); line-height: 1.35; text-decoration: none; }
+.tut-steps a:hover { color: var(--violet); }
+.tut-steps a[aria-current='true'] { border-left-color: var(--violet); color: var(--ink); font-weight: 600; }
+
+/* the text of a tutorial: larger, with more room between its parts than a page of the manual */
+.docs-body.tut-body { max-width: 46rem; font-size: 1.09rem; line-height: 1.75; }
+.docs-body.tut-body > :first-child { margin-top: 0; }
+.docs-body.tut-body > p:first-child { font-size: 1.2rem; line-height: 1.65; }
+.docs-body.tut-body h2 { margin-top: 4.2rem; padding-top: 0; border-top: 0; font-size: clamp(1.6rem, 2.8vw, 2rem); }
+.docs-body.tut-body h2::before { content: ''; display: block; width: 2.7rem; height: 4px; margin-bottom: 1.1rem; background: var(--stripe); }
+.docs-body.tut-body h3 { margin-top: 2.8rem; font-size: 1.28rem; }
+.docs-body.tut-body p { margin-top: 1.15rem; }
+.docs-body.tut-body ul, .docs-body.tut-body ol { margin-top: 1.15rem; padding-left: 1.5rem; }
+.docs-body.tut-body li + li { margin-top: 0.6rem; }
+/* what the reader does, step by step: numbers in a circle */
+.docs-body.tut-body > ol { list-style: none; padding-left: 0; counter-reset: act; }
+.docs-body.tut-body > ol > li { position: relative; padding-left: 2.7rem; counter-increment: act; }
+.docs-body.tut-body > ol > li::before { content: counter(act); position: absolute; left: 0; top: 0.12em; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid #d9d2f3; border-radius: 50%; background: var(--tint); color: var(--violet); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; line-height: 1; }
+.docs-body.tut-body figure { margin-top: 2.4rem; }
+.docs-body.tut-body figure img { border-radius: 12px; }
+.docs-body.tut-body figure + * { margin-top: 2.2rem; }
+.docs-body.tut-body blockquote { margin-top: 1.8rem; padding: 1rem 1.25rem; font-size: 1rem; line-height: 1.65; }
+.docs-body.tut-body table { margin-top: 1.7rem; }
+.docs-body.tut-body pre { margin-top: 1.4rem; }
+.tut-layout .docs-pager { max-width: 46rem; margin-top: 4rem; }
+
+@media (max-width: 1100px) { .tut-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .tut-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .tut-steps { position: static; max-height: none; padding: 1.1rem 1.2rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+}
+@media (max-width: 640px) {
+  .tut-bar .name { display: none; }
+  .tut-list { grid-template-columns: minmax(0, 1fr); }
+}
