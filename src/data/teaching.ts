@@ -7,26 +7,32 @@
 
 export const reasons = [
   {
+    icon: 'M4 6h16M4 12h16M4 18h16M8 6v12',
     title: 'Lab time goes to the science',
     text: 'One program from the PDB code to the figure, the same on the Windows, macOS and Linux computers of a lab. No chain of tools to install, and no file conversions between them.',
   },
   {
+    icon: 'M12 3v12M7 10l5 5 5-5M4 19h16',
     title: 'The long simulations are already run',
     text: 'The tutorials come with a data package of simulations computed with Molpylot, microseconds of them. A two-hour session analyzes five replicas of 1 µs instead of waiting days for one.',
   },
   {
+    icon: 'M3 5h18v11H3zM8 20h8M12 16v4',
     title: 'An ordinary computer is enough',
     text: 'No tutorial needs a GPU for its analyses. The short runs that students make themselves take minutes on a GPU; longer runs can go to the department’s cluster as job folders.',
   },
   {
+    icon: 'M12 3l9 16H3zM12 10v4M12 17h.01',
     title: 'Mistakes that teach',
     text: 'Physical checks run before and after every step. A finding says what is wrong, how serious it is and which tool fixes it; an error stops the step before it gives a meaningless result.',
   },
   {
+    icon: 'M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z',
     title: 'Systems from research',
     text: 'The tutorials work on real cases: KRAS G12C with its covalent inhibitor, HIV-1 protease with indinavir, the zinc site of carbonic anhydrase II, a receptor in a membrane, 16 inhibitors of the kinase TYK2.',
   },
   {
+    icon: 'M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14',
     title: 'Code only when the course wants it',
     text: 'Nothing needs a script. For a course in scientific computing, every tool of the menus is also a Python function in the console built into the window, checked the same way.',
   },

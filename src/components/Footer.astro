@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo-wordmark.png';
+import logo from '../assets/brand/logo-mark.png';
 import { site } from '../data/site';
 import { url } from '../lib/url';
 
@@ -13,8 +13,9 @@ const years = year > site.copyrightSince ? `${site.copyrightSince}–${year}` : 
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href={url('')} aria-label={`${site.name} home`}>
-          <Image src={logo} alt="" width={200} densities={[2]} />
+        <a class="brand" href={url('')}>
+          <Image src={logo} alt="" width={92} />
+          <span>{site.name}</span>
         </a>
         <p>
           A molecular-modeling suite where a scientist and a language model work on the same live session, through
