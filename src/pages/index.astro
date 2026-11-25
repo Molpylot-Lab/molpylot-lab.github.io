@@ -13,19 +13,6 @@ import { url } from '../lib/url';
 const renders = import.meta.glob<ImageMetadata>('../assets/gallery/*.png', { eager: true, import: 'default' });
 const hero = videos[0];
 const moreDemos = videos.filter((video) => ['docking', 'ligand', 'fep'].includes(video.slug));
-
-// One icon per feature area (24 px, stroke).
-const icons: Record<string, string> = {
-  preparation: 'M4 7h16M4 12h10M4 17h6M17 14l2 2 3-4',
-  parameters: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 100 8 4 4 0 000-8z',
-  membranes: 'M3 8h18M3 16h18M7 8v8M12 8v8M17 8v8',
-  md: 'M3 12h3l2-6 4 12 3-9 2 3h4',
-  sampling: 'M3 18c3 0 3-10 6-10s3 6 6 6 3-8 6-8',
-  'drug-discovery': 'M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3',
-  analysis: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
-  visualization: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',
-  sequences: 'M4 6h16M4 12h16M4 18h10',
-};
 ---
 
 <Base>
@@ -33,7 +20,7 @@ const icons: Record<string, string> = {
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow">Molecular modeling · human + AI</p>
-        <h1>One workspace for <span class="grad-text">scientists and AI agents</span> in molecular simulation</h1>
+        <h1>One workspace for scientists and AI agents in molecular simulation</h1>
         <p class="lead">
           Molpylot prepares structures, derives parameters, runs molecular dynamics and free-energy calculations,
           docks ligands and analyzes trajectories. You work in its window; a language model works on the same
@@ -58,7 +45,7 @@ const icons: Record<string, string> = {
     <dl class="stats">
       {stats.map((item) => (
         <div>
-          <dt class="grad-text">{item.value}</dt>
+          <dt>{item.value}</dt>
           <dd>{item.label}</dd>
         </div>
       ))}
@@ -78,11 +65,6 @@ const icons: Record<string, string> = {
       <div class="grid grid-3">
         {areas.map((area) => (
           <a class="card" href={url(`features/#${area.id}`)}>
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d={icons[area.id]}></path>
-              </svg>
-            </div>
             <h3>{area.title}</h3>
             <p>{area.lead}</p>
           </a>
@@ -91,7 +73,7 @@ const icons: Record<string, string> = {
     </div>
   </section>
 
-  <section class="section-night">
+  <section class="section-tint">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">How it works</p>

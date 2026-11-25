@@ -27,6 +27,25 @@ The audience is computational chemists and structural biologists who have never 
 - Undo is not a feature to point out: nearly every program has one. Do not list it among what Molpylot offers.
 - One contact address for every question: `contact` in `site.ts`. Do not add another one.
 
+## The look
+
+The site follows the Molpylot Design System, a Claude Design project of the owner; its README is the guide.
+
+- Its tokens are copied into `src/styles/tokens/` (`colors.css`, `typography.css`, `spacing.css`, `effects.css`);
+  `fonts.css` serves the same two families from the site, so a visit sends nothing to Google. A token changes in
+  the design system first, then here. `global.css` uses only these tokens: no colour, size or radius of its own.
+- Light, flat and quiet: white and zinc surfaces, 1px borders instead of shadows (a shadow only on what floats,
+  such as the phone menu), radii of 3-6px and nothing pill-shaped, no gradients, glows, glass or textures.
+- One accent, cobalt (`--accent-primary`), for primary buttons, the current page, focus and checked states. The
+  wordmark colours (violet, navy, cyan) belong to the logo image: never use them in the page.
+- Inter for all text, weights 400-600; JetBrains Mono only for code, commands and keys. Section labels are small
+  caps (`.eyebrow`, `.badge`) above a heading or a panel.
+- The logo is always the image (`src/assets/brand/logo-wordmark.png`, the full lockup) on a light ground: never set
+  in type, recoloured or cropped. On a dark ground it sits on a white tile.
+- Cards are panels: surface, 1px border, 6px radius; no icon tiles, no hover lifts or zooms.
+- The near-black viewport colour (`--surface-viewport`) only behind molecules and videos. No stock images; the
+  mascot only on a splash, an empty state or an about page, never next to data.
+
 ## Where things are
 
 | What | Where |
@@ -39,7 +58,8 @@ The audience is computational chemists and structural biologists who have never 
 | Teaching page: learn-then-delegate stages, reasons, learning loop, course tracks, formats | `src/data/teaching.ts` |
 | Pages | `src/pages/*.astro` |
 | Header, footer, video player | `src/components/` |
-| All the styling (design tokens at the top) | `src/styles/global.css` |
+| Tokens of the design system (copied from it) | `src/styles/tokens/` |
+| All the styling, on those tokens | `src/styles/global.css` |
 
 Text that appears in more than one place lives in `src/data/`: change it there, not in the pages.
 In `.astro` files a line break between a word and an inline element (`<a>`, `<code>`, `<strong>`) is dropped:

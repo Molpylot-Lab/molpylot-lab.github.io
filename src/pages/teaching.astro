@@ -19,11 +19,11 @@ const hours = (minutes: number) => {
 ---
 
 <Base title="Teaching" description="Molpylot in the classroom: no scripts and no commands to learn, so students learn molecular modeling by doing it, then delegate to an AI agent what they have learned.">
-  <section class="hero teach-hero">
+  <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow">Teaching</p>
-        <h1>Teach molecular modeling on the <span class="grad-text">tools of research</span></h1>
+        <h1>Teach molecular modeling on the tools of research</h1>
         <p class="lead">
           No scripts and no commands to learn: students learn molecular simulation by doing it, from the structure to
           the report, in one program where every step can be seen and checked. Once they know a step, they can
@@ -41,7 +41,7 @@ const hours = (minutes: number) => {
     </div>
   </section>
 
-  <section class="section-night" id="learn">
+  <section class="section-tint" id="learn">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Learn by doing, then delegate</p>
@@ -86,11 +86,6 @@ const hours = (minutes: number) => {
       <div class="grid grid-3">
         {reasons.map((item) => (
           <div class="card">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d={item.icon}></path>
-              </svg>
-            </div>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </div>
@@ -99,7 +94,7 @@ const hours = (minutes: number) => {
     </div>
   </section>
 
-  <section class="section-night">
+  <section class="section-tint">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">How students learn</p>
@@ -136,8 +131,8 @@ const hours = (minutes: number) => {
           <article class="track">
             <div class="track-head">
               <h3>{track.title}</h3>
-              <span class="badge">
-                {track.tutorials.some((n) => !tutorial(n).minutes) ? 'over' : 'about'} {hours(total(track.tutorials))}
+              <span class="track-meta">
+                {track.tutorials.length} tutorials · {track.tutorials.some((n) => !tutorial(n).minutes) ? 'over' : 'about'} {hours(total(track.tutorials))}
               </span>
             </div>
             <p>{track.topics}</p>

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo-mark.png';
+import logo from '../assets/brand/logo-wordmark.png';
 import { nav, site } from '../data/site';
 import { url } from '../lib/url';
 
@@ -11,8 +11,7 @@ const isCurrent = (href: string) => here.startsWith(url(href));
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href={url('')} aria-label={`${site.name} home`}>
-      <Image src={logo} alt="" width={92} loading="eager" />
-      <span class="grad-text">{site.name}</span>
+      <Image src={logo} alt="" width={168} densities={[2]} loading="eager" />
     </a>
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">

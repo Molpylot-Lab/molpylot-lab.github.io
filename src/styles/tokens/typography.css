@@ -1,0 +1,33 @@
+/* Copied from the Molpylot Design System (tokens/typography.css). Change the design system first, then copy.
+   The site serves the same families itself: see fonts.css, which comes after this file. */
+:root {
+  --font-sans: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Noto Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', 'DejaVu Sans Mono', monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  /* App scale (Qt pt to px at 96 dpi): 10pt body, 11pt title, 8.5pt section caps, 8pt meta */
+  --text-app-meta: 10.5px;
+  --text-app-section: 11.5px;
+  --text-app-body: 13px;
+  --text-app-title: 14.5px;
+  /* Document scale (manual): 15px body, 28/21/17 headings, 13px code + captions */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  --text-2xl: 28px;
+  --text-3xl: 40px;
+  --text-4xl: 56px;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-body: 1.5;
+  --tracking-caps: .04em;
+  /* Semantic roles */
+  --type-section-label: 600 var(--text-app-section)/1.2 var(--font-sans);
+  --type-body: 400 var(--text-base)/1.5 var(--font-sans);
+  --type-ui: 400 var(--text-app-body)/1.35 var(--font-sans);
+  --type-code: 400 var(--text-sm)/1.45 var(--font-mono);
+}

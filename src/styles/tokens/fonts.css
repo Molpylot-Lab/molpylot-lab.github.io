@@ -1,0 +1,7 @@
+/* The design system loads Inter and JetBrains Mono from Google Fonts (tokens/fonts.css there). The site serves
+   the same two families itself (@fontsource-variable, imported in src/layouts/Base.astro), so a visit sends
+   nothing to Google: their variable names go first in the stacks of typography.css. */
+:root {
+  --font-sans: 'Inter Variable', 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Noto Sans', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'Consolas', 'DejaVu Sans Mono', monospace;
+}
