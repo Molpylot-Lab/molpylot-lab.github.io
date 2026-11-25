@@ -9,8 +9,8 @@ export const site = {
     'free energies, docking and trajectory analysis: a desktop application, an MCP server for language models ' +
     'and a Python library, from one code base.',
   // CITATION.cff
-  version: '0.18.2',
-  released: '2026-11-13',
+  version: '0.19.1',
+  released: '2026-11-20',
   author: 'Stefano Motta',
   affiliation: 'University of Milano-Bicocca',
   copyright: 'Università degli Studi di Milano-Bicocca',
@@ -19,25 +19,29 @@ export const site = {
   github: 'https://github.com/Molpylot-Lab',
   // The one address for every question: courses, licenses, collaborations (COMMERCIAL-LICENSE.md).
   contact: 'stefano.motta@unimib.it',
-  // Set when the preprint is online; the Paper page shows "in preparation" until then.
-  preprintUrl: '',
+  // The preprint, on bioRxiv since 2026-11-24. Replace with the journal article when it is published.
+  preprintUrl: 'https://doi.org/10.64898/2026.11.24.768932',
+  preprintDoi: '10.64898/2026.11.24.768932',
+  preprintId: 'bioRxiv 2026.11.24.768932',
+  paperAuthors: ['Stefano Motta', 'Anna Ranaudo', 'Lara Callea', 'Gianluca Santini'],
   paperTitle: 'Molpylot: a shared workspace for human–AI collaboration in molecular simulation',
   // Set when release 1.0 publishes the packages; the Get page shows "coming with 1.0" until then.
   downloadsUrl: '',
 };
 
-// molpylot.mcp.server.tools_by_area() and TOOL_GROUPS, version 0.18.2.
+// molpylot.mcp.server.tools_by_area() and TOOL_GROUPS, version 0.19.1 (the same numbers as src/data/manual.json).
 export const stats = [
   { value: '256', label: 'tools in one catalog' },
   { value: '32', label: 'areas, from preparation to figures' },
-  { value: '3', label: 'ways in: window, agent, Python' },
-  { value: '4', label: 'platforms: Linux, macOS, Windows, WSL' },
+  { value: '3', label: 'ways in: GUI, agent, Python' },
+  { value: '3', label: 'platforms: Linux, macOS, Windows' },
 ];
 
 export const nav = [
   { href: 'features/', label: 'Features' },
   { href: 'demos/', label: 'Demos' },
   { href: 'tutorials/', label: 'Tutorials' },
+  { href: 'docs/', label: 'Docs' },
   { href: 'teaching/', label: 'Teaching' },
   { href: 'paper/', label: 'Paper' },
 ];

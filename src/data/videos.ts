@@ -123,8 +123,8 @@ export const videos: DemoVideo[] = [
     slug: 'qsar',
     title: 'A QSAR model from public activity data',
     summary:
-      'Measured activities on CDK2 are downloaded, cleaned and turned into a cross-validated model ' +
-      'that predicts new inhibitors and says when not to trust itself.',
+      'Measured activities on CDK2 are downloaded, cleaned and turned into a cross-validated model that ' +
+      'predicts new inhibitors and gives the applicability domain of each prediction.',
     system: 'CDK2 · IC50 data',
     duration: '1:00',
     steps: [

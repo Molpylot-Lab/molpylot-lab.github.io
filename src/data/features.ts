@@ -28,7 +28,7 @@ export const areas: FeatureArea[] = [
   {
     id: 'parameters',
     title: 'Ligand and metal-site parameters',
-    lead: 'Small molecules and metal centers are where simulations go wrong. Molpylot derives their parameters and lets you check each one.',
+    lead: 'Parameters for small molecules and metal centers, the most error-prone part of a set-up: each one can be inspected before it is used.',
     points: [
       'Bond orders and formal charges perceived from the 3D geometry; protonation states at a chosen pH',
       'OpenFF Sage with NAGL charges by default; GAFF2 through AmberTools',
@@ -43,7 +43,7 @@ export const areas: FeatureArea[] = [
   {
     id: 'membranes',
     title: 'Membranes and solvation',
-    lead: 'Bilayers of any composition around a protein oriented in the membrane, or a plain water box with ions.',
+    lead: 'Lipid bilayers of mixed composition around a protein oriented in the membrane, or a water box with ions.',
     points: [
       'Membrane builder with the Lipid21 lipids: PC, PE, PS, PA and PG heads, chains from 12:0 to 22:6, cholesterol',
       'The lipid library of AmberTools when it is installed',
@@ -69,7 +69,7 @@ export const areas: FeatureArea[] = [
   {
     id: 'sampling',
     title: 'Enhanced sampling and free energies',
-    lead: 'When plain dynamics is not enough: biased simulations and alchemical free energies with their convergence checks.',
+    lead: 'Biased simulations and alchemical free energies for processes that plain dynamics does not reach, with their convergence checks.',
     points: [
       'Steered MD, umbrella sampling with WHAM and bootstrap errors, Gaussian accelerated MD',
       'Well-tempered metadynamics, funnel restraints and path collective variables',
@@ -111,7 +111,7 @@ export const areas: FeatureArea[] = [
   {
     id: 'visualization',
     title: 'Visualization and figures',
-    lead: 'An interactive 3D view that is also the figure editor: what you see is what the paper gets.',
+    lead: 'The interactive 3D view is also the figure editor: images and movies are rendered from what is on screen.',
     points: [
       'Lines, sticks, ball-and-stick, spheres, cartoons and molecular surfaces',
       'A selection language with distances, residues, chains and properties',
@@ -124,7 +124,7 @@ export const areas: FeatureArea[] = [
   {
     id: 'sequences',
     title: 'Sequences, databases and literature',
-    lead: 'The context of a structure, one call away and mapped on its residues.',
+    lead: 'Database entries, sequence searches and literature for the structure at hand, mapped on its residues where they apply.',
     points: [
       'Structures from the Protein Data Bank and models from the AlphaFold database',
       'UniProt entries with their functional sites mapped on the structure',

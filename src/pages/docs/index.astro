@@ -1,0 +1,70 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import manual from '../../data/manual.json';
+import { tutorials } from '../../data/tutorials';
+import { url } from '../../lib/url';
+
+const chapters = manual.pages.filter((page) => page.kind === 'chapter');
+const lessons = manual.pages.filter((page) => page.kind === 'tutorial');
+const minutes = (slug: string) => tutorials.find((item) => item.href === `docs/${slug}/`)?.minutes;
+---
+
+<Docs description={`The user manual of Molpylot ${manual.version}: chapters, tutorials and the reference of every tool.`}>
+  <h1>Documentation</h1>
+  <p class="lead">
+    The user manual of Molpylot {manual.version}: {chapters.length} chapters, {lessons.length - 1} tutorials and the
+    reference of its {manual.tools} tools.
+  </p>
+  <p>
+    It is the manual that comes with the program, where it opens from <span class="menu">Help ▸ User manual</span> or with <kbd>F1</kbd>. To look for something, type a word of a section or the name of a tool in the box of the
+    side bar.
+  </p>
+
+  <h2 id="manual">Manual</h2>
+  <ol class="doc-list">
+    {chapters.map((page, index) => (
+      <li>
+        <span class="n">{index ? String(index).padStart(2, '0') : ''}</span>
+        <div>
+          <h3><a href={url(`docs/${page.slug}/`)}>{page.title}</a></h3>
+          <p>
+            {page.sections.filter((section) => section.level === 2).map((section, at) => (
+              <>{at > 0 && ' · '}<a href={url(`docs/${page.slug}/#${section.anchor}`)}>{section.title}</a></>
+            ))}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <h2 id="tutorials">Tutorials</h2>
+  <ol class="doc-list">
+    {lessons.map((page, index) => (
+      <li>
+        <span class="n">{index ? String(index).padStart(2, '0') : ''}</span>
+        <div>
+          <h3><a href={url(`docs/${page.slug}/`)}>{page.title}</a></h3>
+          {minutes(page.slug) && <p>{minutes(page.slug)} min</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <h2 id="reference">Reference</h2>
+  <ol class="doc-list">
+    <li>
+      <span class="n"></span>
+      <div>
+        <h3><a href={url('docs/tools/')}>Tool reference</a></h3>
+        <p>Every tool, with its parameters and where the menus offer it.</p>
+      </div>
+    </li>
+    <li>
+      <span class="n"></span>
+      <div>
+        <h3><a href={url('docs/shortcuts/')}>Keyboard shortcuts</a></h3>
+        <p>The shortcuts of the menus.</p>
+      </div>
+    </li>
+  </ol>
+</Docs>

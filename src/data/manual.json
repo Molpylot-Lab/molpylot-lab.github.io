@@ -1,0 +1,4698 @@
+{
+ "version": "0.19.1",
+ "commit": "48478bad",
+ "tools": 256,
+ "toolGroups": 32,
+ "figures": 206,
+ "pages": [
+  {
+   "slug": "00-welcome",
+   "title": "Welcome to Molpylot",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "what-molpylot-does",
+     "title": "What Molpylot does",
+     "level": 2
+    },
+    {
+     "anchor": "installing-and-starting",
+     "title": "Installing and starting",
+     "level": 2
+    },
+    {
+     "anchor": "main-window",
+     "title": "Main window",
+     "level": 2
+    },
+    {
+     "anchor": "commands-are-tools",
+     "title": "Commands are tools",
+     "level": 3
+    },
+    {
+     "anchor": "presets",
+     "title": "Presets",
+     "level": 3
+    },
+    {
+     "anchor": "panels",
+     "title": "The panels",
+     "level": 3
+    },
+    {
+     "anchor": "arranging-the-window",
+     "title": "Arranging the window",
+     "level": 3
+    },
+    {
+     "anchor": "3d-view",
+     "title": "3D view",
+     "level": 2
+    },
+    {
+     "anchor": "tool-strip",
+     "title": "The tool strip",
+     "level": 3
+    },
+    {
+     "anchor": "mouse-and-keys",
+     "title": "Mouse and keys",
+     "level": 2
+    },
+    {
+     "anchor": "mouse",
+     "title": "Mouse",
+     "level": 3
+    },
+    {
+     "anchor": "residue-menu",
+     "title": "The right-click menu of a residue",
+     "level": 3
+    },
+    {
+     "anchor": "keys",
+     "title": "Keys",
+     "level": 3
+    },
+    {
+     "anchor": "status-bar",
+     "title": "Status bar",
+     "level": 2
+    },
+    {
+     "anchor": "undo-and-stop",
+     "title": "Undo and stop",
+     "level": 2
+    },
+    {
+     "anchor": "getting-help",
+     "title": "Getting help",
+     "level": 2
+    },
+    {
+     "anchor": "where-next",
+     "title": "Where next",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "01-projects-and-files",
+   "title": "Projects, entries and files",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "entries",
+     "title": "Entries",
+     "level": 2
+    },
+    {
+     "anchor": "active-entry",
+     "title": "The active entry and the selection of the shelves",
+     "level": 3
+    },
+    {
+     "anchor": "derived-entries",
+     "title": "Entries made from entries",
+     "level": 3
+    },
+    {
+     "anchor": "structures-and-trajectories",
+     "title": "The shelves",
+     "level": 3
+    },
+    {
+     "anchor": "working-in-the-lists",
+     "title": "Working in the lists",
+     "level": 3
+    },
+    {
+     "anchor": "entry-actions",
+     "title": "The actions of an entry",
+     "level": 3
+    },
+    {
+     "anchor": "edit-menu",
+     "title": "Entry commands of the Edit menu",
+     "level": 3
+    },
+    {
+     "anchor": "showing-entries",
+     "title": "Showing and hiding entries",
+     "level": 3
+    },
+    {
+     "anchor": "ligand-datasets",
+     "title": "Ligand datasets",
+     "level": 3
+    },
+    {
+     "anchor": "history",
+     "title": "The history of calculations",
+     "level": 3
+    },
+    {
+     "anchor": "opening-structures",
+     "title": "Opening structures",
+     "level": 2
+    },
+    {
+     "anchor": "structure-files",
+     "title": "Structure files",
+     "level": 3
+    },
+    {
+     "anchor": "fetch",
+     "title": "Downloading from the PDB",
+     "level": 3
+    },
+    {
+     "anchor": "drag-and-drop",
+     "title": "Dropping files on the window",
+     "level": 3
+    },
+    {
+     "anchor": "recent-files",
+     "title": "Recent files",
+     "level": 3
+    },
+    {
+     "anchor": "command-line-files",
+     "title": "From the command line",
+     "level": 3
+    },
+    {
+     "anchor": "projects",
+     "title": "Projects",
+     "level": 2
+    },
+    {
+     "anchor": "project-contents",
+     "title": "What a project holds",
+     "level": 3
+    },
+    {
+     "anchor": "frame-store",
+     "title": "The frame store",
+     "level": 3
+    },
+    {
+     "anchor": "autosave",
+     "title": "Autosave and recovery",
+     "level": 3
+    },
+    {
+     "anchor": "single-file",
+     "title": "Sending a project",
+     "level": 3
+    },
+    {
+     "anchor": "exchange-files",
+     "title": "Exchange files",
+     "level": 2
+    },
+    {
+     "anchor": "saving-structures",
+     "title": "Saving structures",
+     "level": 2
+    },
+    {
+     "anchor": "working-folder",
+     "title": "Working folder",
+     "level": 2
+    },
+    {
+     "anchor": "folders",
+     "title": "Folders",
+     "level": 2
+    },
+    {
+     "anchor": "where-molpylot-writes",
+     "title": "Where Molpylot writes",
+     "level": 3
+    },
+    {
+     "anchor": "run-folders",
+     "title": "Run folders",
+     "level": 3
+    },
+    {
+     "anchor": "calculation-records",
+     "title": "Records, not folders",
+     "level": 3
+    },
+    {
+     "anchor": "job-folders",
+     "title": "Job folders",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "slug": "02-trajectories",
+   "title": "Trajectories",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "loading-trajectories",
+     "title": "Loading trajectories",
+     "level": 2
+    },
+    {
+     "anchor": "load-fields",
+     "title": "The fields of the window",
+     "level": 3
+    },
+    {
+     "anchor": "atom-order",
+     "title": "The atom order of a Molpylot run",
+     "level": 3
+    },
+    {
+     "anchor": "formats-and-memory",
+     "title": "Formats and memory",
+     "level": 3
+    },
+    {
+     "anchor": "topologies",
+     "title": "Topologies without coordinates",
+     "level": 3
+    },
+    {
+     "anchor": "atom-selection-on-load",
+     "title": "Atom selection on load",
+     "level": 2
+    },
+    {
+     "anchor": "load-without-water",
+     "title": "Step by step: a trajectory without its water",
+     "level": 3
+    },
+    {
+     "anchor": "selection-result",
+     "title": "What you get",
+     "level": 3
+    },
+    {
+     "anchor": "selection-match",
+     "title": "Two ways to match the atoms",
+     "level": 3
+    },
+    {
+     "anchor": "selection-consequences",
+     "title": "Consequences",
+     "level": 3
+    },
+    {
+     "anchor": "timeline",
+     "title": "Timeline",
+     "level": 2
+    },
+    {
+     "anchor": "replicas-and-groups",
+     "title": "Replicas and groups",
+     "level": 2
+    },
+    {
+     "anchor": "replicas-files",
+     "title": "Several files as replicas",
+     "level": 3
+    },
+    {
+     "anchor": "time-steps",
+     "title": "Time steps",
+     "level": 3
+    },
+    {
+     "anchor": "replicas-groups",
+     "title": "Several entries in a group",
+     "level": 3
+    },
+    {
+     "anchor": "replicas-shelves",
+     "title": "How the shelves show them",
+     "level": 3
+    },
+    {
+     "anchor": "calculation-folders",
+     "title": "Calculation folders",
+     "level": 2
+    },
+    {
+     "anchor": "imaging-and-frames",
+     "title": "Imaging and frames",
+     "level": 2
+    },
+    {
+     "anchor": "pbc-imaging",
+     "title": "Making molecules whole: PBC imaging",
+     "level": 3
+    },
+    {
+     "anchor": "align-simulations",
+     "title": "Aligning simulations",
+     "level": 3
+    },
+    {
+     "anchor": "transformations",
+     "title": "Transformations, not copies",
+     "level": 3
+    },
+    {
+     "anchor": "frame-entries",
+     "title": "Frames as new entries",
+     "level": 3
+    },
+    {
+     "anchor": "structure-from-frame",
+     "title": "Structures from frames",
+     "level": 3
+    },
+    {
+     "anchor": "export-trajectory",
+     "title": "Export trajectory",
+     "level": 2
+    },
+    {
+     "anchor": "frame-updates",
+     "title": "Frame updates",
+     "level": 2
+    },
+    {
+     "anchor": "missing-files",
+     "title": "Missing files",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "03-selections",
+   "title": "Selections",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "sele",
+     "title": "The current selection (sele)",
+     "level": 2
+    },
+    {
+     "anchor": "mouse",
+     "title": "Selecting with the mouse",
+     "level": 2
+    },
+    {
+     "anchor": "the-click-modes",
+     "title": "The click modes",
+     "level": 3
+    },
+    {
+     "anchor": "what-a-click-takes",
+     "title": "What a click takes",
+     "level": 3
+    },
+    {
+     "anchor": "clicks-in-select-mode",
+     "title": "Clicks in Select mode",
+     "level": 3
+    },
+    {
+     "anchor": "camera-hover-and-double-click",
+     "title": "Camera, hover and double click",
+     "level": 3
+    },
+    {
+     "anchor": "the-right-click-menu-on-an-atom",
+     "title": "The right-click menu on an atom",
+     "level": 3
+    },
+    {
+     "anchor": "in-the-sequence-viewer",
+     "title": "In the sequence viewer",
+     "level": 3
+    },
+    {
+     "anchor": "select-menu",
+     "title": "The Select menu",
+     "level": 2
+    },
+    {
+     "anchor": "advanced-selection",
+     "title": "The Advanced selection dialog",
+     "level": 2
+    },
+    {
+     "anchor": "live-and-snapshots",
+     "title": "Live selections and snapshots",
+     "level": 3
+    },
+    {
+     "anchor": "selection-language",
+     "title": "The selection language",
+     "level": 2
+    },
+    {
+     "anchor": "keywords",
+     "title": "Keywords",
+     "level": 3
+    },
+    {
+     "anchor": "attributes",
+     "title": "Attributes",
+     "level": 3
+    },
+    {
+     "anchor": "values",
+     "title": "Values, ranges and patterns",
+     "level": 3
+    },
+    {
+     "anchor": "operators",
+     "title": "Combining and distances",
+     "level": 3
+    },
+    {
+     "anchor": "macros",
+     "title": "Slash macros and named selections",
+     "level": 3
+    },
+    {
+     "anchor": "selection-examples",
+     "title": "Examples",
+     "level": 3
+    },
+    {
+     "anchor": "selection-errors",
+     "title": "Error messages and empty selections",
+     "level": 3
+    },
+    {
+     "anchor": "named-selections",
+     "title": "Named selections",
+     "level": 2
+    },
+    {
+     "anchor": "the-selections-panel",
+     "title": "The Selections panel",
+     "level": 3
+    },
+    {
+     "anchor": "the-buttons-of-a-row",
+     "title": "The buttons of a row",
+     "level": 3
+    },
+    {
+     "anchor": "the-actions-menu-a-or-a-right-click-on-the-row",
+     "title": "The actions menu (A, or a right click on the row)",
+     "level": 3
+    },
+    {
+     "anchor": "good-to-know",
+     "title": "Good to know",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "slug": "04-display",
+   "title": "Display and annotation",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "representations",
+     "title": "Representations",
+     "level": 2
+    },
+    {
+     "anchor": "the-s-and-h-buttons",
+     "title": "The S and H buttons",
+     "level": 3
+    },
+    {
+     "anchor": "which-entries-are-drawn",
+     "title": "Which entries are drawn",
+     "level": 3
+    },
+    {
+     "anchor": "auto-style",
+     "title": "The automatic style",
+     "level": 3
+    },
+    {
+     "anchor": "colours",
+     "title": "Colours",
+     "level": 2
+    },
+    {
+     "anchor": "colours-by-values",
+     "title": "Colours by values",
+     "level": 3
+    },
+    {
+     "anchor": "bond-orders",
+     "title": "Bond orders",
+     "level": 2
+    },
+    {
+     "anchor": "surfaces",
+     "title": "Surfaces",
+     "level": 2
+    },
+    {
+     "anchor": "view",
+     "title": "The look of the view and the camera",
+     "level": 2
+    },
+    {
+     "anchor": "moving-the-camera",
+     "title": "Moving the camera",
+     "level": 3
+    },
+    {
+     "anchor": "labels",
+     "title": "Labels and measurements",
+     "level": 2
+    },
+    {
+     "anchor": "with-the-mouse",
+     "title": "With the mouse",
+     "level": 3
+    },
+    {
+     "anchor": "labelling-many-atoms-the-l-button",
+     "title": "Labelling many atoms: the L button",
+     "level": 3
+    },
+    {
+     "anchor": "moving-and-styling-a-label",
+     "title": "Moving and styling a label",
+     "level": 3
+    },
+    {
+     "anchor": "the-labels-and-measurements-menu",
+     "title": "The Labels and measurements menu",
+     "level": 3
+    },
+    {
+     "anchor": "interactions",
+     "title": "Interactions",
+     "level": 2
+    },
+    {
+     "anchor": "finding-interactions",
+     "title": "Finding interactions",
+     "level": 3
+    },
+    {
+     "anchor": "sets-and-menus",
+     "title": "Sets and menus",
+     "level": 3
+    },
+    {
+     "anchor": "ligand-diagram",
+     "title": "The Ligand Interactions 2D View",
+     "level": 3
+    },
+    {
+     "anchor": "views-and-states",
+     "title": "Views and states",
+     "level": 2
+    },
+    {
+     "anchor": "publication-views",
+     "title": "Publication views",
+     "level": 2
+    },
+    {
+     "anchor": "panels",
+     "title": "Panels",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "05-sequences-and-structures",
+   "title": "Sequences and structure comparison",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "sequence-viewer",
+     "title": "The sequence viewer",
+     "level": 2
+    },
+    {
+     "anchor": "what-a-strip-shows",
+     "title": "What a strip shows",
+     "level": 3
+    },
+    {
+     "anchor": "mouse",
+     "title": "Mouse",
+     "level": 3
+    },
+    {
+     "anchor": "sequence-menu",
+     "title": "Sequence windows",
+     "level": 2
+    },
+    {
+     "anchor": "uniprot",
+     "title": "UniProt features",
+     "level": 2
+    },
+    {
+     "anchor": "blast",
+     "title": "BLAST searches",
+     "level": 2
+    },
+    {
+     "anchor": "msa",
+     "title": "Multiple sequence alignment",
+     "level": 2
+    },
+    {
+     "anchor": "conservation",
+     "title": "Conservation",
+     "level": 2
+    },
+    {
+     "anchor": "superposition",
+     "title": "Superposition",
+     "level": 2
+    },
+    {
+     "anchor": "compare-conformations",
+     "title": "Compare conformations and morph",
+     "level": 2
+    },
+    {
+     "anchor": "interfaces",
+     "title": "Interfaces and alanine scanning",
+     "level": 2
+    },
+    {
+     "anchor": "interface-analysis",
+     "title": "Interface analysis",
+     "level": 3
+    },
+    {
+     "anchor": "alanine-scanning",
+     "title": "Alanine scanning",
+     "level": 3
+    },
+    {
+     "anchor": "the-table",
+     "title": "The table",
+     "level": 3
+    },
+    {
+     "anchor": "experimental-data",
+     "title": "Experimental data per residue",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "06-preparation",
+   "title": "Preparing a system",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "typical-preparation",
+     "title": "A typical preparation",
+     "level": 2
+    },
+    {
+     "anchor": "how-tools-work",
+     "title": "How the preparation tools work",
+     "level": 3
+    },
+    {
+     "anchor": "structures-only",
+     "title": "Structures, not trajectories",
+     "level": 3
+    },
+    {
+     "anchor": "result-as-a-new-entry",
+     "title": "Result as a new entry",
+     "level": 3
+    },
+    {
+     "anchor": "inspecting",
+     "title": "Inspecting a structure",
+     "level": 2
+    },
+    {
+     "anchor": "protein-preparation-workflow",
+     "title": "System Preparation Workflow",
+     "level": 2
+    },
+    {
+     "anchor": "preparation-tab",
+     "title": "The Preparation tab",
+     "level": 3
+    },
+    {
+     "anchor": "force-field-tab",
+     "title": "The Force field tab",
+     "level": 3
+    },
+    {
+     "anchor": "workflow-steps",
+     "title": "What the steps do",
+     "level": 3
+    },
+    {
+     "anchor": "force-fields",
+     "title": "Force fields",
+     "level": 2
+    },
+    {
+     "anchor": "protein-force-fields",
+     "title": "Protein, DNA and RNA",
+     "level": 3
+    },
+    {
+     "anchor": "water-models",
+     "title": "Water",
+     "level": 3
+    },
+    {
+     "anchor": "ions",
+     "title": "Ions",
+     "level": 3
+    },
+    {
+     "anchor": "component-force-fields",
+     "title": "Ligands, cofactors and modified residues",
+     "level": 3
+    },
+    {
+     "anchor": "glycans",
+     "title": "Glycans",
+     "level": 3
+    },
+    {
+     "anchor": "clean-and-truncate",
+     "title": "Clean and truncate",
+     "level": 2
+    },
+    {
+     "anchor": "protonation-states",
+     "title": "Protonation states",
+     "level": 2
+    },
+    {
+     "anchor": "loops-and-mutations",
+     "title": "Loops and mutations",
+     "level": 2
+    },
+    {
+     "anchor": "solvation",
+     "title": "Solvation",
+     "level": 2
+    },
+    {
+     "anchor": "membrane-builder",
+     "title": "Membrane builder",
+     "level": 2
+    },
+    {
+     "anchor": "membrane-protein",
+     "title": "Protein and orientation",
+     "level": 3
+    },
+    {
+     "anchor": "membrane-lipids",
+     "title": "Lipids",
+     "level": 3
+    },
+    {
+     "anchor": "membrane-box",
+     "title": "Box, water and ions",
+     "level": 3
+    },
+    {
+     "anchor": "lipid-library",
+     "title": "The lipid library of AmberTools",
+     "level": 3
+    },
+    {
+     "anchor": "restrained-minimization",
+     "title": "Restrained minimization",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "07-ligands-and-parameters",
+   "title": "Ligands, special residues and parameters",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "ligand-bond-orders",
+     "title": "Ligand bond orders",
+     "level": 2
+    },
+    {
+     "anchor": "ligand-editor-2d",
+     "title": "The Ligand 2D editor",
+     "level": 3
+    },
+    {
+     "anchor": "add-ligand-from-file",
+     "title": "Adding a ligand from a file",
+     "level": 3
+    },
+    {
+     "anchor": "molecule-builder",
+     "title": "Molecule builder",
+     "level": 2
+    },
+    {
+     "anchor": "tautomers",
+     "title": "Tautomers and protonation states",
+     "level": 2
+    },
+    {
+     "anchor": "cofactor-library",
+     "title": "Cofactor library",
+     "level": 2
+    },
+    {
+     "anchor": "parameterize-ligand",
+     "title": "Parameterize ligand",
+     "level": 2
+    },
+    {
+     "anchor": "ligand-workflow",
+     "title": "Ligand workflow",
+     "level": 2
+    },
+    {
+     "anchor": "ligand-charges",
+     "title": "Step 1: Charges",
+     "level": 3
+    },
+    {
+     "anchor": "ligand-esp",
+     "title": "Step 2: ESP and extra points",
+     "level": 3
+    },
+    {
+     "anchor": "ligand-torsions",
+     "title": "Step 3: Torsions",
+     "level": 3
+    },
+    {
+     "anchor": "amber-parameters",
+     "title": "Amber parameters",
+     "level": 2
+    },
+    {
+     "anchor": "special-residues",
+     "title": "Special residues",
+     "level": 2
+    },
+    {
+     "anchor": "covalent-ligands",
+     "title": "Covalent ligands",
+     "level": 3
+    },
+    {
+     "anchor": "metal-sites",
+     "title": "Metal sites",
+     "level": 2
+    },
+    {
+     "anchor": "metal-step-sites",
+     "title": "Step 1: Sites and coordination",
+     "level": 3
+    },
+    {
+     "anchor": "metal-step-method",
+     "title": "Step 2: Method and resources",
+     "level": 3
+    },
+    {
+     "anchor": "metal-step-results",
+     "title": "Step 3: Results and review",
+     "level": 3
+    },
+    {
+     "anchor": "zaff",
+     "title": "Zinc without QM: ZAFF and EZAFF",
+     "level": 3
+    },
+    {
+     "anchor": "parameter-sets",
+     "title": "Parameter sets",
+     "level": 2
+    },
+    {
+     "anchor": "saved-parameters",
+     "title": "Saving and loading",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "slug": "08-molecular-dynamics",
+   "title": "Molecular dynamics",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "run-standard-md",
+     "title": "Run Standard MD",
+     "level": 2
+    },
+    {
+     "anchor": "job-settings",
+     "title": "Job settings",
+     "level": 2
+    },
+    {
+     "anchor": "protocol-builder",
+     "title": "Protocol builder",
+     "level": 2
+    },
+    {
+     "anchor": "presets",
+     "title": "Presets",
+     "level": 3
+    },
+    {
+     "anchor": "stages",
+     "title": "Stages",
+     "level": 3
+    },
+    {
+     "anchor": "restraint-groups",
+     "title": "Restraint groups",
+     "level": 3
+    },
+    {
+     "anchor": "settings-of-every-stage-and-the-plan",
+     "title": "Settings of every stage and the plan",
+     "level": 3
+    },
+    {
+     "anchor": "density-plateau",
+     "title": "Repeating a stage until the density plateaus",
+     "level": 3
+    },
+    {
+     "anchor": "ions-and-models",
+     "title": "Ions and models",
+     "level": 2
+    },
+    {
+     "anchor": "run-folders",
+     "title": "Run folders and their files",
+     "level": 2
+    },
+    {
+     "anchor": "extend-md",
+     "title": "Extend an existing MD run",
+     "level": 2
+    },
+    {
+     "anchor": "replicas",
+     "title": "Replicas",
+     "level": 2
+    },
+    {
+     "anchor": "job-monitor",
+     "title": "The Job Monitor",
+     "level": 2
+    },
+    {
+     "anchor": "job-monitor-columns",
+     "title": "Columns",
+     "level": 3
+    },
+    {
+     "anchor": "job-monitor-actions",
+     "title": "Buttons and actions",
+     "level": 3
+    },
+    {
+     "anchor": "equilibration-audit",
+     "title": "Equilibration audit",
+     "level": 2
+    },
+    {
+     "anchor": "amber-gromacs-inputs",
+     "title": "Inputs for Amber and GROMACS",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "09-enhanced-sampling",
+   "title": "Enhanced sampling",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "choosing",
+     "title": "Choosing a method",
+     "level": 2
+    },
+    {
+     "anchor": "shared-settings",
+     "title": "What the three simple windows share",
+     "level": 3
+    },
+    {
+     "anchor": "variable-editor",
+     "title": "The variable editor",
+     "level": 3
+    },
+    {
+     "anchor": "umbrella-sampling",
+     "title": "Umbrella sampling",
+     "level": 2
+    },
+    {
+     "anchor": "steered-md",
+     "title": "Steered MD",
+     "level": 2
+    },
+    {
+     "anchor": "gamd",
+     "title": "Gaussian accelerated MD",
+     "level": 2
+    },
+    {
+     "anchor": "metadynamics",
+     "title": "Metadynamics",
+     "level": 2
+    },
+    {
+     "anchor": "collective-variables",
+     "title": "Collective variables",
+     "level": 3
+    },
+    {
+     "anchor": "well-tempered",
+     "title": "Well-tempered metadynamics",
+     "level": 3
+    },
+    {
+     "anchor": "funnel",
+     "title": "Funnel metadynamics",
+     "level": 3
+    },
+    {
+     "anchor": "path-cvs",
+     "title": "Path collective variables",
+     "level": 2
+    },
+    {
+     "anchor": "deep-tica",
+     "title": "Deep-TICA",
+     "level": 2
+    },
+    {
+     "anchor": "metadynamics-analysis",
+     "title": "Free energy from a metadynamics run",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "10-jobs-and-clusters",
+   "title": "Jobs, clusters and the command line",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "jobs-overview",
+     "title": "Jobs overview",
+     "level": 2
+    },
+    {
+     "anchor": "write-job",
+     "title": "Writing a job",
+     "level": 2
+    },
+    {
+     "anchor": "job-folder",
+     "title": "What a job folder holds",
+     "level": 2
+    },
+    {
+     "anchor": "job-header",
+     "title": "The header of the job scripts",
+     "level": 2
+    },
+    {
+     "anchor": "job-header-preferences",
+     "title": "Saving headers",
+     "level": 3
+    },
+    {
+     "anchor": "job-header-text",
+     "title": "What goes in a header",
+     "level": 3
+    },
+    {
+     "anchor": "job-header-where",
+     "title": "Where the header lands",
+     "level": 3
+    },
+    {
+     "anchor": "running-on-a-cluster",
+     "title": "Running on a cluster",
+     "level": 2
+    },
+    {
+     "anchor": "cluster-install",
+     "title": "What must be installed there",
+     "level": 3
+    },
+    {
+     "anchor": "cluster-steps",
+     "title": "Step by step",
+     "level": 3
+    },
+    {
+     "anchor": "molpylot-command",
+     "title": "The molpylot command",
+     "level": 2
+    },
+    {
+     "anchor": "extend-and-resume",
+     "title": "Extend and resume",
+     "level": 2
+    },
+    {
+     "anchor": "import-results",
+     "title": "Importing results",
+     "level": 2
+    },
+    {
+     "anchor": "follow-job",
+     "title": "Following a job folder",
+     "level": 2
+    },
+    {
+     "anchor": "fep-jobs",
+     "title": "FEP job scripts",
+     "level": 2
+    },
+    {
+     "anchor": "other-hardware",
+     "title": "Continuing on other hardware",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "11-trajectory-analysis",
+   "title": "Trajectory analysis",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "analysis-panel",
+     "title": "The Analysis panel",
+     "level": 2
+    },
+    {
+     "anchor": "setting-up-an-analysis",
+     "title": "Setting up an analysis",
+     "level": 3
+    },
+    {
+     "anchor": "which-analysis-for-which-question",
+     "title": "Which analysis for which question",
+     "level": 3
+    },
+    {
+     "anchor": "align",
+     "title": "Align",
+     "level": 2
+    },
+    {
+     "anchor": "what-align-moves",
+     "title": "What Align moves",
+     "level": 3
+    },
+    {
+     "anchor": "the-fields",
+     "title": "The fields",
+     "level": 3
+    },
+    {
+     "anchor": "aligning-then-computing",
+     "title": "Aligning, then computing",
+     "level": 3
+    },
+    {
+     "anchor": "entries-and-replicas",
+     "title": "Entries and replicas",
+     "level": 2
+    },
+    {
+     "anchor": "running",
+     "title": "Running, waiting and cancelling",
+     "level": 2
+    },
+    {
+     "anchor": "measurements",
+     "title": "Measurements",
+     "level": 2
+    },
+    {
+     "anchor": "dashboard",
+     "title": "The dashboard",
+     "level": 2
+    },
+    {
+     "anchor": "structure-and-stability",
+     "title": "Structure and stability",
+     "level": 2
+    },
+    {
+     "anchor": "rmsd",
+     "title": "RMSD",
+     "level": 3
+    },
+    {
+     "anchor": "rmsf",
+     "title": "RMSF per residue",
+     "level": 3
+    },
+    {
+     "anchor": "radius-of-gyration",
+     "title": "Radius of gyration",
+     "level": 3
+    },
+    {
+     "anchor": "native-contacts",
+     "title": "Native contacts Q(t)",
+     "level": 3
+    },
+    {
+     "anchor": "sasa",
+     "title": "Solvent-accessible surface (SASA)",
+     "level": 3
+    },
+    {
+     "anchor": "delta-sasa",
+     "title": "Directional ΔSASA",
+     "level": 3
+    },
+    {
+     "anchor": "secondary-structure",
+     "title": "Secondary structure (DSSP)",
+     "level": 3
+    },
+    {
+     "anchor": "ramachandran",
+     "title": "Ramachandran (φ/ψ)",
+     "level": 3
+    },
+    {
+     "anchor": "periodic-images",
+     "title": "Distance to the periodic images",
+     "level": 3
+    },
+    {
+     "anchor": "nh-order-parameters",
+     "title": "Backbone N–H order parameters S²",
+     "level": 3
+    },
+    {
+     "anchor": "bfactor-correlation",
+     "title": "B-factors from RMSF",
+     "level": 3
+    },
+    {
+     "anchor": "box-dimensions",
+     "title": "Box dimensions",
+     "level": 3
+    },
+    {
+     "anchor": "interactions-and-cavities",
+     "title": "Interactions and cavities",
+     "level": 2
+    },
+    {
+     "anchor": "hydrogen-bonds",
+     "title": "Hydrogen bonds",
+     "level": 3
+    },
+    {
+     "anchor": "salt-bridges",
+     "title": "Salt bridges",
+     "level": 3
+    },
+    {
+     "anchor": "water-bridges",
+     "title": "Water bridges and structural waters",
+     "level": 3
+    },
+    {
+     "anchor": "coordination",
+     "title": "Coordination shell",
+     "level": 3
+    },
+    {
+     "anchor": "contact-map",
+     "title": "Contact map",
+     "level": 3
+    },
+    {
+     "anchor": "distance",
+     "title": "Distances, angles and dihedrals",
+     "level": 3
+    },
+    {
+     "anchor": "plane-distance",
+     "title": "Distance of a point from a plane",
+     "level": 3
+    },
+    {
+     "anchor": "cavity-volume",
+     "title": "Cavity (pocket) volume",
+     "level": 3
+    },
+    {
+     "anchor": "free-energy-group",
+     "title": "Free energy group",
+     "level": 2
+    },
+    {
+     "anchor": "mm-gbsa",
+     "title": "Binding free energy: MM-GBSA",
+     "level": 3
+    },
+    {
+     "anchor": "collective-variables",
+     "title": "Collective variables",
+     "level": 2
+    },
+    {
+     "anchor": "collective-variable",
+     "title": "Collective variable",
+     "level": 3
+    },
+    {
+     "anchor": "path-variables",
+     "title": "Path variables s, z",
+     "level": 3
+    },
+    {
+     "anchor": "motions",
+     "title": "Motions and free-energy landscapes",
+     "level": 2
+    },
+    {
+     "anchor": "pca",
+     "title": "PCA",
+     "level": 3
+    },
+    {
+     "anchor": "tica",
+     "title": "TICA",
+     "level": 3
+    },
+    {
+     "anchor": "dccm",
+     "title": "Dynamic cross-correlation (DCCM)",
+     "level": 3
+    },
+    {
+     "anchor": "pairwise-rmsd",
+     "title": "Pairwise RMSD",
+     "level": 3
+    },
+    {
+     "anchor": "clustering",
+     "title": "Clustering",
+     "level": 3
+    },
+    {
+     "anchor": "som",
+     "title": "Self-organizing map (SOMMD)",
+     "level": 3
+    },
+    {
+     "anchor": "graph-embedding",
+     "title": "Graph embedding (MDGraphEmb)",
+     "level": 3
+    },
+    {
+     "anchor": "contact-graph",
+     "title": "Contact graph in 3D",
+     "level": 3
+    },
+    {
+     "anchor": "allosteric-network",
+     "title": "Correlation network (DCCM / LMI)",
+     "level": 3
+    },
+    {
+     "anchor": "distance-fluctuation",
+     "title": "Distance fluctuation",
+     "level": 3
+    },
+    {
+     "anchor": "markov-state-models",
+     "title": "Markov state models",
+     "level": 3
+    },
+    {
+     "anchor": "states",
+     "title": "Conformational states",
+     "level": 2
+    },
+    {
+     "anchor": "membranes",
+     "title": "Membranes and transport",
+     "level": 2
+    },
+    {
+     "anchor": "density-profile",
+     "title": "Density profile",
+     "level": 3
+    },
+    {
+     "anchor": "area-per-lipid",
+     "title": "Area per lipid",
+     "level": 3
+    },
+    {
+     "anchor": "molecular-tilt",
+     "title": "Tilt of a molecular axis",
+     "level": 3
+    },
+    {
+     "anchor": "order-parameters",
+     "title": "Lipid order parameters",
+     "level": 3
+    },
+    {
+     "anchor": "diffusion",
+     "title": "Diffusion (MSD, D)",
+     "level": 3
+    },
+    {
+     "anchor": "lipid-contacts",
+     "title": "Annular lipids and residence times",
+     "level": 3
+    },
+    {
+     "anchor": "bilayer-thickness",
+     "title": "Bilayer thickness map",
+     "level": 3
+    },
+    {
+     "anchor": "pore-profile",
+     "title": "Pore / channel radius profile",
+     "level": 3
+    },
+    {
+     "anchor": "other-menu-groups",
+     "title": "Other groups of the Analysis menu",
+     "level": 2
+    },
+    {
+     "anchor": "history",
+     "title": "History",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "12-plots-and-results",
+   "title": "Plots and results",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "result-windows",
+     "title": "Result windows",
+     "level": 2
+    },
+    {
+     "anchor": "kinds-of-plot",
+     "title": "Kinds of plot",
+     "level": 3
+    },
+    {
+     "anchor": "plot-interaction",
+     "title": "Plot interaction",
+     "level": 2
+    },
+    {
+     "anchor": "reading-a-plot",
+     "title": "Reading a plot",
+     "level": 3
+    },
+    {
+     "anchor": "clicking",
+     "title": "Clicking",
+     "level": 3
+    },
+    {
+     "anchor": "zoom-pan-ranges",
+     "title": "Zoom, pan, ranges",
+     "level": 3
+    },
+    {
+     "anchor": "legends-and-hidden-series",
+     "title": "Legends and hidden series",
+     "level": 3
+    },
+    {
+     "anchor": "right-click-menus-and-lists",
+     "title": "Right-click menus and lists",
+     "level": 3
+    },
+    {
+     "anchor": "multi-replica",
+     "title": "Multi-replica plots",
+     "level": 2
+    },
+    {
+     "anchor": "overlays",
+     "title": "Overlays",
+     "level": 2
+    },
+    {
+     "anchor": "colour-by",
+     "title": "Colour by",
+     "level": 2
+    },
+    {
+     "anchor": "structure-colours",
+     "title": "Colors on the structure",
+     "level": 3
+    },
+    {
+     "anchor": "analysis-vs-analysis",
+     "title": "Analysis against analysis",
+     "level": 2
+    },
+    {
+     "anchor": "correlation-views",
+     "title": "Correlation views",
+     "level": 2
+    },
+    {
+     "anchor": "plot-editor",
+     "title": "Plot editor",
+     "level": 2
+    },
+    {
+     "anchor": "export-plots",
+     "title": "Export plots",
+     "level": 2
+    },
+    {
+     "anchor": "export-figure",
+     "title": "Export figure…",
+     "level": 3
+    },
+    {
+     "anchor": "export-csv",
+     "title": "Export CSV…",
+     "level": 3
+    },
+    {
+     "anchor": "from-the-results-list-and-from-tools",
+     "title": "From the results list and from tools",
+     "level": 3
+    },
+    {
+     "anchor": "results-list",
+     "title": "Results list",
+     "level": 2
+    },
+    {
+     "anchor": "the-menu-of-a-result",
+     "title": "The menu of a result",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "slug": "13-free-energy",
+   "title": "Free energy calculations",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "choosing-a-method",
+     "title": "Choosing a method",
+     "level": 2
+    },
+    {
+     "anchor": "fep",
+     "title": "Relative binding free energies (FEP)",
+     "level": 2
+    },
+    {
+     "anchor": "fep-campaign",
+     "title": "The campaign window",
+     "level": 3
+    },
+    {
+     "anchor": "fep-new-campaign",
+     "title": "Planning a series",
+     "level": 3
+    },
+    {
+     "anchor": "fep-mapping",
+     "title": "Mapping two ligands",
+     "level": 3
+    },
+    {
+     "anchor": "fep-edge",
+     "title": "Looking at an edge",
+     "level": 3
+    },
+    {
+     "anchor": "fep-protocol",
+     "title": "The protocol",
+     "level": 3
+    },
+    {
+     "anchor": "fep-preparing",
+     "title": "Preparing",
+     "level": 3
+    },
+    {
+     "anchor": "fep-running",
+     "title": "Running",
+     "level": 3
+    },
+    {
+     "anchor": "fep-cluster",
+     "title": "Running a campaign on a cluster",
+     "level": 3
+    },
+    {
+     "anchor": "fep-analysis",
+     "title": "Analyzing",
+     "level": 3
+    },
+    {
+     "anchor": "fep-experiment",
+     "title": "Comparing with experiment",
+     "level": 3
+    },
+    {
+     "anchor": "fep-diagnostics",
+     "title": "Reading the diagnostics",
+     "level": 3
+    },
+    {
+     "anchor": "fep-files",
+     "title": "Where the files are",
+     "level": 3
+    },
+    {
+     "anchor": "mm-gbsa",
+     "title": "MM-GBSA binding energies",
+     "level": 2
+    },
+    {
+     "anchor": "mm-gbsa-trajectory",
+     "title": "From a trajectory",
+     "level": 3
+    },
+    {
+     "anchor": "mm-gbsa-results",
+     "title": "Reading the result",
+     "level": 3
+    },
+    {
+     "anchor": "mm-gbsa-docked",
+     "title": "Docked poses",
+     "level": 3
+    },
+    {
+     "anchor": "pmf",
+     "title": "Free-energy profiles and reweighting",
+     "level": 2
+    },
+    {
+     "anchor": "pmf-umbrella",
+     "title": "Umbrella sampling (WHAM)",
+     "level": 3
+    },
+    {
+     "anchor": "pmf-steered",
+     "title": "Steered MD (Jarzynski)",
+     "level": 3
+    },
+    {
+     "anchor": "reweighting",
+     "title": "Reweighting GaMD and plain MD",
+     "level": 3
+    },
+    {
+     "anchor": "pmf-metadynamics",
+     "title": "Metadynamics: free energy and convergence",
+     "level": 3
+    },
+    {
+     "anchor": "free-energy-plot",
+     "title": "The free-energy plot",
+     "level": 3
+    },
+    {
+     "anchor": "convergence",
+     "title": "Convergence and statistical errors",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "14-docking",
+   "title": "Docking and ligand poses",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "ligand-sets",
+     "title": "Ligand sets and the Ligands shelf",
+     "level": 2
+    },
+    {
+     "anchor": "how-the-windows-use-a-set",
+     "title": "How the windows use a set",
+     "level": 3
+    },
+    {
+     "anchor": "the-window-of-a-set",
+     "title": "The window of a set",
+     "level": 3
+    },
+    {
+     "anchor": "docking-poses",
+     "title": "The Docking poses",
+     "level": 3
+    },
+    {
+     "anchor": "docking",
+     "title": "Docking with AutoDock Vina",
+     "level": 2
+    },
+    {
+     "anchor": "before-docking",
+     "title": "Before you dock",
+     "level": 3
+    },
+    {
+     "anchor": "docking-window",
+     "title": "The Docking window",
+     "level": 3
+    },
+    {
+     "anchor": "docking-box",
+     "title": "Receptor and box",
+     "level": 3
+    },
+    {
+     "anchor": "docking-ligands",
+     "title": "Ligands",
+     "level": 3
+    },
+    {
+     "anchor": "docking-settings",
+     "title": "Settings",
+     "level": 3
+    },
+    {
+     "anchor": "docking-run",
+     "title": "Running",
+     "level": 3
+    },
+    {
+     "anchor": "docking-results",
+     "title": "Docking results",
+     "level": 2
+    },
+    {
+     "anchor": "rescoring",
+     "title": "MM-GBSA rescoring of docked poses",
+     "level": 2
+    },
+    {
+     "anchor": "ensemble-docking",
+     "title": "Ensemble docking",
+     "level": 2
+    },
+    {
+     "anchor": "score-pose",
+     "title": "Scoring a pose where it is",
+     "level": 2
+    },
+    {
+     "anchor": "poses-on-reference",
+     "title": "Building poses on a reference",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "15-ligand-based-design",
+   "title": "Ligand-based design and pharmacophores",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "lbdd",
+     "title": "Ligand-Based Design",
+     "level": 2
+    },
+    {
+     "anchor": "activity-data",
+     "title": "Step 1: Data",
+     "level": 3
+    },
+    {
+     "anchor": "cleaning",
+     "title": "Step 2: Cleaning",
+     "level": 3
+    },
+    {
+     "anchor": "models",
+     "title": "Step 3: Model",
+     "level": 3
+    },
+    {
+     "anchor": "predictions",
+     "title": "Step 4: Predict",
+     "level": 3
+    },
+    {
+     "anchor": "descriptors",
+     "title": "Molecular descriptors",
+     "level": 3
+    },
+    {
+     "anchor": "pharmacophores",
+     "title": "Pharmacophores",
+     "level": 2
+    },
+    {
+     "anchor": "pharmacophore-model",
+     "title": "Reading a model",
+     "level": 3
+    },
+    {
+     "anchor": "ligand-pharmacophore",
+     "title": "Ligand-based models",
+     "level": 3
+    },
+    {
+     "anchor": "structure-pharmacophore",
+     "title": "Structure-based models",
+     "level": 3
+    },
+    {
+     "anchor": "dynamic-pharmacophore",
+     "title": "Dynamic pharmacophores from MD",
+     "level": 3
+    },
+    {
+     "anchor": "compare-pharmacophores",
+     "title": "Comparing and exchanging models",
+     "level": 3
+    },
+    {
+     "anchor": "pharmacophore-screening",
+     "title": "Screening molecules against a model",
+     "level": 3
+    },
+    {
+     "anchor": "plif",
+     "title": "Interaction fingerprints (PLIF)",
+     "level": 3
+    },
+    {
+     "anchor": "pharmacophore-limits",
+     "title": "Files and limits",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "slug": "16-images-movies-and-methods",
+   "title": "Images, movies and Materials and Methods",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "export-image",
+     "title": "Export image",
+     "level": 2
+    },
+    {
+     "anchor": "figures-for-papers",
+     "title": "Figures for papers",
+     "level": 2
+    },
+    {
+     "anchor": "movies",
+     "title": "Movies",
+     "level": 2
+    },
+    {
+     "anchor": "movie-director",
+     "title": "Movie director",
+     "level": 2
+    },
+    {
+     "anchor": "director-tracks",
+     "title": "The script and its tracks",
+     "level": 3
+    },
+    {
+     "anchor": "offscreen",
+     "title": "Offscreen",
+     "level": 2
+    },
+    {
+     "anchor": "materials-and-methods",
+     "title": "Materials and methods",
+     "level": 2
+    },
+    {
+     "anchor": "methods-command",
+     "title": "The command",
+     "level": 3
+    },
+    {
+     "anchor": "methods-contents",
+     "title": "What it writes",
+     "level": 3
+    },
+    {
+     "anchor": "methods-automatic",
+     "title": "Written by itself",
+     "level": 3
+    },
+    {
+     "anchor": "methods-elsewhere",
+     "title": "In other places",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "slug": "17-databases-and-mcp",
+   "title": "Databases, AI agents and scripting",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "databases",
+     "title": "Databases",
+     "level": 2
+    },
+    {
+     "anchor": "the-databases-window",
+     "title": "The Databases window",
+     "level": 3
+    },
+    {
+     "anchor": "uniprot-search",
+     "title": "UniProt",
+     "level": 3
+    },
+    {
+     "anchor": "structures-search",
+     "title": "Structures: PDB and AlphaFold",
+     "level": 3
+    },
+    {
+     "anchor": "chembl-search",
+     "title": "ChEMBL",
+     "level": 3
+    },
+    {
+     "anchor": "pubmed-search",
+     "title": "PubMed",
+     "level": 3
+    },
+    {
+     "anchor": "database-tools",
+     "title": "The database tools",
+     "level": 3
+    },
+    {
+     "anchor": "mcp-server",
+     "title": "The MCP server",
+     "level": 2
+    },
+    {
+     "anchor": "mcp-privacy",
+     "title": "Your data and the model",
+     "level": 3
+    },
+    {
+     "anchor": "mcp-live",
+     "title": "The server inside the window",
+     "level": 3
+    },
+    {
+     "anchor": "mcp-client",
+     "title": "Connecting a client",
+     "level": 3
+    },
+    {
+     "anchor": "mcp-headless",
+     "title": "Without the window: molpylot-mcp",
+     "level": 3
+    },
+    {
+     "anchor": "mcp-security",
+     "title": "Who may connect",
+     "level": 3
+    },
+    {
+     "anchor": "mcp-what",
+     "title": "What an agent sees",
+     "level": 3
+    },
+    {
+     "anchor": "mcp-profiles",
+     "title": "Profiles: choosing the tools",
+     "level": 3
+    },
+    {
+     "anchor": "mcp-modules",
+     "title": "Filling a window for you",
+     "level": 3
+    },
+    {
+     "anchor": "provenance",
+     "title": "Who asked for a calculation",
+     "level": 3
+    },
+    {
+     "anchor": "mcp-call-log",
+     "title": "The call log",
+     "level": 3
+    },
+    {
+     "anchor": "all-tools",
+     "title": "All tools",
+     "level": 2
+    },
+    {
+     "anchor": "python-console",
+     "title": "The Python console",
+     "level": 2
+    },
+    {
+     "anchor": "scripts",
+     "title": "Scripts",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "18-settings",
+   "title": "Settings, components and updates",
+   "kind": "chapter",
+   "sections": [
+    {
+     "anchor": "settings-overview",
+     "title": "Settings overview",
+     "level": 2
+    },
+    {
+     "anchor": "preferences",
+     "title": "Preferences",
+     "level": 2
+    },
+    {
+     "anchor": "preferences-graphics",
+     "title": "Graphics",
+     "level": 3
+    },
+    {
+     "anchor": "preferences-surfaces",
+     "title": "Surfaces",
+     "level": 3
+    },
+    {
+     "anchor": "preferences-trajectories",
+     "title": "Trajectories",
+     "level": 3
+    },
+    {
+     "anchor": "preferences-history",
+     "title": "History",
+     "level": 3
+    },
+    {
+     "anchor": "preferences-projects",
+     "title": "Projects",
+     "level": 3
+    },
+    {
+     "anchor": "preferences-calculations",
+     "title": "Calculations",
+     "level": 3
+    },
+    {
+     "anchor": "preferences-jobs",
+     "title": "Jobs",
+     "level": 3
+    },
+    {
+     "anchor": "preferences-mcp",
+     "title": "MCP server",
+     "level": 3
+    },
+    {
+     "anchor": "preferences-network",
+     "title": "Network",
+     "level": 3
+    },
+    {
+     "anchor": "preferences-environments",
+     "title": "Environments",
+     "level": 3
+    },
+    {
+     "anchor": "physical-checks",
+     "title": "Physical checks",
+     "level": 2
+    },
+    {
+     "anchor": "components",
+     "title": "Components",
+     "level": 2
+    },
+    {
+     "anchor": "updates",
+     "title": "Updates and versions",
+     "level": 2
+    },
+    {
+     "anchor": "a-git-checkout-conda-or-a-virtual-environment-on-windows",
+     "title": "A git checkout (conda, or a virtual environment on Windows)",
+     "level": 3
+    },
+    {
+     "anchor": "a-standalone-package",
+     "title": "A standalone package",
+     "level": 3
+    },
+    {
+     "anchor": "the-microsoft-store-package",
+     "title": "The Microsoft Store package",
+     "level": 3
+    },
+    {
+     "anchor": "version-numbers",
+     "title": "Version numbers",
+     "level": 3
+    },
+    {
+     "anchor": "panels-and-layout",
+     "title": "Panels and layout",
+     "level": 2
+    },
+    {
+     "anchor": "windows",
+     "title": "Windows and WSL",
+     "level": 2
+    },
+    {
+     "anchor": "windows-ways",
+     "title": "Ways to run it on Windows",
+     "level": 3
+    },
+    {
+     "anchor": "windows-engines",
+     "title": "What runs where",
+     "level": 3
+    },
+    {
+     "anchor": "windows-problems",
+     "title": "Graphics, messages and common problems",
+     "level": 3
+    },
+    {
+     "anchor": "command-line",
+     "title": "Command line",
+     "level": 2
+    },
+    {
+     "anchor": "command-line-gui",
+     "title": "molpylot-gui",
+     "level": 3
+    },
+    {
+     "anchor": "command-line-molpylot",
+     "title": "molpylot",
+     "level": 3
+    },
+    {
+     "anchor": "command-line-mcp",
+     "title": "molpylot-mcp",
+     "level": 3
+    },
+    {
+     "anchor": "command-line-variables",
+     "title": "Environment variables",
+     "level": 3
+    },
+    {
+     "anchor": "settings-files",
+     "title": "Where settings are kept",
+     "level": 2
+    },
+    {
+     "anchor": "problem-report",
+     "title": "Problem report",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t00-tutorial-data",
+   "title": "About the tutorials and their data",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "the-tutorials",
+     "title": "The tutorials",
+     "level": 2
+    },
+    {
+     "anchor": "the-package",
+     "title": "The tutorial data package",
+     "level": 2
+    },
+    {
+     "anchor": "download",
+     "title": "Download and unpack",
+     "level": 2
+    },
+    {
+     "anchor": "running-a-tutorial-on-your-own-simulations",
+     "title": "Running a tutorial on your own simulations",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t01-first-simulation",
+   "title": "Your first simulation",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "1-fetch-ubiquitin-from-the-pdb",
+     "title": "1. Fetch ubiquitin from the PDB",
+     "level": 2
+    },
+    {
+     "anchor": "prepare",
+     "title": "2. Prepare it",
+     "level": 2
+    },
+    {
+     "anchor": "solvate",
+     "title": "3. Solvate it",
+     "level": 2
+    },
+    {
+     "anchor": "run",
+     "title": "4. Run it",
+     "level": 2
+    },
+    {
+     "anchor": "look",
+     "title": "5. A first look at the result",
+     "level": 2
+    },
+    {
+     "anchor": "precomputed",
+     "title": "6. The precomputed 1 µs run",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t02-importing-trajectories",
+   "title": "Importing a trajectory without its water",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "1-open-the-whole-system",
+     "title": "1. Open the whole system",
+     "level": 2
+    },
+    {
+     "anchor": "atoms",
+     "title": "2. Load the trajectory with an Atoms selection",
+     "level": 2
+    },
+    {
+     "anchor": "imaging",
+     "title": "3. Repair the box: PBC Wrap &amp; Center",
+     "level": 2
+    },
+    {
+     "anchor": "frame",
+     "title": "4. A structure from a frame",
+     "level": 2
+    },
+    {
+     "anchor": "export",
+     "title": "5. Export a part of the trajectory",
+     "level": 2
+    },
+    {
+     "anchor": "relink",
+     "title": "6. Save, move, find again",
+     "level": 2
+    },
+    {
+     "anchor": "import",
+     "title": "7. A run made elsewhere: Import job results",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t03-replicas-and-analysis",
+   "title": "Replicas and trajectory analysis",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "group",
+     "title": "1. Five entries, one group",
+     "level": 2
+    },
+    {
+     "anchor": "align",
+     "title": "2. Align first, on the right atoms",
+     "level": 2
+    },
+    {
+     "anchor": "analyses",
+     "title": "3. Four analyses, five replicas",
+     "level": 2
+    },
+    {
+     "anchor": "rmsd",
+     "title": "RMSD",
+     "level": 3
+    },
+    {
+     "anchor": "rmsf",
+     "title": "RMSF",
+     "level": 3
+    },
+    {
+     "anchor": "rg-dssp",
+     "title": "Radius of gyration and secondary structure",
+     "level": 3
+    },
+    {
+     "anchor": "convergence",
+     "title": "4. How converged is it?",
+     "level": 2
+    },
+    {
+     "anchor": "pca",
+     "title": "5. One PCA for the five replicas",
+     "level": 2
+    },
+    {
+     "anchor": "clusters",
+     "title": "6. Clusters, states and representative structures",
+     "level": 2
+    },
+    {
+     "anchor": "history",
+     "title": "7. The history and the Materials and Methods",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t04-plots-in-depth",
+   "title": "Plots in depth",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "1-load-the-three-replicas",
+     "title": "1. Load the three replicas",
+     "level": 2
+    },
+    {
+     "anchor": "2-five-analyses-to-read-together",
+     "title": "2. Five analyses to read together",
+     "level": 2
+    },
+    {
+     "anchor": "multi-replica",
+     "title": "3. Multi-replica plots",
+     "level": 2
+    },
+    {
+     "anchor": "color-by",
+     "title": "4. Color a plot by another analysis",
+     "level": 2
+    },
+    {
+     "anchor": "overlay",
+     "title": "5. A second quantity on the RMSF",
+     "level": 2
+    },
+    {
+     "anchor": "free-energy",
+     "title": "6. The free energy of two per-frame results",
+     "level": 2
+    },
+    {
+     "anchor": "network",
+     "title": "7. A correlation network",
+     "level": 2
+    },
+    {
+     "anchor": "export",
+     "title": "8. Edit and export",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t05-protein-ligand-complex",
+   "title": "A protein-ligand complex",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "1-fetch-1hsg-and-look-at-it",
+     "title": "1. Fetch 1HSG and look at it",
+     "level": 2
+    },
+    {
+     "anchor": "ligand",
+     "title": "2. Check the ligand's bonds",
+     "level": 2
+    },
+    {
+     "anchor": "prepare",
+     "title": "3. Prepare the system: what Molpylot decides",
+     "level": 2
+    },
+    {
+     "anchor": "parameters",
+     "title": "4. The parameters of indinavir",
+     "level": 2
+    },
+    {
+     "anchor": "5-solvate-and-simulate",
+     "title": "5. Solvate and simulate",
+     "level": 2
+    },
+    {
+     "anchor": "6-the-precomputed-simulations",
+     "title": "6. The precomputed simulations",
+     "level": 2
+    },
+    {
+     "anchor": "load",
+     "title": "7. Open the system and load the three replicas",
+     "level": 2
+    },
+    {
+     "anchor": "rmsd",
+     "title": "8. How stable is the ligand?",
+     "level": 2
+    },
+    {
+     "anchor": "flaps",
+     "title": "9. The flaps",
+     "level": 2
+    },
+    {
+     "anchor": "interactions",
+     "title": "10. What holds the ligand: hydrogen bonds, salt bridges, contacts",
+     "level": 2
+    },
+    {
+     "anchor": "water",
+     "title": "11. The water between the flaps and the ligand",
+     "level": 2
+    },
+    {
+     "anchor": "mmgbsa",
+     "title": "12. Binding energy and its hotspots",
+     "level": 2
+    },
+    {
+     "anchor": "diagram",
+     "title": "13. The interactions of a frame in 2D",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t06-jobs-on-a-cluster",
+   "title": "Running jobs on a cluster",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "header",
+     "title": "1. Save a job header",
+     "level": 2
+    },
+    {
+     "anchor": "write",
+     "title": "2. Write the job",
+     "level": 2
+    },
+    {
+     "anchor": "from-run-standard-md",
+     "title": "From Run Standard MD",
+     "level": 3
+    },
+    {
+     "anchor": "with-package-job-for-server",
+     "title": "With Package Job for Server…",
+     "level": 3
+    },
+    {
+     "anchor": "inside",
+     "title": "3. Look inside the job folder",
+     "level": 2
+    },
+    {
+     "anchor": "submit",
+     "title": "4. Copy it to the cluster and submit it",
+     "level": 2
+    },
+    {
+     "anchor": "resume",
+     "title": "5. Interrupt it and resume it",
+     "level": 2
+    },
+    {
+     "anchor": "extend",
+     "title": "6. Extend it",
+     "level": 2
+    },
+    {
+     "anchor": "import",
+     "title": "7. Bring it back",
+     "level": 2
+    },
+    {
+     "anchor": "fep",
+     "title": "8. Free-energy jobs",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t07-metal-sites",
+   "title": "Metal sites: bonded and nonbonded models",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "fetch",
+     "title": "1. Fetch 3HS4 and look at the zinc",
+     "level": 2
+    },
+    {
+     "anchor": "prepare",
+     "title": "2. Prepare the system",
+     "level": 2
+    },
+    {
+     "anchor": "plan",
+     "title": "3. Plan the bonded model",
+     "level": 2
+    },
+    {
+     "anchor": "nonbonded",
+     "title": "4. The nonbonded alternative",
+     "level": 2
+    },
+    {
+     "anchor": "load",
+     "title": "5. Load the six runs",
+     "level": 2
+    },
+    {
+     "anchor": "distances",
+     "title": "6. The distances from the zinc, six runs in one plot",
+     "level": 2
+    },
+    {
+     "anchor": "neighbours",
+     "title": "7. All the neighbours of the zinc, and its coordination number",
+     "level": 2
+    },
+    {
+     "anchor": "rmsd",
+     "title": "8. The active site and the protein: RMSD and RMSF",
+     "level": 2
+    },
+    {
+     "anchor": "methods",
+     "title": "9. Which model did each run use?",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t08-membranes",
+   "title": "Membranes and membrane proteins",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "build",
+     "title": "1. Build a membrane system",
+     "level": 2
+    },
+    {
+     "anchor": "orientation",
+     "title": "Orientation",
+     "level": 3
+    },
+    {
+     "anchor": "lipids",
+     "title": "Lipids",
+     "level": 3
+    },
+    {
+     "anchor": "box-water-and-ions",
+     "title": "Box, water and ions",
+     "level": 3
+    },
+    {
+     "anchor": "build-it",
+     "title": "Build it",
+     "level": 3
+    },
+    {
+     "anchor": "bilayers",
+     "title": "2. Two bilayers, three replicas each",
+     "level": 2
+    },
+    {
+     "anchor": "area",
+     "title": "Area per lipid",
+     "level": 3
+    },
+    {
+     "anchor": "order",
+     "title": "Order of the tails",
+     "level": 3
+    },
+    {
+     "anchor": "thickness",
+     "title": "Thickness and the density profile",
+     "level": 3
+    },
+    {
+     "anchor": "diffusion",
+     "title": "Lateral diffusion",
+     "level": 3
+    },
+    {
+     "anchor": "tilt",
+     "title": "Cholesterol is upright",
+     "level": 3
+    },
+    {
+     "anchor": "protein",
+     "title": "3. A membrane protein: the A2A receptor",
+     "level": 2
+    },
+    {
+     "anchor": "a2a-rmsd",
+     "title": "The helices and their RMSD",
+     "level": 3
+    },
+    {
+     "anchor": "a2a-tilt",
+     "title": "Tilt of the bundle",
+     "level": 3
+    },
+    {
+     "anchor": "a2a-lipids",
+     "title": "Annular lipids and their residence times",
+     "level": 3
+    },
+    {
+     "anchor": "a2a-density",
+     "title": "The protein and the lipids across the membrane",
+     "level": 3
+    },
+    {
+     "anchor": "a2a-thickness",
+     "title": "Thickness around the receptor",
+     "level": 3
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t09-enhanced-sampling",
+   "title": "Enhanced sampling on alanine dipeptide",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "1-the-system-and-its-two-torsions",
+     "title": "1. The system and its two torsions",
+     "level": 2
+    },
+    {
+     "anchor": "windows",
+     "title": "2. The four windows",
+     "level": 2
+    },
+    {
+     "anchor": "short-run",
+     "title": "3. Run a short metadynamics yourself",
+     "level": 2
+    },
+    {
+     "anchor": "plain-md",
+     "title": "4. Plain MD: what it gives and what it does not",
+     "level": 2
+    },
+    {
+     "anchor": "metad",
+     "title": "5. Metadynamics: three estimates and their convergence",
+     "level": 2
+    },
+    {
+     "anchor": "gamd",
+     "title": "6. GaMD: reweighting the boost",
+     "level": 2
+    },
+    {
+     "anchor": "umbrella",
+     "title": "7. Umbrella sampling: the WHAM profile",
+     "level": 2
+    },
+    {
+     "anchor": "steered",
+     "title": "8. Steered MD: the work of the pulls",
+     "level": 2
+    },
+    {
+     "anchor": "compare",
+     "title": "9. The methods together",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t10-relative-fep",
+   "title": "Relative binding free energies with FEP",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "series",
+     "title": "1. The series on the Ligands shelf",
+     "level": 2
+    },
+    {
+     "anchor": "mapping",
+     "title": "2. How two ligands map",
+     "level": 2
+    },
+    {
+     "anchor": "plan",
+     "title": "3. Plan a campaign",
+     "level": 2
+    },
+    {
+     "anchor": "protocol",
+     "title": "4. The protocol and its cost",
+     "level": 2
+    },
+    {
+     "anchor": "edge",
+     "title": "5. Inspect an edge",
+     "level": 2
+    },
+    {
+     "anchor": "jobs",
+     "title": "6. Prepare, and write the jobs for a cluster",
+     "level": 2
+    },
+    {
+     "anchor": "open",
+     "title": "7. Open the finished campaign",
+     "level": 2
+    },
+    {
+     "anchor": "analyze",
+     "title": "8. Analyze",
+     "level": 2
+    },
+    {
+     "anchor": "experiment",
+     "title": "9. Add the experimental values",
+     "level": 2
+    },
+    {
+     "anchor": "plots",
+     "title": "10. The plots",
+     "level": 2
+    },
+    {
+     "anchor": "diagnostics",
+     "title": "11. The diagnostics of a leg",
+     "level": 2
+    },
+    {
+     "anchor": "outliers",
+     "title": "12. The outliers",
+     "level": 2
+    },
+    {
+     "anchor": "methods",
+     "title": "13. The Materials and Methods",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t11-docking-and-drug-discovery",
+   "title": "Docking and ligand-based design",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "set",
+     "title": "1. A set of inhibitors",
+     "level": 2
+    },
+    {
+     "anchor": "redocking",
+     "title": "2. The receptor and a first test: redocking indinavir",
+     "level": 2
+    },
+    {
+     "anchor": "docking-set",
+     "title": "3. Docking the set",
+     "level": 2
+    },
+    {
+     "anchor": "rescoring",
+     "title": "4. MM-GBSA rescoring of the poses",
+     "level": 2
+    },
+    {
+     "anchor": "score-pose",
+     "title": "Scoring the crystal pose where it is",
+     "level": 3
+    },
+    {
+     "anchor": "poses",
+     "title": "5. Poses for analogues",
+     "level": 2
+    },
+    {
+     "anchor": "clusters",
+     "title": "6. Conformations from the simulations",
+     "level": 2
+    },
+    {
+     "anchor": "ensemble",
+     "title": "7. Ensemble docking",
+     "level": 2
+    },
+    {
+     "anchor": "pharmacophores",
+     "title": "8. Pharmacophores",
+     "level": 2
+    },
+    {
+     "anchor": "lbdd",
+     "title": "9. From the measured affinities to a model",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t12-sequences-and-structures",
+   "title": "Sequences, mutations and structure comparison",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "open",
+     "title": "1. Open the open and the closed enzyme",
+     "level": 2
+    },
+    {
+     "anchor": "sequence",
+     "title": "2. Read the sequence",
+     "level": 2
+    },
+    {
+     "anchor": "uniprot",
+     "title": "3. Put the UniProt annotations on the structure",
+     "level": 2
+    },
+    {
+     "anchor": "blast",
+     "title": "4. Find homologues with BLAST",
+     "level": 2
+    },
+    {
+     "anchor": "conservation",
+     "title": "5. Align the homologues and score the conservation",
+     "level": 2
+    },
+    {
+     "anchor": "mutate",
+     "title": "6. Mutate a conserved arginine",
+     "level": 2
+    },
+    {
+     "anchor": "superpose",
+     "title": "7. Superpose the open and the closed enzyme",
+     "level": 2
+    },
+    {
+     "anchor": "interface",
+     "title": "8. Which residues hold the ligand?",
+     "level": 2
+    },
+    {
+     "anchor": "summary",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "t13-ai-agents-mcp",
+   "title": "Driving Molpylot from an AI agent",
+   "kind": "tutorial",
+   "sections": [
+    {
+     "anchor": "before-you-start",
+     "title": "Before you start",
+     "level": 2
+    },
+    {
+     "anchor": "start",
+     "title": "1. Start the server of the window",
+     "level": 2
+    },
+    {
+     "anchor": "connect",
+     "title": "2. Connect a client",
+     "level": 2
+    },
+    {
+     "anchor": "profiles",
+     "title": "3. Choose the tools the agent sees",
+     "level": 2
+    },
+    {
+     "anchor": "load",
+     "title": "4. Ask the agent to load the replicas",
+     "level": 2
+    },
+    {
+     "anchor": "analyze",
+     "title": "5. Align and analyze in plain words",
+     "level": 2
+    },
+    {
+     "anchor": "provenance",
+     "title": "6. Who asked, and how to undo",
+     "level": 2
+    },
+    {
+     "anchor": "methods",
+     "title": "7. The Materials and Methods",
+     "level": 2
+    },
+    {
+     "anchor": "limits",
+     "title": "8. What an agent cannot do",
+     "level": 2
+    },
+    {
+     "anchor": "headless",
+     "title": "9. Without the window: molpylot-mcp",
+     "level": 2
+    },
+    {
+     "anchor": "what-you-learned",
+     "title": "What you learned",
+     "level": 2
+    },
+    {
+     "anchor": "going-further",
+     "title": "Going further",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "tools",
+   "title": "Tool reference",
+   "kind": "reference",
+   "sections": [
+    {
+     "anchor": "group-core",
+     "title": "Structures and simulation inputs",
+     "level": 2
+    },
+    {
+     "anchor": "tool-fetch_structure",
+     "title": "Fetch structure from the RCSB PDB",
+     "level": 3
+    },
+    {
+     "anchor": "tool-generate_simulation_inputs",
+     "title": "Generate Amber/GROMACS inputs",
+     "level": 3
+    },
+    {
+     "anchor": "tool-load_structure",
+     "title": "Load structure (PDB, mmCIF, GRO, PRMTOP, PSF, SDF, MOL2 ...)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-solvate_system",
+     "title": "Solvate system (water box + ions)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_system_summary",
+     "title": "Summarize active system",
+     "level": 3
+    },
+    {
+     "anchor": "group-prep",
+     "title": "Selections and ligands",
+     "level": 2
+    },
+    {
+     "anchor": "tool-add_ligand_from_file",
+     "title": "Add ligand from file",
+     "level": 3
+    },
+    {
+     "anchor": "tool-assign_parameters",
+     "title": "Assign a parameter set to the active entry",
+     "level": 3
+    },
+    {
+     "anchor": "tool-enumerate_ligand_states",
+     "title": "Enumerate ligand protonation/tautomer states",
+     "level": 3
+    },
+    {
+     "anchor": "tool-ligand_bond_orders",
+     "title": "Ligand bond orders and charges (read or correct)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_parameter_sets",
+     "title": "Parameter sets of the session",
+     "level": 3
+    },
+    {
+     "anchor": "tool-parameterize_ligand",
+     "title": "Parameterize ligand (RESP + GAFF2/OpenFF)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-select_atoms",
+     "title": "Select atoms",
+     "level": 3
+    },
+    {
+     "anchor": "group-protein",
+     "title": "Protein preparation",
+     "level": 2
+    },
+    {
+     "anchor": "tool-analyze_structure",
+     "title": "Analyze structure problems",
+     "level": 3
+    },
+    {
+     "anchor": "tool-assign_protonation_states",
+     "title": "Assign protonation states (PROPKA)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-cap_termini",
+     "title": "Cap termini (ACE/NME)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-complete_protein",
+     "title": "Complete side chains and loops",
+     "level": 3
+    },
+    {
+     "anchor": "tool-convert_selenomethionines",
+     "title": "Convert MSE to MET",
+     "level": 3
+    },
+    {
+     "anchor": "tool-delete_residues",
+     "title": "Delete residues",
+     "level": 3
+    },
+    {
+     "anchor": "tool-delete_waters",
+     "title": "Delete waters",
+     "level": 3
+    },
+    {
+     "anchor": "tool-model_loop",
+     "title": "Model a loop between two residues",
+     "level": 3
+    },
+    {
+     "anchor": "tool-prepare_protein",
+     "title": "Protein setup (repair, protonate, refine)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_force_fields",
+     "title": "Record the force fields of an entry",
+     "level": 3
+    },
+    {
+     "anchor": "tool-minimize_structure",
+     "title": "Restrained minimization",
+     "level": 3
+    },
+    {
+     "anchor": "tool-save_structure",
+     "title": "Save structure (PDB / mmCIF / GRO)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_protonation_state",
+     "title": "Set protonation state",
+     "level": 3
+    },
+    {
+     "anchor": "group-special",
+     "title": "Modified residues, covalent ligands, metals",
+     "level": 2
+    },
+    {
+     "anchor": "tool-attach_covalent_ligand",
+     "title": "Attach covalent ligand",
+     "level": 3
+    },
+    {
+     "anchor": "tool-edit_metal_site_terms",
+     "title": "Edit metal site terms",
+     "level": 3
+    },
+    {
+     "anchor": "tool-find_metal_sites",
+     "title": "Find metal sites",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_metal_site",
+     "title": "Get metal site",
+     "level": 3
+    },
+    {
+     "anchor": "tool-load_saved_parameters",
+     "title": "Load saved parameters",
+     "level": 3
+    },
+    {
+     "anchor": "tool-parameterize_metal_sites",
+     "title": "Parameterize metal sites (bonded model)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-parameterize_special_residue",
+     "title": "Parameterize special residue",
+     "level": 3
+    },
+    {
+     "anchor": "tool-plan_metal_site",
+     "title": "Plan metal site",
+     "level": 3
+    },
+    {
+     "anchor": "tool-validate_metal_site",
+     "title": "Validate metal site",
+     "level": 3
+    },
+    {
+     "anchor": "group-cofactors",
+     "title": "Cofactor library",
+     "level": 2
+    },
+    {
+     "anchor": "tool-assign_cofactor_parameters",
+     "title": "Assign cofactor parameters from the library",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_cofactor_library",
+     "title": "Cofactor library (pre-parameterized cofactors)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-import_amber_parameters",
+     "title": "Import Amber parameters (mol2 / prep / lib + frcmod, or a folder)",
+     "level": 3
+    },
+    {
+     "anchor": "group-ligand_workflow",
+     "title": "Advanced ligand parameters",
+     "level": 2
+    },
+    {
+     "anchor": "tool-get_ligand_workflow",
+     "title": "Advanced ligand parameterization status",
+     "level": 3
+    },
+    {
+     "anchor": "tool-ligand_charges_from_conformers",
+     "title": "Ligand charges from several conformations",
+     "level": 3
+    },
+    {
+     "anchor": "tool-ligand_esp_check",
+     "title": "Ligand ESP check and extra points",
+     "level": 3
+    },
+    {
+     "anchor": "tool-ligand_esp_map",
+     "title": "QM electrostatic potential map of a ligand",
+     "level": 3
+    },
+    {
+     "anchor": "tool-scan_ligand_torsion",
+     "title": "QM scan of a ligand torsion",
+     "level": 3
+    },
+    {
+     "anchor": "tool-fit_ligand_torsion",
+     "title": "Refit a ligand torsion to QM",
+     "level": 3
+    },
+    {
+     "anchor": "tool-start_ligand_workflow",
+     "title": "Start the advanced ligand parameterization",
+     "level": 3
+    },
+    {
+     "anchor": "group-session",
+     "title": "Session, entries and display",
+     "level": 2
+    },
+    {
+     "anchor": "tool-color_atoms",
+     "title": "Color atoms",
+     "level": 3
+    },
+    {
+     "anchor": "tool-define_selection",
+     "title": "Define named selection",
+     "level": 3
+    },
+    {
+     "anchor": "tool-delete_entry",
+     "title": "Delete entry",
+     "level": 3
+    },
+    {
+     "anchor": "tool-delete_selection",
+     "title": "Delete named selection",
+     "level": 3
+    },
+    {
+     "anchor": "tool-duplicate_entry",
+     "title": "Duplicate entry",
+     "level": 3
+    },
+    {
+     "anchor": "tool-export_entry",
+     "title": "Export entry (.msentry)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-group_entries",
+     "title": "Group entries",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_entry_history",
+     "title": "History of an entry's calculations",
+     "level": 3
+    },
+    {
+     "anchor": "tool-import_entry",
+     "title": "Import entry (.msentry)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_entries",
+     "title": "List entries",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_selections",
+     "title": "List named selections",
+     "level": 3
+    },
+    {
+     "anchor": "tool-generate_methods_section",
+     "title": "Materials and Methods (text and references)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-open_project",
+     "title": "Open project",
+     "level": 3
+    },
+    {
+     "anchor": "tool-redo",
+     "title": "Redo",
+     "level": 3
+    },
+    {
+     "anchor": "tool-relink_trajectory",
+     "title": "Relink trajectory files (moved or not found)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-rename_entry",
+     "title": "Rename entry",
+     "level": 3
+    },
+    {
+     "anchor": "tool-rename_group",
+     "title": "Rename group",
+     "level": 3
+    },
+    {
+     "anchor": "tool-save_project",
+     "title": "Save project (whole session)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_active_entry",
+     "title": "Set active entry",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_entry_visibility",
+     "title": "Show / hide entries",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_representation",
+     "title": "Show / hide representation",
+     "level": 3
+    },
+    {
+     "anchor": "tool-ungroup_entries",
+     "title": "Take entries out of their group",
+     "level": 3
+    },
+    {
+     "anchor": "tool-treat_group_as_replicas",
+     "title": "Treat a group of simulations as replicas",
+     "level": 3
+    },
+    {
+     "anchor": "tool-undo",
+     "title": "Undo last change",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_frame_updates",
+     "title": "Update every frame (selections, colors, structure)",
+     "level": 3
+    },
+    {
+     "anchor": "group-vision",
+     "title": "Images and movies",
+     "level": 2
+    },
+    {
+     "anchor": "tool-capture_viewport",
+     "title": "Capture 3D view (PNG)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-render_movie",
+     "title": "Render a movie (MP4, WebM, GIF, PNG)",
+     "level": 3
+    },
+    {
+     "anchor": "group-views",
+     "title": "Saved views and states",
+     "level": 2
+    },
+    {
+     "anchor": "tool-manage_views",
+     "title": "Saved views and states (save, recall, list, delete)",
+     "level": 3
+    },
+    {
+     "anchor": "group-analysis",
+     "title": "Trajectories and analysis",
+     "level": 2
+    },
+    {
+     "anchor": "tool-animate_principal_component",
+     "title": "Animate principal component",
+     "level": 3
+    },
+    {
+     "anchor": "tool-assign_states",
+     "title": "Assign a conformational state to frames",
+     "level": 3
+    },
+    {
+     "anchor": "tool-cancel_analysis",
+     "title": "Cancel analysis",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_cavity_volume",
+     "title": "Cavity (pocket) volume over the trajectory",
+     "level": 3
+    },
+    {
+     "anchor": "tool-recluster_som",
+     "title": "Change SOM cluster count without retraining",
+     "level": 3
+    },
+    {
+     "anchor": "tool-color_by_cluster",
+     "title": "Color entries by cluster",
+     "level": 3
+    },
+    {
+     "anchor": "tool-color_by_analysis",
+     "title": "Color residues by an analysis (RMSF ...)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-combine_replicas",
+     "title": "Combine entries as replicas (shared frames)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-states_from_clustering",
+     "title": "Conformational states from a clustering / SOM",
+     "level": 3
+    },
+    {
+     "anchor": "tool-delete_analysis",
+     "title": "Delete analysis result",
+     "level": 3
+    },
+    {
+     "anchor": "tool-delete_states",
+     "title": "Delete conformational states",
+     "level": 3
+    },
+    {
+     "anchor": "tool-export_analysis",
+     "title": "Export analysis (CSV)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-export_trajectory",
+     "title": "Export trajectory (frames as shown)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_analysis",
+     "title": "Get analysis result",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_graph_embedding",
+     "title": "Graph embedding and state classification (MDGraphEmb)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_analyses",
+     "title": "List analyses",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_states",
+     "title": "List conformational states",
+     "level": 3
+    },
+    {
+     "anchor": "tool-load_trajectory",
+     "title": "Load trajectory",
+     "level": 3
+    },
+    {
+     "anchor": "tool-image_trajectory",
+     "title": "Make molecules whole and center (PBC)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_mmgbsa",
+     "title": "MM-GBSA binding free energy and per-residue decomposition",
+     "level": 3
+    },
+    {
+     "anchor": "tool-extract_region_frames",
+     "title": "New entry from a region of an RMSD / PCA plot",
+     "level": 3
+    },
+    {
+     "anchor": "tool-extract_frames",
+     "title": "New entry from cluster / neuron frames",
+     "level": 3
+    },
+    {
+     "anchor": "tool-structure_from_frame",
+     "title": "New structure from a trajectory frame",
+     "level": 3
+    },
+    {
+     "anchor": "tool-plot_analysis",
+     "title": "Plot analysis (PNG)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-show_porcupine",
+     "title": "Porcupine plot of a principal component (3D arrows)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_cavity_properties",
+     "title": "Properties of a cavity in one frame",
+     "level": 3
+    },
+    {
+     "anchor": "tool-rename_state",
+     "title": "Rename a conformational state",
+     "level": 3
+    },
+    {
+     "anchor": "tool-compute_contact_map",
+     "title": "Residue-residue contact map (contact frequency)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_analysis",
+     "title": "Run trajectory analysis (RMSD, RMSF, PCA, clusters, H-bonds, SASA ...)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_salt_bridges",
+     "title": "Salt bridges: persistence and distances",
+     "level": 3
+    },
+    {
+     "anchor": "tool-select_by_analysis",
+     "title": "Select residues by an analysis value",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_som_analysis",
+     "title": "Self-organizing map (SOMMD)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-show_cavity_surface",
+     "title": "Show or hide the cavity surface in 3D",
+     "level": 3
+    },
+    {
+     "anchor": "tool-show_contact_graph",
+     "title": "Show or hide the contact graph in 3D",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_current_frame",
+     "title": "Show trajectory frame",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_water_bridges",
+     "title": "Water bridges and structural waters",
+     "level": 3
+    },
+    {
+     "anchor": "group-dynamics",
+     "title": "Advanced analyses: correlation networks, distance fluctuations, convergence, pores, Markov models, lipids",
+     "level": 2
+    },
+    {
+     "anchor": "tool-analyze_allosteric_network",
+     "title": "Allosteric (correlation) network: hinge residues and communities",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_lipid_contacts",
+     "title": "Annular lipids and lipid residence times",
+     "level": 3
+    },
+    {
+     "anchor": "tool-map_bilayer_thickness",
+     "title": "Bilayer thickness map around a membrane protein",
+     "level": 3
+    },
+    {
+     "anchor": "tool-find_communication_paths",
+     "title": "Communication paths of a network (optimal, suboptimal)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_convergence",
+     "title": "Convergence and statistical error (block averaging)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_distance_fluctuation",
+     "title": "Distance fluctuation: coordinated residues",
+     "level": 3
+    },
+    {
+     "anchor": "tool-build_markov_model",
+     "title": "Markov state model (timescales, macrostates, MFPT)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-profile_pore",
+     "title": "Pore / channel radius profile and gate",
+     "level": 3
+    },
+    {
+     "anchor": "tool-show_residue_pairs",
+     "title": "Show residue pairs in 3D (correlations, network, communities, DF)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-show_allosteric_path",
+     "title": "Show the communication paths in 3D",
+     "level": 3
+    },
+    {
+     "anchor": "tool-show_pore",
+     "title": "Show the pore lumen in 3D",
+     "level": 3
+    },
+    {
+     "anchor": "group-superposition",
+     "title": "Superposition",
+     "level": 2
+    },
+    {
+     "anchor": "tool-align_trajectories",
+     "title": "Align many simulations (own frame, common frame or a structure)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-align_structures",
+     "title": "Superpose structures (align / super / kabsch)",
+     "level": 3
+    },
+    {
+     "anchor": "group-bio",
+     "title": "Sequences",
+     "level": 2
+    },
+    {
+     "anchor": "tool-get_blast_results",
+     "title": "BLAST results",
+     "level": 3
+    },
+    {
+     "anchor": "tool-color_by_conservation",
+     "title": "Color by conservation grades",
+     "level": 3
+    },
+    {
+     "anchor": "tool-align_sequences",
+     "title": "Multiple sequence alignment of entries",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_blast_search",
+     "title": "Remote BLAST of a chain (NCBI or EMBL-EBI)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-calculate_conservation",
+     "title": "Residue conservation (Shannon entropy)",
+     "level": 3
+    },
+    {
+     "anchor": "group-annotation",
+     "title": "Labels and measurements",
+     "level": 2
+    },
+    {
+     "anchor": "tool-add_label",
+     "title": "Add a label to the 3D view",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_annotation_visibility",
+     "title": "Hide or show labels and measurements",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_annotations",
+     "title": "List annotations",
+     "level": 3
+    },
+    {
+     "anchor": "tool-add_dihedral_measurement",
+     "title": "Measure a dihedral angle",
+     "level": 3
+    },
+    {
+     "anchor": "tool-add_distance_measurement",
+     "title": "Measure a distance",
+     "level": 3
+    },
+    {
+     "anchor": "tool-add_angle_measurement",
+     "title": "Measure an angle",
+     "level": 3
+    },
+    {
+     "anchor": "tool-reposition_label",
+     "title": "Move a label",
+     "level": 3
+    },
+    {
+     "anchor": "tool-remove_annotation",
+     "title": "Remove annotations",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_label_style",
+     "title": "Style a label",
+     "level": 3
+    },
+    {
+     "anchor": "group-interactions",
+     "title": "Interactions",
+     "level": 2
+    },
+    {
+     "anchor": "tool-find_interactions",
+     "title": "Find interactions (H-bonds, salt bridges, π-stacking …)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_interaction_visibility",
+     "title": "Hide or show found interactions",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_interactions",
+     "title": "List found interactions",
+     "level": 3
+    },
+    {
+     "anchor": "tool-remove_interactions",
+     "title": "Remove found interactions",
+     "level": 3
+    },
+    {
+     "anchor": "group-structure",
+     "title": "Interfaces, mutations, conformations, figures",
+     "level": 2
+    },
+    {
+     "anchor": "tool-alanine_scan",
+     "title": "Alanine scanning (contacts lost by each residue)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-map_residue_data",
+     "title": "Color by experimental data per residue (HDX-MS, variants …)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-compare_conformations",
+     "title": "Compare two conformations (apo / holo displacement)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_interface",
+     "title": "Interface analysis (buried area, contacts, hotspots)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-morph_structures",
+     "title": "Morph between two conformations (trajectory, GIF / MP4)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-mutate_residue",
+     "title": "Mutate a residue (rotamer, clashes, contacts lost / gained)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-prepare_pocket_view",
+     "title": "Publication view of a ligand pocket",
+     "level": 3
+    },
+    {
+     "anchor": "tool-prepare_interface_view",
+     "title": "Publication view of an interface (partners, contacts, hotspots)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-renumber_residues",
+     "title": "Renumber residues (add or subtract a number, or start at N)",
+     "level": 3
+    },
+    {
+     "anchor": "group-audit",
+     "title": "Equilibration audit",
+     "level": 2
+    },
+    {
+     "anchor": "tool-audit_equilibration",
+     "title": "Audit MD equilibration (logs)",
+     "level": 3
+    },
+    {
+     "anchor": "group-membrane",
+     "title": "Membranes",
+     "level": 2
+    },
+    {
+     "anchor": "tool-build_membrane_system",
+     "title": "Build a membrane system (lipid bilayer, water, ions)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_lipids",
+     "title": "List the lipids of the membrane builder",
+     "level": 3
+    },
+    {
+     "anchor": "tool-orient_in_membrane",
+     "title": "Orient a protein in the membrane",
+     "level": 3
+    },
+    {
+     "anchor": "group-md",
+     "title": "Molecular dynamics",
+     "level": 2
+    },
+    {
+     "anchor": "tool-extend_md_simulation",
+     "title": "Extend an MD simulation (OpenMM checkpoint)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_md_simulations",
+     "title": "List MD simulations",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_md_protocol",
+     "title": "MD protocol (presets and stages)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_md_simulation",
+     "title": "MD simulation status",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_md_protocol",
+     "title": "Run a staged MD protocol (OpenMM)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-cancel_md_simulation",
+     "title": "Stop MD simulation",
+     "level": 3
+    },
+    {
+     "anchor": "tool-write_md_protocol",
+     "title": "Write a staged MD protocol (Amber/GROMACS inputs)",
+     "level": 3
+    },
+    {
+     "anchor": "group-enhanced",
+     "title": "Enhanced sampling",
+     "level": 2
+    },
+    {
+     "anchor": "tool-compute_free_energy",
+     "title": "Free energy of per-frame values (GaMD reweighting)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_gamd",
+     "title": "GaMD: reweighting and boost diagnostics",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_gamd",
+     "title": "Gaussian accelerated MD (GaMD)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-compute_pmf",
+     "title": "PMF of umbrella sampling / steered MD",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_steered_md",
+     "title": "Steered MD (constant-velocity pulling)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_steered_md",
+     "title": "Steered MD: Jarzynski and work diagnostics",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_umbrella_sampling",
+     "title": "Umbrella sampling (windows + WHAM)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_umbrella_sampling",
+     "title": "Umbrella sampling: WHAM and diagnostics",
+     "level": 3
+    },
+    {
+     "anchor": "group-metadynamics",
+     "title": "Collective variables and metadynamics",
+     "level": 2
+    },
+    {
+     "anchor": "tool-build_path",
+     "title": "Build a path for path collective variables",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_collective_variables",
+     "title": "Collective variables (kinds, paths, funnels)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-write_plumed_input",
+     "title": "Collective variables and bias as a PLUMED input",
+     "level": 3
+    },
+    {
+     "anchor": "tool-compute_collective_variables",
+     "title": "Compute collective variables on a trajectory",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_metadynamics",
+     "title": "Free energy of a metadynamics run (convergence, binding)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-setup_funnel",
+     "title": "Funnel of funnel metadynamics (placed and drawn in 3D, or removed)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_metadynamics",
+     "title": "Metadynamics (well-tempered, funnel)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-evaluate_path",
+     "title": "Path collective variables (s, z) of a trajectory",
+     "level": 3
+    },
+    {
+     "anchor": "tool-train_deep_tica",
+     "title": "Train a Deep-TICA collective variable (neural network, slow modes)",
+     "level": 3
+    },
+    {
+     "anchor": "group-docking",
+     "title": "Drug discovery: docking (AutoDock Vina)",
+     "level": 2
+    },
+    {
+     "anchor": "tool-set_docking_box",
+     "title": "Docking box (around a ligand or a pocket, drawn in 3D, or removed)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_docking",
+     "title": "Docking with AutoDock Vina",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_ensemble_docking",
+     "title": "Ensemble docking (several receptor conformations)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-export_docking_poses",
+     "title": "Export docked poses (SDF)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-learn_ensemble_scoring",
+     "title": "Learn the receptors and the scoring of an ensemble",
+     "level": 3
+    },
+    {
+     "anchor": "tool-rescore_docking_poses",
+     "title": "Rescore docked poses with MM-GBSA (minimized in GB solvent)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-score_ensemble_docking",
+     "title": "Score ligands with a learned ensemble scoring",
+     "level": 3
+    },
+    {
+     "anchor": "tool-show_docking_pose",
+     "title": "Show a docked pose with its interactions",
+     "level": 3
+    },
+    {
+     "anchor": "tool-score_ligand_pose",
+     "title": "Vina score of a ligand pose (optionally optimized)",
+     "level": 3
+    },
+    {
+     "anchor": "group-ligands",
+     "title": "Ligand sets: ligands, their poses and the calculations behind them",
+     "level": 2
+    },
+    {
+     "anchor": "tool-pose_ligands_on_reference",
+     "title": "Build poses on a reference ligand (rows without 3D)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-create_ligand_set",
+     "title": "Create a ligand set",
+     "level": 3
+    },
+    {
+     "anchor": "tool-delete_ligand_set",
+     "title": "Delete a ligand set",
+     "level": 3
+    },
+    {
+     "anchor": "tool-edit_ligand_set",
+     "title": "Edit a ligand set (rename, pin, current pose, remove, values)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-export_docking_run",
+     "title": "Export a docking run (.msdock)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-export_ligand_set",
+     "title": "Export a ligand set (SDF, CSV, Excel, .mslig)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-import_docking_run",
+     "title": "Import a docking run (.msdock) into Ligands and Structures",
+     "level": 3
+    },
+    {
+     "anchor": "tool-import_ligand_set",
+     "title": "Import a ligand dataset (.mslig)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-import_ligands",
+     "title": "Import ligands into a set (files, SMILES, a structure)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-include_poses",
+     "title": "Include or exclude poses in a Docking poses entry",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_ligand_sets",
+     "title": "List the ligand sets",
+     "level": 3
+    },
+    {
+     "anchor": "tool-merge_ligand_sets",
+     "title": "Merge ligand sets (unify the runs that compare)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-docking_poses",
+     "title": "Open the Docking poses of a docking run (filters, poses included)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_ligand_set",
+     "title": "Rows, columns and poses of a ligand set",
+     "level": 3
+    },
+    {
+     "anchor": "tool-show_ligand_pose",
+     "title": "Show a pose of a ligand in 3D",
+     "level": 3
+    },
+    {
+     "anchor": "tool-split_ligand_set",
+     "title": "Split a merged ligand set into its sets",
+     "level": 3
+    },
+    {
+     "anchor": "group-lbdd",
+     "title": "Drug discovery: ligand based (QSAR, screening)",
+     "level": 2
+    },
+    {
+     "anchor": "tool-fetch_target_activities",
+     "title": "Activities of a target from databases",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_lbdd",
+     "title": "Activity sets, libraries and models",
+     "level": 3
+    },
+    {
+     "anchor": "tool-clean_activity_data",
+     "title": "Clean activity data into a compound library",
+     "level": 3
+    },
+    {
+     "anchor": "tool-compare_lbdd_models",
+     "title": "Compare QSAR model types",
+     "level": 3
+    },
+    {
+     "anchor": "tool-find_best_lbdd_model",
+     "title": "Find the best QSAR model (model types x representations)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-import_lbdd_library",
+     "title": "Import compound library",
+     "level": 3
+    },
+    {
+     "anchor": "tool-import_activity_records",
+     "title": "Import measured activities from a file",
+     "level": 3
+    },
+    {
+     "anchor": "tool-lbdd_descriptors",
+     "title": "Molecular descriptors and fingerprints",
+     "level": 3
+    },
+    {
+     "anchor": "tool-predict_lbdd",
+     "title": "Predict activities and atom importance",
+     "level": 3
+    },
+    {
+     "anchor": "tool-edit_lbdd_model",
+     "title": "Rename or remove a QSAR model of the project",
+     "level": 3
+    },
+    {
+     "anchor": "tool-train_lbdd_model",
+     "title": "Train QSAR model",
+     "level": 3
+    },
+    {
+     "anchor": "group-pharmacophore",
+     "title": "Drug discovery: pharmacophores and interaction fingerprints",
+     "level": 2
+    },
+    {
+     "anchor": "tool-compare_pharmacophores",
+     "title": "Compare and build consensus",
+     "level": 3
+    },
+    {
+     "anchor": "tool-dynamic_pharmacophore",
+     "title": "Dynamic MD pharmacophore",
+     "level": 3
+    },
+    {
+     "anchor": "tool-export_pharmacophore",
+     "title": "Export pharmacophore",
+     "level": 3
+    },
+    {
+     "anchor": "tool-fit_pharmacophore",
+     "title": "Fit a molecule to a pharmacophore",
+     "level": 3
+    },
+    {
+     "anchor": "tool-import_pharmacophore",
+     "title": "Import pharmacophore",
+     "level": 3
+    },
+    {
+     "anchor": "tool-ligand_pharmacophore",
+     "title": "Ligand-based pharmacophore",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_pharmacophores",
+     "title": "Pharmacophore models",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_pharmacophore_plif",
+     "title": "PLIF and interaction persistence",
+     "level": 3
+    },
+    {
+     "anchor": "tool-screen_pharmacophore",
+     "title": "Screen molecules against a pharmacophore",
+     "level": 3
+    },
+    {
+     "anchor": "tool-show_pharmacophore",
+     "title": "Show pharmacophore",
+     "level": 3
+    },
+    {
+     "anchor": "tool-structure_pharmacophore",
+     "title": "Structure-based pharmacophore",
+     "level": 3
+    },
+    {
+     "anchor": "group-fep",
+     "title": "Relative free energies (FEP)",
+     "level": 2
+    },
+    {
+     "anchor": "tool-edit_fep_network",
+     "title": "Add or remove edges of a FEP network",
+     "level": 3
+    },
+    {
+     "anchor": "tool-analyze_fep",
+     "title": "Analyze FEP (ddG, cycle closures, experiment)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-edit_fep_mapping",
+     "title": "Edit the atom mapping of a FEP edge",
+     "level": 3
+    },
+    {
+     "anchor": "tool-fep_status",
+     "title": "FEP campaigns and their repeats",
+     "level": 3
+    },
+    {
+     "anchor": "tool-inspect_fep_edge",
+     "title": "Inspect a FEP edge (mapping, settings, repeats, results)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-map_ligands",
+     "title": "Map two ligands for FEP (Kartograf, Lomap)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-plan_fep_network",
+     "title": "Plan a FEP campaign (OpenFE: ligands, mappings, network)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-prepare_fep",
+     "title": "Prepare the FEP transformations (openfe quickrun inputs)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-run_fep",
+     "title": "Run FEP here (openfe quickrun, background)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-set_fep_protocol",
+     "title": "Set the protocol of a FEP campaign (OpenFE settings)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-export_fep",
+     "title": "Write the FEP job scripts (cluster)",
+     "level": 3
+    },
+    {
+     "anchor": "group-build",
+     "title": "Building molecules",
+     "level": 2
+    },
+    {
+     "anchor": "tool-build_peptide",
+     "title": "Build a peptide from its sequence",
+     "level": 3
+    },
+    {
+     "anchor": "tool-build_molecule",
+     "title": "Build a small molecule from SMILES",
+     "level": 3
+    },
+    {
+     "anchor": "tool-edit_molecule",
+     "title": "Edit a small molecule (attach, fuse, mutate, delete)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-list_fragments",
+     "title": "List the builder's groups, rings and conformations",
+     "level": 3
+    },
+    {
+     "anchor": "group-databases",
+     "title": "Databases and literature",
+     "level": 2
+    },
+    {
+     "anchor": "tool-search_chembl_activities",
+     "title": "Bioactive compounds of a target (ChEMBL)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_chembl_molecule",
+     "title": "ChEMBL compound",
+     "level": 3
+    },
+    {
+     "anchor": "tool-color_by_uniprot_features",
+     "title": "Color by UniProt feature type",
+     "level": 3
+    },
+    {
+     "anchor": "tool-find_structures",
+     "title": "Find structures (PDB, AlphaFold)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-fetch_alphafold_model",
+     "title": "Load an AlphaFold model",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_pubmed_abstracts",
+     "title": "PubMed abstracts",
+     "level": 3
+    },
+    {
+     "anchor": "tool-search_pubmed",
+     "title": "Search PubMed",
+     "level": 3
+    },
+    {
+     "anchor": "tool-search_uniprot",
+     "title": "Search UniProt",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_uniprot_entry",
+     "title": "UniProt entry (function, sites, variants, structures)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-map_uniprot_features",
+     "title": "UniProt features on a structure",
+     "level": 3
+    },
+    {
+     "anchor": "group-checks",
+     "title": "Physical checks",
+     "level": 2
+    },
+    {
+     "anchor": "tool-configure_checks",
+     "title": "Configure the physical checks",
+     "level": 3
+    },
+    {
+     "anchor": "tool-check_system",
+     "title": "Physical checks of a structure",
+     "level": 3
+    },
+    {
+     "anchor": "group-jobs",
+     "title": "Jobs for other machines",
+     "level": 2
+    },
+    {
+     "anchor": "tool-import_job_results",
+     "title": "Import results by their folder (a job, an MD run, a docking, a ligand-based run, FEP)",
+     "level": 3
+    },
+    {
+     "anchor": "tool-inspect_job",
+     "title": "State of a job folder",
+     "level": 3
+    },
+    {
+     "anchor": "tool-write_job",
+     "title": "Write a job to run elsewhere",
+     "level": 3
+    },
+    {
+     "anchor": "group-docs",
+     "title": "Documentation",
+     "level": 2
+    },
+    {
+     "anchor": "tool-search_docs",
+     "title": "Search the Molpylot documentation",
+     "level": 3
+    },
+    {
+     "anchor": "group-modules",
+     "title": "Windows of the GUI filled in for the user to review and start",
+     "level": 2
+    },
+    {
+     "anchor": "tool-prefill_module",
+     "title": "Fill a window of the GUI for the user",
+     "level": 3
+    },
+    {
+     "anchor": "tool-get_module_defaults",
+     "title": "Parameters of a window of the GUI",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "slug": "shortcuts",
+   "title": "Keyboard shortcuts",
+   "kind": "reference",
+   "sections": []
+  }
+ ]
+}

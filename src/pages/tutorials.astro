@@ -7,22 +7,16 @@ import { url } from '../lib/url';
 <Base title="Tutorials" description="Step-by-step tutorials for Molpylot, from a first simulation to free energies, metal sites and AI agents.">
   <div class="page-head">
     <div class="wrap">
-      <p class="eyebrow">Tutorials</p>
-      <h1>Learn Molpylot step by step</h1>
+      <h1>Tutorials</h1>
       <p class="lead">
-        The user manual ships with Molpylot: <strong>Help → User manual</strong>, or F1. It holds these tutorials
-        and the reference of every tool.
+        Small complete projects of 30 to 90 minutes on real proteins, membranes and ligands, with the long
+        simulations already run. They are part of the <a href={url('docs/')}>user manual</a>, which is also inside the program: <strong>Help → User manual</strong>, or F1.
       </p>
     </div>
   </div>
 
   <div class="wrap page-body">
-    <p class="notice">
-      <strong>Web versions are on their way.</strong> The tutorials will be published on this page with release 1.0.
-      Until then they are in the manual inside the program, and the <a href={url('demos/')}>demo videos</a> show the
-      main workflows.
-    </p>
-    <div class="grid grid-2" style="margin-top:2rem">
+    <div class="grid grid-2">
       {tutorials.map((item) => (
         <div class="card tutorial">
           <span class="n">{String(item.n).padStart(2, '0')}</span>
@@ -35,7 +29,7 @@ import { url } from '../lib/url';
       ))}
     </div>
     <p style="margin-top:2rem">
-      Teaching a course? <a href={url('teaching/')}>See how the tutorials fit a syllabus</a>.
+      Teaching a course? See <a href={url('teaching/')}>Molpylot in the classroom</a>.
     </p>
   </div>
 </Base>

@@ -10,10 +10,10 @@ const demoTitle = (slug: string) => videos.find((video) => video.slug === slug)?
 <Base title="Features" description="What Molpylot does, area by area: preparation, parameters, membranes, molecular dynamics, free energies, docking, analysis and figures.">
   <div class="page-head">
     <div class="wrap">
-      <p class="eyebrow">Features</p>
-      <h1>Everything a simulation project needs</h1>
+      <h1>What Molpylot does</h1>
       <p class="lead">
-        One catalog of tools, the same in the menus, in Python and for a language model. Here is what it covers.
+        The tools are grouped here by area. Each of them is available from the menus, from Python and to a
+        language model, through the same catalog.
       </p>
       <nav class="area-nav" aria-label="Feature areas">
         {areas.map((area) => <a href={`#${area.id}`}>{area.title}</a>)}
@@ -46,11 +46,11 @@ const demoTitle = (slug: string) => videos.find((video) => video.slug === slug)?
   <section class="section-night" id="agents" style="margin-top:2rem">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">For AI agents</p>
-        <h2>A language model as a colleague, not a script generator</h2>
+        <h2>How a language model works in Molpylot</h2>
         <p class="lead">
-          Agents that write their own simulation scripts produce results nobody can check. In Molpylot an agent is
-          restricted to the tools a scientist uses, each one a validated protocol.
+          A model that writes its own simulation scripts gives results that are hard to verify. In Molpylot an
+          agent is limited to the tools a scientist uses, each one a validated protocol, and its calls are checked
+          and recorded like any other. The <a href={url('docs/17-databases-and-mcp/')}>manual</a> has the details.
         </p>
       </div>
       <div class="ways">

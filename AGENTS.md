@@ -6,7 +6,8 @@ what is meant to be public.
 
 ## What the site is
 
-A showcase: what Molpylot does, demo videos, tutorials, the paper and how to get the program.
+A showcase: what Molpylot does, demo videos, tutorials, the paper and how to get the program, and the
+documentation: the user manual of the program, with a side bar to move through it.
 The audience is computational chemists and structural biologists who have never seen Molpylot.
 
 ## Rules on content
@@ -29,10 +30,24 @@ The audience is computational chemists and structural biologists who have never 
 
 ## The look
 
-The site keeps its own look: the palette of the logo (violet, navy, cyan), Sora headings over Inter text, dark
-sections and the mark with the name in the header. On 2026-11-25 the owner compared it, side by side, with a
-version restyled on the Molpylot Design System (commit 707aef5, reverted) and kept this one. Do not restyle the
-site without a request.
+This branch (`rev/same-style`, 2026-11-25) keeps the look of the site (the palette of the logo, Sora headings over
+Inter text, dark sections, cards) and changes the details that made it look like most generated sites:
+
+- the three colours of the wordmark are flat and side by side, never blended: no gradient text, no gradient
+  buttons, no glow behind the hero or the call to action, no lifted hovers;
+- the name in the header is written as the wordmark (`.wordmark`), and a short rule in the three colours stands
+  above the heading of each section (`--stripe`) in place of an upper-case label;
+- no icons in rounded squares and no pills: corners are 6 to 10 px;
+- the feature areas of the home page are three rows (build the system, run the calculations, read the results),
+  one colour of the wordmark each.
+
+Do not bring back gradients, glows, labels above the headings or icon tiles.
+
+## The voice
+
+Texts are written as a researcher would describe the program to a colleague: what it does, how, and what it is
+built on, in plain sentences. It is still a showcase, so a page may say why something is useful, but with a fact
+and not with a slogan. No headings such as "From X to Y" or "A that works like B", no "everything you need".
 
 ## Where things are
 
@@ -43,7 +58,10 @@ site without a request.
 | Demo videos: titles, steps, YouTube ids | `src/data/videos.ts` |
 | Gallery of systems | `src/data/gallery.ts`, images in `src/assets/gallery/` |
 | Tutorials list, with times and needs from the manual | `src/data/tutorials.ts` |
-| Teaching page: learn-then-delegate stages, reasons, learning loop, course tracks, formats | `src/data/teaching.ts` |
+| Teaching page: learn-then-delegate stages, reasons | `src/data/teaching.ts` |
+| The preprint: link, DOI, authors | `src/data/site.ts` |
+| Documentation: the pages of the manual, its contents, its figures | `src/manual/*.html`, `src/data/manual.json`, `public/docs/images/` (written by `scripts/sync_manual.py`, never by hand) |
+| Documentation: side bar, search box, page template | `src/layouts/Docs.astro`, `src/pages/docs/` |
 | Pages | `src/pages/*.astro` |
 | Header, footer, video player | `src/components/` |
 | All the styling (design tokens at the top) | `src/styles/global.css` |
@@ -68,9 +86,13 @@ To add a video: upload it to YouTube, add the entry to `videos.ts`, and save a 1
 
 1. `src/data/site.ts`: `version` and `released` from `CITATION.cff`; the numbers of `stats` from the tool
    catalog (`molpylot.mcp.server.tools_by_area()`).
-2. `src/data/features.ts`: compare with `docs/reference/features.md` and add what the release exposes.
-3. When release 1.0 publishes the packages: set `downloadsUrl` in `site.ts`.
-4. When the preprint is online: set `preprintUrl` in `site.ts`.
+2. The documentation: from a checkout of the released Molpylot, with its Python environment, run
+   `python scripts/sync_manual.py` of this repository. It builds the manual in a temporary folder and rewrites
+   `src/manual/`, `src/data/manual.json` and the figures; nothing is written in the Molpylot repository. Do not
+   edit the pages of the manual here: correct the sources in `molpylot/manual/src/`.
+3. `src/data/features.ts`: compare with `docs/reference/features.md` and add what the release exposes.
+4. When release 1.0 publishes the packages: set `downloadsUrl` in `site.ts`.
+5. When the paper is published in a journal: replace the preprint in `site.ts` and on the Paper page.
 
 ## Working on the site
 

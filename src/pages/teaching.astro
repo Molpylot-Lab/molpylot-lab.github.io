@@ -2,36 +2,28 @@
 import Base from '../layouts/Base.astro';
 import Demo from '../components/Demo.astro';
 import { site } from '../data/site';
-import { formats, guardrails, loop, reasons, stages, tracks } from '../data/teaching';
-import { tutorial, tutorials } from '../data/tutorials';
+import { reasons, stages } from '../data/teaching';
+import { tutorials } from '../data/tutorials';
 import { videos } from '../data/videos';
 import { url } from '../lib/url';
 
 const video = videos.find((item) => item.slug === 'metadynamics') ?? videos[0];
 const lessons = tutorials.filter((item) => item.n > 0).length;
-const total = (numbers: number[]) =>
-  numbers.reduce((sum, n) => sum + (tutorial(n).minutes ?? 0), 0);
-const hours = (minutes: number) => {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
-};
 ---
 
-<Base title="Teaching" description="Molpylot in the classroom: no scripts and no commands to learn, so students learn molecular modeling by doing it, then delegate to an AI agent what they have learned.">
+<Base title="Teaching" description="Molpylot in the classroom: no scripts and no commands to learn, so the time of a course goes to the science.">
   <section class="hero teach-hero">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="eyebrow">Teaching</p>
-        <h1>Teach molecular modeling on the <span class="grad-text">tools of research</span></h1>
+        <h1>In the classroom, time goes to <span class="accent">the science</span></h1>
         <p class="lead">
-          No scripts and no commands to learn: students learn molecular simulation by doing it, from the structure to
-          the report, in one program where every step can be seen and checked. Once they know a step, they can
-          delegate it to an AI agent.
+          Molpylot has no scripts and no command syntax to learn. Students work on real molecular systems from the
+          first session, and the hours of a course go to the concepts: how a system is prepared, what a force field
+          assumes, when a simulation has converged.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#tracks">Plan a course</a>
-          <a class="btn btn-ghost" href={url('tutorials/')}>The {lessons} tutorials</a>
+          <a class="btn btn-primary" href={url('tutorials/')}>The {lessons} tutorials</a>
+          <a class="btn btn-ghost" href={url('demos/')}>Watch the demos</a>
         </div>
         <p class="hero-note">Free for universities and schools, and for students’ own study</p>
       </div>
@@ -44,12 +36,10 @@ const hours = (minutes: number) => {
   <section class="section-night" id="learn">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Learn by doing, then delegate</p>
-        <h2>First the science, then the agent</h2>
+        <h2>Learn by doing, then delegate</h2>
         <p class="lead">
-          Every step of Molpylot is a window with the choices of a real study, so students start on the first day and
-          spend the lesson on the science, not on a programming language. Only when they have learned a step do they
-          begin, gradually, to hand it to an AI agent.
+          Each step is a window with the choices of a real study, so a student learns a method by applying it. A step
+          that has been understood can then be handed, gradually, to an AI agent.
         </p>
       </div>
       <ol class="stages">
@@ -61,36 +51,25 @@ const hours = (minutes: number) => {
           </li>
         ))}
       </ol>
-      <p class="stages-label">At every stage</p>
-      <div class="guards">
-        {guardrails.map((point) => (
-          <div class="way">
-            <h3 style="margin-top:0">{point.title}</h3>
-            <p>{point.text}</p>
-          </div>
-        ))}
-      </div>
+      <p class="stage-note">
+        At every stage an agent uses only the tools of the menus, its steps pass the same physical checks as a
+        student’s, and the project records who asked for each calculation.
+      </p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">In the classroom</p>
-        <h2>What changes for a lecturer</h2>
+        <h2>What changes in a practical session</h2>
         <p class="lead">
-          A practical session on molecular simulation usually spends its first hour on installations and file formats,
-          and its results on simulations too short to mean anything. Molpylot removes both.
+          A practical on molecular simulation often spends its first hour on installations and file formats, and
+          draws its conclusions from simulations too short to support them.
         </p>
       </div>
-      <div class="grid grid-3">
+      <div class="reasons">
         {reasons.map((item) => (
           <div class="card">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d={item.icon}></path>
-              </svg>
-            </div>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </div>
@@ -99,95 +78,12 @@ const hours = (minutes: number) => {
     </div>
   </section>
 
-  <section class="section-night">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">How students learn</p>
-        <h2>See, do, check, report</h2>
-        <p class="lead">
-          Every step of every workflow follows the same loop, so the habits of good practice are learned by doing, not
-          from a list of rules.
-        </p>
-      </div>
-      <ol class="loop">
-        {loop.map((step) => (
-          <li>
-            <strong>{step.title}</strong>
-            <span>{step.text}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section id="tracks">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Tutorials as a syllabus</p>
-        <h2>{lessons} tutorials, many courses</h2>
-        <p class="lead">
-          Each tutorial is a small complete project of 30 to 90 minutes, built on real systems and on simulations
-          already run. Here are some paths through them for different courses; every tutorial says what it needs
-          before it starts.
-        </p>
-      </div>
-      <div class="tracks">
-        {tracks.map((track) => (
-          <article class="track">
-            <div class="track-head">
-              <h3>{track.title}</h3>
-              <span class="badge">
-                {track.tutorials.some((n) => !tutorial(n).minutes) ? 'over' : 'about'} {hours(total(track.tutorials))}
-              </span>
-            </div>
-            <p>{track.topics}</p>
-            <ol class="chips">
-              {track.tutorials.map((n) => {
-                const item = tutorial(n);
-                return (
-                  <li>
-                    <span class="chip-n">{String(n).padStart(2, '0')}</span>
-                    {item.short}
-                    {item.minutes && <span class="chip-t">{item.minutes} min</span>}
-                  </li>
-                );
-              })}
-            </ol>
-          </article>
-        ))}
-      </div>
-      <p class="fineprint">
-        Times are those the manual gives for each tutorial; the docking tutorial gives none (about 25 minutes of
-        calculation on an 8-core CPU). The tutorial data package, about 1.4 GB, holds the long simulations.
-      </p>
-    </div>
-  </section>
-
   <section class="section-tint">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Formats</p>
-        <h2>For a lab session, a course or a thesis</h2>
-      </div>
-      <div class="formats">
-        {formats.map((item) => (
-          <div class="card">
-            <span class="badge">{item.span}</span>
-            <h3 style="margin-top:0.9rem">{item.label}</h3>
-            <p>{item.text}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Practical matters</p>
         <h2>Before the first lesson</h2>
       </div>
-      <div class="grid grid-3">
+      <div class="reasons">
         <div class="card">
           <h3>License</h3>
           <p>
@@ -206,32 +102,17 @@ const hours = (minutes: number) => {
           <p style="margin-top:0.9rem"><a href={url('get/')}>What you need</a></p>
         </div>
         <div class="card">
-          <h3>Manual</h3>
+          <h3>Manual and tutorials</h3>
           <p>
-            The user manual ships with the program (Help → User manual, or F1): the tutorials, a chapter for every
-            menu and the reference of every tool, available offline during the session.
+            The {lessons} tutorials are small complete projects of 30 to 90 minutes. They are in the user manual, on
+            this site and inside the program (Help → User manual, or F1), available offline during a session.
           </p>
-          <p style="margin-top:0.9rem"><a href={url('tutorials/')}>The tutorials</a></p>
+          <p style="margin-top:0.9rem"><a href={url('docs/')}>The manual</a></p>
         </div>
       </div>
-
-      <div class="cta" style="margin-top:3rem">
-        <div>
-          <h2>See a lesson before you plan one</h2>
-          <p>
-            Each demo is one recording of the real application, about a minute long: a fair picture of what students
-            will see on their screens.
-          </p>
-          <p>
-            Planning a course, or already teaching with Molpylot?
-            Write to <a href={`mailto:${site.contact}`}>{site.contact}</a>.
-          </p>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href={url('demos/')}>Watch the demos</a>
-          <a class="btn btn-ghost" href={url('get/')}>Get Molpylot</a>
-        </div>
-      </div>
+      <p style="margin-top:2rem">
+        Planning a course, or already teaching with Molpylot? Write to <a href={`mailto:${site.contact}`}>{site.contact}</a>.
+      </p>
     </div>
   </section>
 </Base>

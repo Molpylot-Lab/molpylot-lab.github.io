@@ -15,7 +15,7 @@ const years = year > site.copyrightSince ? `${site.copyrightSince}–${year}` : 
       <div>
         <a class="brand" href={url('')}>
           <Image src={logo} alt="" width={92} />
-          <span>{site.name}</span>
+          <span class="wordmark" aria-hidden="true"><span class="w-mol">Mol</span><span class="w-py">py</span><span class="w-lot">lot</span></span>
         </a>
         <p>
           A molecular-modeling suite where a scientist and a language model work on the same live session, through
@@ -28,6 +28,7 @@ const years = year > site.copyrightSince ? `${site.copyrightSince}–${year}` : 
           <li><a href={url('features/')}>Features</a></li>
           <li><a href={url('demos/')}>Demos</a></li>
           <li><a href={url('tutorials/')}>Tutorials</a></li>
+          <li><a href={url('docs/')}>Documentation</a></li>
           <li><a href={url('teaching/')}>Teaching</a></li>
           <li><a href={url('paper/')}>Paper and citation</a></li>
           <li><a href={url('get/')}>Get Molpylot</a></li>
