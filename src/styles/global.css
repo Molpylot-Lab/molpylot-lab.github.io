@@ -75,21 +75,12 @@ code, pre, kbd { font-family: var(--font-mono); font-size: 0.88em; }
 .wordmark .w-py { color: var(--navy); }
 .wordmark .w-lot { color: var(--cyan); }
 
-/* the first screen of the home page: the words its title stresses, and the label above the title */
+/* the first screen of the home page: the words its title stresses */
 .grad-text {
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--violet);
-  margin-bottom: 0.9rem;
 }
 
 .lead { font-size: 1.16rem; color: var(--muted); max-width: 62ch; }
