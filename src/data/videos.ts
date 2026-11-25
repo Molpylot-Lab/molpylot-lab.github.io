@@ -137,3 +137,24 @@ export const videos: DemoVideo[] = [
     youtube: '',
   },
 ];
+
+// The video of the home page: the same channel, built by a language model over MCP while the scientist
+// watches the session. It is shown only there, not in the list of the Demos page.
+export const heroVideo: DemoVideo = {
+  slug: 'membrane-mcp',
+  title: 'A membrane system built through natural language',
+  summary:
+    'A scientist writes three requests to a language model connected over MCP to the live session. The model ' +
+    'fetches the KcsA channel, prepares it and embeds it in a mixed bilayer; every tool call acts on the session ' +
+    'shown in the window.',
+  system: 'KcsA channel · PDB 1BL8',
+  duration: '1:18',
+  steps: [
+    'Ask for the structure and its preparation: capped termini, pH 7, restrained minimization',
+    'Check the orientation and build a POPE:POPG:cardiolipin bilayer (70:20:10) with 0.15 M KCl',
+    'Hide the intermediate entries',
+    'Inspect the channel in its membrane',
+  ],
+  file: 'membrane_mcp.mp4',
+  youtube: '',
+};

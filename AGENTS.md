@@ -91,6 +91,10 @@ copy that is ignored by git and exists only to preview the site. **Do not publis
 To add a video: upload it to YouTube, add the entry to `videos.ts`, and save a 1920x1080 frame of it as
 `src/assets/posters/<slug>.jpg`.
 
+The home page opens with `heroVideo` of `videos.ts`: the membrane system built by a language model over MCP.
+It is shown only there; the list of the Demos page (`videos`) keeps the same workflow done by hand. The site has
+no videos of the tutorials.
+
 ## At every release of Molpylot
 
 1. `src/data/site.ts`: `version` and `released` from `CITATION.cff`; the numbers of `stats` from the tool
