@@ -26,6 +26,8 @@ The audience is computational chemists and structural biologists who have never 
   PLUMED, AmberTools ...) and the public databases it reads are named freely.
 - The license summary on the Get page follows the `README.md` of the Molpylot repository word for word
   in substance. The `LICENSE` file of the program is the text that counts: do not paraphrase it further.
+  Where the license is named in short (the footer), the name is "PolyForm Strict License 1.0.0 with additional
+  permissions", as in the paper: the PolyForm name alone leaves out what Molpylot adds to it.
 - Plain style: short sentences, no superlatives, no marketing adjectives the program cannot prove.
 - Undo is not a feature to point out: nearly every program has one. Do not list it among what Molpylot offers.
 - One contact address for every question: `contact` in `site.ts`. Do not add another one.
