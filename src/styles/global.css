@@ -1,6 +1,7 @@
 /* Molpylot website: one stylesheet, design tokens first.
-   Palette from the logo: violet "Mol", navy "py", cyan "lot". The three colours are used flat, side by side
-   as in the wordmark: no blended gradients, no glow, no lifted hovers. */
+   Palette from the logo: violet "Mol", navy "py", cyan "lot". Inside the pages the three colours are flat,
+   side by side as in the wordmark. The blended gradient is kept where the owner wants it: the first screen of
+   the home page (title, glow behind the video) and the buttons. */
 
 :root {
   --bg: #f8f7fd;
@@ -20,6 +21,8 @@
   /* the three colours of the wordmark side by side (hard stops: nothing blends) */
   --stripe: linear-gradient(90deg, #6540d1 0 33.4%, #1c1766 33.4% 66.7%, #0fa8cf 66.7%);
   --stripe-night: linear-gradient(90deg, #a993f5 0 33.4%, #e9e6fb 33.4% 66.7%, #6fd6f0 66.7%);
+  --grad: linear-gradient(95deg, #6a40d4 0%, #3b3fc0 48%, #12aedb 100%);
+  --glow: 0 2px 4px rgb(26 21 64 / 8%), 0 40px 80px -30px rgb(60 50 170 / 45%);
   --shadow: 0 1px 2px rgb(26 21 64 / 5%);
   --shadow-lg: 0 1px 2px rgb(26 21 64 / 8%), 0 24px 48px -28px rgb(26 21 64 / 40%);
   --radius: 10px;
@@ -72,6 +75,23 @@ code, pre, kbd { font-family: var(--font-mono); font-size: 0.88em; }
 .wordmark .w-py { color: var(--navy); }
 .wordmark .w-lot { color: var(--cyan); }
 
+/* the first screen of the home page: the words its title stresses, and the label above the title */
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 0.9rem;
+}
+
 .lead { font-size: 1.16rem; color: var(--muted); max-width: 62ch; }
 
 /* ---------- buttons ---------- */
@@ -81,20 +101,22 @@ code, pre, kbd { font-family: var(--font-mono); font-size: 0.88em; }
   align-items: center;
   gap: 0.55rem;
   padding: 0.72rem 1.25rem;
-  border-radius: 8px;
+  border-radius: 999px;
   font-weight: 600;
   font-size: 0.98rem;
   text-decoration: none;
   border: 1px solid transparent;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
   white-space: nowrap;
 }
-.btn-primary { background: var(--violet); color: #fff; }
-.btn-primary:hover { background: var(--navy); color: #fff; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--grad); color: #fff; box-shadow: 0 8px 22px -10px rgb(80 60 200 / 70%); }
+.btn-primary:hover { color: #fff; box-shadow: 0 12px 26px -10px rgb(80 60 200 / 85%); }
 .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { color: var(--violet); border-color: #cfc8ee; }
 .btn-small { padding: 0.5rem 1rem; font-size: 0.92rem; }
 .btn[aria-disabled='true'] { background: var(--tint); color: var(--muted); box-shadow: none; cursor: default; }
+.btn[aria-disabled='true']:hover { transform: none; }
 
 /* ---------- header ---------- */
 
@@ -170,14 +192,31 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 /* ---------- hero ---------- */
 
 .hero { position: relative; padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 5rem); overflow: hidden; }
+/* the home page opens as it always did: two soft lights behind the video, which casts a violet shadow */
+.hero-home::before {
+  content: '';
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 70vw;
+  height: 70vw;
+  max-width: 980px;
+  max-height: 980px;
+  background:
+    radial-gradient(closest-side, rgb(18 174 219 / 20%), transparent 70%) 62% 30% / 70% 70% no-repeat,
+    radial-gradient(closest-side, rgb(106 64 212 / 20%), transparent 70%) 20% 60% / 75% 75% no-repeat;
+  pointer-events: none;
+}
+.hero-home .demo-frame { border-radius: 14px; box-shadow: var(--glow); }
 .hero .wrap {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
-.hero h1 { font-size: clamp(2.2rem, 4.2vw, 2.9rem); }
+/* the Teaching page opens with a smaller title and two equal columns */
+.teach-hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.teach-hero h1 { font-size: clamp(2.2rem, 4.2vw, 2.9rem); }
 .hero-copy .lead { margin-top: 1.4rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
 .hero-note { margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted); }

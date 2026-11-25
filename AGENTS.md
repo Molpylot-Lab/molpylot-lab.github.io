@@ -31,17 +31,26 @@ The audience is computational chemists and structural biologists who have never 
 ## The look
 
 This branch (`rev/same-style`, 2026-11-25) keeps the look of the site (the palette of the logo, Sora headings over
-Inter text, dark sections, cards) and changes the details that made it look like most generated sites:
+Inter text, dark sections, cards).
 
-- the three colours of the wordmark are flat and side by side, never blended: no gradient text, no gradient
-  buttons, no glow behind the hero or the call to action, no lifted hovers;
+Two things stay exactly as they were, by the owner's decision of 2026-11-25:
+
+- the first screen of the home page (`.hero-home`): the size of the title, the blended gradient on the words it
+  stresses (`.grad-text`), the label above it (`.eyebrow`), the two soft lights behind the video and its violet
+  shadow;
+- the buttons, on every page: pills, the primary one with the gradient and its shadow.
+
+Below that first screen, and on the other pages, the details differ from most generated sites:
+
+- the three colours of the wordmark are flat and side by side: no gradient text, no glow, no lifted cards;
 - the name in the header is written as the wordmark (`.wordmark`), and a short rule in the three colours stands
   above the heading of each section (`--stripe`) in place of an upper-case label;
-- no icons in rounded squares and no pills: corners are 6 to 10 px;
+- no icons in rounded squares; cards, chips and badges have corners of 6 to 10 px;
 - the feature areas of the home page are three rows (build the system, run the calculations, read the results),
   one colour of the wordmark each.
 
-Do not bring back gradients, glows, labels above the headings or icon tiles.
+Do not change the first screen of the home page or the buttons without a request, and do not bring gradients,
+glows, labels above the headings or icon tiles to the rest.
 
 ## The voice
 
