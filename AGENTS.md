@@ -30,8 +30,10 @@ The audience is computational chemists and structural biologists who have never 
 
 ## The look
 
-This branch (`rev/same-style`, 2026-11-25) keeps the look of the site (the palette of the logo, Sora headings over
-Inter text, dark sections, cards).
+The look of the site: the palette of the logo, Sora headings over Inter text, dark sections, cards. On
+2026-11-25 the owner compared three versions and chose this one. The other two are kept as branches, for the
+record only: `archive/original-look` (the site as it was before) and `archive/paper-and-ink` (a plainer look,
+judged too simple). Do not merge them back.
 
 Two things stay exactly as they were, by the owner's decision of 2026-11-25:
 
