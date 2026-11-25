@@ -17,6 +17,9 @@ export const site = {
   // First year of the copyright notice: the footer shows "2026", then "2026–<year of the build>".
   copyrightSince: 2026,
   github: 'https://github.com/Molpylot-Lab',
+  // Where problems and suggestions go: the issues of the repository of the releases, the one everybody can
+  // open (the same address as ISSUES in molpylot/gui/report_dialog.py).
+  issues: 'https://github.com/Molpylot-Lab/releases/issues',
   // The one address for every question: courses, licenses, collaborations (COMMERCIAL-LICENSE.md).
   contact: 'stefano.motta@unimib.it',
   // The preprint, on bioRxiv since 2026-11-24. Replace with the journal article when it is published.

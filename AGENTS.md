@@ -30,7 +30,9 @@ The audience is computational chemists and structural biologists who have never 
   permissions", as in the paper: the PolyForm name alone leaves out what Molpylot adds to it.
 - Plain style: short sentences, no superlatives, no marketing adjectives the program cannot prove.
 - Undo is not a feature to point out: nearly every program has one. Do not list it among what Molpylot offers.
-- One contact address for every question: `contact` in `site.ts`. Do not add another one.
+- One contact address for every question: `contact` in `site.ts`. Do not add another one. Bugs and suggestions
+  go to the issue page of the repository of the releases (`issues` in `site.ts`): the section "Bugs and
+  suggestions" of the Get page says so, and the footer links to that section.
 
 ## The look
 
@@ -112,7 +114,8 @@ no videos of the tutorials.
    `src/manual/`, `src/data/manual.json` and the figures; nothing is written in the Molpylot repository. Do not
    edit the pages of the manual here: correct the sources in `molpylot/manual/src/`.
 3. `src/data/features.ts`: compare with `docs/reference/features.md` and add what the release exposes.
-4. When release 1.0 publishes the packages: set `downloadsUrl` in `site.ts`.
+4. When release 1.0 publishes the packages: set `downloadsUrl` in `site.ts`, and check that `issues` opens for
+   everybody (the repository of the releases is private until then).
 5. When the paper is published in a journal: replace the preprint in `site.ts` and on the Paper page.
 
 ## Working on the site
