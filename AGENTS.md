@@ -35,9 +35,9 @@ Inter text, dark sections, cards).
 
 Two things stay exactly as they were, by the owner's decision of 2026-11-25:
 
-- the first screen of the home page (`.hero-home`): the size of the title, the blended gradient on the words it
+- the first screen of the home page (`.hero-home`): the blended gradient on the words the title
   stresses (`.grad-text`), the label above it (`.eyebrow`), the two soft lights behind the video and its violet
-  shadow;
+  shadow. The title is set to stand on four lines (3.4rem, the text column a little wider than the video);
 - the buttons, on every page: pills, the primary one with the gradient and its shadow.
 
 Below that first screen, and on the other pages, the details differ from most generated sites:

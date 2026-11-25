@@ -214,6 +214,9 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
+/* the title of the home page on four lines: a slightly smaller size, and a little more room than the video */
+.hero-home .wrap { grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); }
+.hero-home h1 { font-size: clamp(2.3rem, 4.8vw, 3.4rem); }
 /* the Teaching page opens with a smaller title and two equal columns */
 .teach-hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .teach-hero h1 { font-size: clamp(2.2rem, 4.2vw, 2.9rem); }
