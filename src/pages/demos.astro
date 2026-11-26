@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Demo from '../components/Demo.astro';
 import { videos } from '../data/videos';
+import { url } from '../lib/url';
 ---
 
-<Base title="Demos" description="Short videos of Molpylot at work: membrane systems, docking, ligand and metal-site parameters, free energies, metadynamics and QSAR.">
+<Base title="Demos" description="Short videos of Molpylot at work: a membrane system built by hand and through an AI agent, docking, free energies and trajectory analysis.">
   <div class="page-head">
     <div class="wrap">
       <h1>Demo videos</h1>
       <p class="lead">
-        {videos.length} workflows, about a minute each. Every video is one continuous recording of the application;
-        waits are shown as time-lapses.
+        {videos.length} workflows, one to two minutes each, in the order of a project: building the system, running
+        the calculations, reading the results. Every video is a recording of the application at work; waits are
+        shown as time-lapses. The installation videos are on the <a href={url('get/#install')}>Get Molpylot</a> page.
       </p>
     </div>
   </div>

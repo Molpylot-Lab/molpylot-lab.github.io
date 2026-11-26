@@ -12,7 +12,7 @@ import { url } from '../lib/url';
 
 const renders = import.meta.glob<ImageMetadata>('../assets/gallery/*.png', { eager: true, import: 'default' });
 const hero = heroVideo;
-const moreDemos = videos.filter((video) => ['docking', 'ligand', 'fep'].includes(video.slug));
+const moreDemos = ['docking', 'fep', 'plots'].map((slug) => videos.find((video) => video.slug === slug)!);
 
 // The nine areas of features.ts in the order of a study: three rows of three.
 const rows = [
@@ -44,7 +44,7 @@ const rows = [
         </p>
       </div>
       <div class="hero-media">
-        <Demo video={hero} caption />
+        <Demo video={hero} caption eager />
       </div>
     </div>
   </section>
@@ -121,8 +121,8 @@ const rows = [
   <section>
     <div class="wrap">
       <div class="section-head">
-        <h2>Complete workflows, about a minute each</h2>
-        <p class="lead">Each video is one continuous recording of the application; waits are shown as time-lapses.</p>
+        <h2>Complete workflows, one to two minutes each</h2>
+        <p class="lead">Each video is a recording of the application at work; waits are shown as time-lapses.</p>
       </div>
       <div class="grid grid-3">
         {moreDemos.map((video) => <DemoCard video={video} />)}

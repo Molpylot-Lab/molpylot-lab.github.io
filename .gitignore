@@ -4,7 +4,6 @@ dist/
 .claude/
 npm-debug.log*
 
-# The demo videos are published on YouTube. Local copies, used only to preview the site
-# before the upload, stay out of the repository (see src/data/videos.ts).
+# The videos are on YouTube (see src/data/videos.ts): a video file never enters the repository.
 public/videos/*.mp4
 public/videos/*.webm

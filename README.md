@@ -13,8 +13,7 @@ npm run preview    # serves dist/
 Node.js 22.23.4 or later.
 
 - The content lives in `src/data/` (version, features, videos, gallery, tutorials); the pages in `src/pages/`.
-- The demo videos are on YouTube. Until their ids are in `src/data/videos.ts`, the pages play local copies in
-  `public/videos/`, which are not in the repository.
+- The videos are on YouTube: `src/data/videos.ts` holds their ids, and the repository only their covers.
 - A push to `main` publishes the site on GitHub Pages (`.github/workflows/deploy.yml`).
 
 The site is maintained by AI agents: the rules they follow are in [AGENTS.md](AGENTS.md).

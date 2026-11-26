@@ -10,12 +10,12 @@ interface Props {
 }
 
 const { video } = Astro.props;
-const posters = import.meta.glob<ImageMetadata>('../assets/posters/*.jpg', { eager: true, import: 'default' });
+const posters = import.meta.glob<ImageMetadata>('../assets/posters/*.png', { eager: true, import: 'default' });
 ---
 
 <a class="demo-card" href={url(`demos/#${video.slug}`)}>
   <div class="demo-thumb">
-    <Image src={posters[`../assets/posters/${video.slug}.jpg`]} alt="" width={640} />
+    <Image src={posters[`../assets/posters/${video.slug}.png`]} alt="" width={640} />
     <span class="time">{video.duration}</span>
   </div>
   <h3>{video.title}</h3>

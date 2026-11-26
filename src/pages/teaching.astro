@@ -7,7 +7,7 @@ import { tutorials } from '../data/tutorials';
 import { videos } from '../data/videos';
 import { url } from '../lib/url';
 
-const video = videos.find((item) => item.slug === 'metadynamics') ?? videos[0];
+const video = videos.find((item) => item.slug === 'plots') ?? videos[0];
 const lessons = tutorials.filter((item) => item.n > 0).length;
 ---
 
@@ -28,7 +28,7 @@ const lessons = tutorials.filter((item) => item.n > 0).length;
         <p class="hero-note">Free for universities and schools, and for students’ own study</p>
       </div>
       <div class="hero-media">
-        <Demo video={video} caption />
+        <Demo video={video} caption eager />
       </div>
     </div>
   </section>

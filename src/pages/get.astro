@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Demo from '../components/Demo.astro';
 import { site } from '../data/site';
+import { installVideos } from '../data/videos';
 import { url } from '../lib/url';
 
 const platforms = [
@@ -41,6 +43,24 @@ const platforms = [
           </p>
         </div>
       ))}
+    </div>
+
+    <div class="install" id="install">
+      <h2>Installation, step by step</h2>
+      <p>
+        A video for each platform follows the installation from the downloaded package to the first session: unpacking
+        it, adding the launcher and the terminal commands, installing AmberTools and connecting an AI client to the
+        MCP server. The fourth is for a server or a cluster, where everything is done from the terminal.
+      </p>
+      <div class="install-videos">
+        {installVideos.map((video) => (
+          <article id={video.slug}>
+            <Demo video={video} />
+            <h3>{video.title} <span class="time">{video.duration}</span></h3>
+            <p>{video.summary}</p>
+          </article>
+        ))}
+      </div>
     </div>
 
     <div class="prose" style="margin-top:3rem">

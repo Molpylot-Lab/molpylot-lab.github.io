@@ -1,145 +1,24 @@
-// The demo videos. Each one is a recording of the real application.
+// The videos of the site. Each one is a recording of the real application.
 //
-// `youtube` is the id of the video on YouTube (the part after `watch?v=`). While it is empty,
-// the page plays the local file `public/videos/<file>`, which is not in the repository:
-// fill in the id before publishing the site.
+// All of them are on YouTube, and a video that is not there is not on the site: `youtube` is the id of the
+// video (the part after `watch?v=`). The repository holds only the covers, `src/assets/posters/<slug>.png`:
+// the same image the video has on YouTube. `duration` is the one YouTube gives.
 
-export interface DemoVideo {
+export interface Video {
   slug: string;
   title: string;
   summary: string;
-  system: string;
   duration: string;
-  steps: string[];
-  file: string;
   youtube: string;
 }
 
-export const videos: DemoVideo[] = [
-  {
-    slug: 'membrane',
-    title: 'From a PDB code to a membrane simulation',
-    summary:
-      'A potassium channel goes from the Protein Data Bank to a membrane system ready for molecular dynamics, ' +
-      'in four steps of the graphical interface.',
-    system: 'KcsA channel · PDB 1BL8',
-    duration: '1:22',
-    steps: [
-      'Fetch the structure from the Protein Data Bank',
-      'Repair, protonate at pH 7 and assign the force fields',
-      'Orient the protein and choose the lipids from the catalog',
-      'Set up the equilibration and the production run',
-    ],
-    file: 'membrane.mp4',
-    youtube: '',
-  },
-  {
-    slug: 'docking',
-    title: 'Structure-based docking and MM-GBSA',
-    summary:
-      'Six inhibitors are docked into the EGFR kinase, their poses browsed in the pocket and rescored ' +
-      'after a minimization in implicit solvent.',
-    system: 'EGFR kinase · PDB 1M17',
-    duration: '1:45',
-    steps: [
-      'Fetch and prepare the crystal complex',
-      'Place the search box in 3D and dock the ligands with AutoDock Vina',
-      'Browse the poses and their interactions in the pocket',
-      'Minimize the poses and rescore them with MM-GBSA',
-      'Click a point of the score plot to see its pose',
-    ],
-    file: 'docking.mp4',
-    youtube: '',
-  },
-  {
-    slug: 'ligand',
-    title: 'Advanced ligand parameterization',
-    summary:
-      'Charges fitted to several conformations, an extra point that recovers the σ-hole of a chlorine, ' +
-      'and a torsion refitted to its quantum-mechanical profile.',
-    system: '4-chloro-N-ethylbenzamide',
-    duration: '1:29',
-    steps: [
-      'Build the molecule from its SMILES',
-      'Generate conformers and fit RESP charges to all of them',
-      'Check the electrostatic potential and add an extra point on the halogen',
-      'Scan a torsion with quantum mechanics and refit its terms',
-    ],
-    file: 'ligand.mp4',
-    youtube: '',
-  },
-  {
-    slug: 'metal',
-    title: 'A bonded model for a metal site',
-    summary:
-      'The zinc site of carbonic anhydrase II with its bound inhibitor: coordination, donor states and ' +
-      'a quantum-mechanical job written as a self-contained folder.',
-    system: 'Carbonic anhydrase II · PDB 3HS4',
-    duration: '0:50',
-    steps: [
-      'Fetch and prepare the enzyme with its inhibitor',
-      'Inspect the coordination sphere and the donor states in 3D',
-      'Choose how force constants and charges are derived',
-      'Review the cost of the calculation and write the job folder',
-    ],
-    file: 'metal.mp4',
-    youtube: '',
-  },
-  {
-    slug: 'fep',
-    title: 'Planning a relative binding free-energy campaign',
-    summary:
-      'Sixteen congeneric inhibitors of TYK2 become a perturbation network, with every atom mapping ' +
-      'open to inspection in 2D and in the binding site.',
-    system: 'TYK2 · 16 ligands',
-    duration: '1:01',
-    steps: [
-      'Load the receptor and the ligand poses',
-      'Plan the network, the atom mappings and the charges',
-      'Review the perturbation graph and the protocol',
-      'Inspect one edge: the mapped atoms in 2D and in 3D',
-    ],
-    file: 'fep.mp4',
-    youtube: '',
-  },
-  {
-    slug: 'metadynamics',
-    title: 'Setting up well-tempered metadynamics',
-    summary:
-      'Alanine dipeptide from an empty session to a metadynamics run on its two backbone torsions, ' +
-      'with the PLUMED input written for other engines.',
-    system: 'Alanine dipeptide',
-    duration: '1:05',
-    steps: [
-      'Build the capped peptide',
-      'Assign the parameters and solvate it in explicit water',
-      'Define the φ and ψ collective variables, shown in 3D',
-      'Configure the bias and export the PLUMED input',
-    ],
-    file: 'metadynamics.mp4',
-    youtube: '',
-  },
-  {
-    slug: 'qsar',
-    title: 'A QSAR model from public activity data',
-    summary:
-      'Measured activities on CDK2 are downloaded, cleaned and turned into a cross-validated model that ' +
-      'predicts new inhibitors and gives the applicability domain of each prediction.',
-    system: 'CDK2 · IC50 data',
-    duration: '1:00',
-    steps: [
-      'Fetch the activity data from public databases',
-      'Standardize, deduplicate and keep the homogeneous assays',
-      'Compare the algorithms by scaffold cross-validation and train the best',
-      'Predict new compounds with their applicability domain',
-    ],
-    file: 'qsar.mp4',
-    youtube: '',
-  },
-];
+export interface DemoVideo extends Video {
+  system: string;
+  steps: string[];
+}
 
-// The video of the home page: the same channel, built by a language model over MCP while the scientist
-// watches the session. It is shown only there, not in the list of the Demos page.
+// The video of the home page: the channel of the first demo, built by a language model over MCP while the
+// scientist watches the session.
 export const heroVideo: DemoVideo = {
   slug: 'membrane-mcp',
   title: 'A membrane system built through natural language',
@@ -155,6 +34,171 @@ export const heroVideo: DemoVideo = {
     'Hide the intermediate entries',
     'Inspect the channel in its membrane',
   ],
-  file: 'membrane_mcp.mp4',
-  youtube: '',
+  youtube: 'tLLioGQ5TPQ',
 };
+
+// The demos, in the order of a project: build the system (by hand, then through an agent), run the
+// calculations, read the results. The Demos page lists them in this order.
+export const videos: DemoVideo[] = [
+  {
+    slug: 'membrane',
+    title: 'From a PDB code to a membrane simulation',
+    summary:
+      'A potassium channel goes from the Protein Data Bank to a membrane system ready for molecular dynamics, ' +
+      'in four steps of the graphical interface.',
+    system: 'KcsA channel · PDB 1BL8',
+    duration: '1:22',
+    steps: [
+      'Fetch the structure from the Protein Data Bank',
+      'Repair, protonate at pH 7 and assign the force fields',
+      'Orient the protein and choose the lipids from the catalog',
+      'Set up the equilibration and the production run',
+    ],
+    youtube: 'Kj6pYxP2ly4',
+  },
+  heroVideo,
+  {
+    slug: 'docking',
+    title: 'Structure-based docking and MM-GBSA',
+    summary:
+      'Six inhibitors are docked into the EGFR kinase, their poses browsed in the pocket and rescored ' +
+      'after a minimization in implicit solvent.',
+    system: 'EGFR kinase · PDB 1M17',
+    duration: '1:32',
+    steps: [
+      'Fetch and prepare the crystal complex',
+      'Place the search box in 3D and dock the ligands with AutoDock Vina',
+      'Browse the poses and their interactions in the pocket',
+      'Minimize the poses and rescore them with MM-GBSA',
+      'Click a point of the score plot to see its pose',
+    ],
+    youtube: 'XhXl7cDgNcI',
+  },
+  {
+    slug: 'fep',
+    title: 'Planning a relative binding free-energy campaign',
+    summary:
+      'Sixteen congeneric inhibitors of TYK2 become a perturbation network, with every atom mapping ' +
+      'open to inspection in 2D and in the binding site.',
+    system: 'TYK2 · 16 ligands',
+    duration: '1:02',
+    steps: [
+      'Load the receptor and the ligand poses',
+      'Plan the network, the atom mappings and the charges',
+      'Review the perturbation graph and the protocol',
+      'Inspect one edge: the mapped atoms in 2D and in 3D',
+    ],
+    youtube: 'BzI0QdgUQQY',
+  },
+  {
+    slug: 'trajectories',
+    title: 'Loading large trajectories and replicas',
+    summary:
+      'A 2 GB trajectory of a receptor in its membrane is read without the water, one frame in 25, and plays ' +
+      'as a dry system. Three replicas of ubiquitin are then loaded together, grouped as one set and aligned.',
+    system: 'A2A receptor in POPC · ubiquitin, 3 replicas',
+    duration: '1:16',
+    steps: [
+      'Open the solvated membrane system: 114,842 atoms',
+      'Load its 2 GB trajectory, dropping the water while reading and keeping one frame in 25',
+      'Load three replicas of ubiquitin: one entry each, grouped as a replica set',
+      'Align the replicas on their Cα atoms and play them together',
+    ],
+    youtube: 'ScNDpJgqcKw',
+  },
+  {
+    slug: 'plots',
+    title: 'Plots linked to the 3D structure',
+    summary:
+      'Radius of gyration, RMSD, secondary structure and RMSF of three ubiquitin replicas, on plots where a ' +
+      'click on a point shows its frame in the 3D view. The figure is then sized to a journal column and ' +
+      'exported with its data.',
+    system: 'Ubiquitin · 3 replicas',
+    duration: '1:43',
+    steps: [
+      'Compute the radius of gyration and the RMSD of the three replicas',
+      'Switch between stacked and overlaid replicas, moving averages and distributions; color the RMSD points by radius of gyration',
+      'Click a time point to move all the replicas to that frame, or the point of one replica to see it alone',
+      'Secondary structure and RMSF per residue: color the structure by RMSF and add the helix fraction on a second axis',
+      'Set the figure to an 89 mm column and export the image and the CSV data',
+    ],
+    youtube: '79RD_yEgZJk',
+  },
+  {
+    slug: 'membrane-analysis',
+    title: 'Membrane properties, pockets and interactions',
+    summary:
+      'The trajectory of the A2A receptor bound to ZM241385 in a POPC bilayer is analyzed from the membrane ' +
+      'inwards: thickness and lipids around the protein, the volume of the binding pocket, the salt bridges and ' +
+      'the hydrogen bonds of the ligand.',
+    system: 'A2A receptor with ZM241385 · PDB 4EIY',
+    duration: '1:19',
+    steps: [
+      'Map the thickness of the bilayer around the receptor',
+      'Count the lipid contacts around the transmembrane helices and compute the order parameters of the POPC chains',
+      'Follow the volume of the binding pocket frame by frame and draw the cavity in 3D, colored by the chemistry around it',
+      'Read the tables of salt bridges and of ligand–receptor hydrogen bonds: a click on a row shows the interaction in 3D',
+    ],
+    youtube: 'CBkafOcpTu0',
+  },
+  {
+    slug: 'landscapes',
+    title: 'Conformational landscapes and the frames of a basin',
+    summary:
+      'A principal component analysis of three ubiquitin replicas is turned into a population landscape, and ' +
+      'the frames of one basin are selected on the plot and exported as a trajectory of their own. The ' +
+      'conformations are then clustered, and the distance fluctuations show which residues move together.',
+    system: 'Ubiquitin · 3 replicas',
+    duration: '2:08',
+    steps: [
+      'Compute the PCA of the Cα atoms over the three replicas; click a point to see its frame',
+      'Turn the projection into a −kT ln P landscape on a 20 × 20 grid',
+      'Select a basin on the plot: its frames become a new trajectory entry, exported as XTC',
+      'Cluster the conformations, look at the representative of each cluster and color the landscape by cluster',
+      'Compute the distance fluctuations of residues 1–70 and draw the coordinated pairs in 3D',
+    ],
+    youtube: '56tiXPvoqx0',
+  },
+];
+
+// The installation videos of the Get page, in the order of its platform cards; the last one is a server
+// without a display.
+export const installVideos: Video[] = [
+  {
+    slug: 'install-windows',
+    title: 'Windows',
+    summary:
+      'The package is unpacked and Molpylot.exe started; the Start menu shortcut and the terminal commands are ' +
+      'added, AmberTools is installed from Help → Components… and an AI client is connected to the MCP server.',
+    duration: '2:20',
+    youtube: 'cVLQbVPe5p8',
+  },
+  {
+    slug: 'install-linux',
+    title: 'Linux',
+    summary:
+      'The package is unpacked, the desktop launcher and the terminal commands are installed, AmberTools is ' +
+      'added from Help → Components… and an AI client is connected to the MCP server.',
+    duration: '1:37',
+    youtube: 'qmgkdyMb-54',
+  },
+  {
+    slug: 'install-macos',
+    title: 'macOS (Apple Silicon)',
+    summary:
+      'First start from the unpacked package, Molpylot added to the Applications folder with its terminal ' +
+      'commands, AmberTools from Help → Components… and an AI client connected to the MCP server.',
+    duration: '1:46',
+    youtube: '2cIxPBSId64',
+  },
+  {
+    slug: 'install-server',
+    title: 'Linux server or cluster',
+    summary:
+      'Without a display, from the terminal: the package is downloaded with curl, the license accepted on the ' +
+      'command line, AmberTools, OpenFE and GPU quantum chemistry added with one command, and the installation ' +
+      'checked with molpylot doctor --server.',
+    duration: '1:20',
+    youtube: 'YAnlp5kdm5I',
+  },
+];

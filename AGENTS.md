@@ -72,7 +72,7 @@ and not with a slogan. No headings such as "From X to Y" or "A that works like B
 |---|---|
 | Version, links, contact address, headline numbers, engines | `src/data/site.ts` |
 | Feature areas (home cards and Features page) | `src/data/features.ts` |
-| Demo videos: titles, steps, YouTube ids | `src/data/videos.ts` |
+| Videos (demos, home, installation): titles, steps, YouTube ids | `src/data/videos.ts` |
 | Gallery of systems | `src/data/gallery.ts`, images in `src/assets/gallery/` |
 | Tutorials list, with times and needs from the manual | `src/data/tutorials.ts` |
 | Teaching page: learn-then-delegate stages, reasons | `src/data/teaching.ts` |
@@ -92,18 +92,27 @@ Internal links and public files go through `url()` of `src/lib/url.ts`.
 
 ## Videos
 
-The videos are on YouTube; the repository holds only their poster images (`src/assets/posters/<slug>.jpg`).
-`videos.ts` has one entry per video: with a `youtube` id the page shows the poster and loads the YouTube
-player (privacy-enhanced domain) after a click; with an empty id it plays `public/videos/<file>`, a local
-copy that is ignored by git and exists only to preview the site. **Do not publish the site with an empty
-`youtube` id**, and never commit a video file.
+All the videos are on YouTube, and a video that is not on YouTube is not on the site. The repository holds only
+their covers, `src/assets/posters/<slug>.png`: the same image the video has on YouTube (1280x720; the originals
+are in `videos/thumbnails/` of the manuscript repository). A page shows the cover as it is, with nothing laid
+over it but the play button, and loads the YouTube player (privacy-enhanced domain) only after a click. Never
+commit a video file.
 
-To add a video: upload it to YouTube, add the entry to `videos.ts`, and save a 1920x1080 frame of it as
-`src/assets/posters/<slug>.jpg`.
+`src/data/videos.ts` has three lists:
 
-The home page opens with `heroVideo` of `videos.ts`: the membrane system built by a language model over MCP.
-It is shown only there; the list of the Demos page (`videos`) keeps the same workflow done by hand. The site has
-no videos of the tutorials.
+- `videos`: the demos of the Demos page, in the order of a project (build the system, run the calculations, read
+  the results);
+- `heroVideo`: the video of the home page, the membrane system built by a language model over MCP; it is also the
+  second entry of `videos`;
+- `installVideos`: the installation videos of the Get page, one per platform and one for a server without a
+  display.
+
+To add a video: take its id and its duration from YouTube, add the entry to the list it belongs to and copy its
+cover as `src/assets/posters/<slug>.png`. Write the title, the summary and the steps in the voice of the site,
+not with the title and the description it has on YouTube. To remove one: delete its entry and its cover, and
+look for its slug in `features.ts` (`demo`), `index.astro` and `teaching.astro`.
+
+The site has no videos of the tutorials.
 
 ## At every release of Molpylot
 

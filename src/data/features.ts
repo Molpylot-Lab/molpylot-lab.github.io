@@ -38,7 +38,6 @@ export const areas: FeatureArea[] = [
       'Bonded models of metal sites: force constants from a quantum Hessian, charges from a capped model of the site',
       'A review of every ligand parameter before it is used',
     ],
-    demo: 'ligand',
   },
   {
     id: 'membranes',
@@ -107,6 +106,7 @@ export const areas: FeatureArea[] = [
       'Replicas analyzed together; click a point of a plot to see its frame',
       'DCD, XTC, TRR, NetCDF and other trajectory formats, read without loading them in memory',
     ],
+    demo: 'plots',
   },
   {
     id: 'visualization',
