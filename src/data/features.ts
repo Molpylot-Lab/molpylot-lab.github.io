@@ -134,8 +134,8 @@ export const areas: FeatureArea[] = [
   },
 ];
 
-// How a language model works with Molpylot. Numbers: manuscript facts for 0.18.2
-// (molpylot.mcp.server profiles, molpylot.mcp.checking, molpylot.mcp.tracking).
+// How a language model works with Molpylot. Numbers: version 1.0.0 (profile_tools() of every profile of
+// molpylot.mcp.server: 80, 127, 142 and 152 tools; molpylot.mcp.checking, molpylot.mcp.tracking).
 export const agentPoints = [
   {
     title: 'The same tools as the menus',

@@ -1,56 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
 import Demo from '../components/Demo.astro';
-import { site } from '../data/site';
+import { packages, site } from '../data/site';
 import { installVideos } from '../data/videos';
 import { url } from '../lib/url';
-
-const platforms = [
-  { name: 'Windows', text: 'A native Windows program. It also runs inside WSL (Ubuntu).' },
-  { name: 'Linux', text: 'Desktops and workstations, and clusters without a display for the long calculations.' },
-  { name: 'macOS', text: 'Apple Silicon Macs.' },
-];
 ---
 
-<Base title="Get Molpylot" description="How to get Molpylot: platforms, release status and license.">
+<Base title="Get Molpylot" description="Download Molpylot for Windows, Linux and macOS: the packages, how to install them, the license and where to report a problem.">
   <div class="page-head">
     <div class="wrap">
       <h1>Get Molpylot</h1>
       <p class="lead">
-        Free for academic and noncommercial use, on Windows, Linux and macOS. The current version is {site.version}.
+        Free for academic and noncommercial use, on Windows, Linux and macOS: one package per platform, which
+        needs no other installation.
       </p>
     </div>
   </div>
 
   <div class="wrap page-body">
-    <p class="notice">
-      <strong>The public release is version 1.0.</strong> Molpylot is in beta with a group of collaborating
-      laboratories. Version 1.0 will be published here, with one package per platform that needs no other
-      installation.
-    </p>
-
-    <div class="platforms" style="margin-top:2rem">
-      {platforms.map((item) => (
+    <div class="platforms">
+      {packages.map((item) => (
         <div class="card">
-          <h3>{item.name}</h3>
+          <h3>{item.platform}</h3>
           <p>{item.text}</p>
-          <p style="margin-top:1.2rem">
-            {site.downloadsUrl ? (
-              <a class="btn btn-primary btn-small" href={site.downloadsUrl}>Download</a>
-            ) : (
-              <span class="btn btn-small" aria-disabled="true">Coming with 1.0</span>
-            )}
-          </p>
+          <p class="get"><a class="btn btn-primary btn-small" href={item.href}>Download</a><span class="size">{item.size}</span></p>
         </div>
       ))}
     </div>
+
+    <p class="notice" style="margin-top:1.5rem">
+      <strong>The packages hold version {site.version}.</strong> Each one carries its own Python and every library it needs, and asks for no administrator rights. Corrections and new functions then reach it as signed code updates, which Molpylot offers when it starts: there is nothing else to download. The checksums of the files are on the <a href={site.downloadsUrl}>release page on GitHub</a>.
+    </p>
 
     <div class="install" id="install">
       <h2>Installation, step by step</h2>
       <p>
         A video for each platform follows the installation from the downloaded package to the first session: unpacking
         it, adding the launcher and the terminal commands, installing AmberTools and connecting an AI client to the
-        MCP server. The fourth is for a server or a cluster, where everything is done from the terminal.
+        MCP server. The fourth is for a server or a cluster, where everything is done from the terminal. The written
+        steps are in the <a href={site.installNotes}>README of the package</a>, with what Windows and macOS ask at the first start.
       </p>
       <div class="install-videos">
         {installVideos.map((video) => (
@@ -66,7 +54,7 @@ const platforms = [
     <div class="prose" style="margin-top:3rem">
       <h2>What you need</h2>
       <ul>
-        <li>A 64-bit computer with Windows, Linux or macOS (Apple Silicon).</li>
+        <li>Windows 10 or 11, Linux on x86-64 (RHEL 8, Ubuntu 20.04 and newer) or macOS 13.3 or newer on Apple Silicon.</li>
         <li>An NVIDIA graphics card speeds up the simulations and the quantum-chemistry steps; it is not required to prepare systems, analyze trajectories or make figures.</li>
         <li>A few GB of disk space. Optional components (AmberTools, OpenFE, GPU quantum chemistry) are added from <strong>Help → Components…</strong> when you need them.</li>
       </ul>

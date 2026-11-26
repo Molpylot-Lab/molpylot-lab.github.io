@@ -1,6 +1,6 @@
 {
- "version": "0.19.1",
- "commit": "48478bad",
+ "version": "1.0.0",
+ "commit": "ada1d73e",
  "tools": 256,
  "toolGroups": 32,
  "figures": 206,
@@ -2299,7 +2299,7 @@
      "level": 2
     },
     {
-     "anchor": "running-a-tutorial-on-your-own-simulations",
+     "anchor": "own-simulations",
      "title": "Running a tutorial on your own simulations",
      "level": 2
     },

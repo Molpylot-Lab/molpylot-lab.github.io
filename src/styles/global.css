@@ -450,6 +450,10 @@ pre .c { color: #8f89bd; }
 
 .platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 @media (max-width: 820px) { .platforms { grid-template-columns: 1fr; } }
+/* the download buttons stand on one line, whatever the length of the text above them */
+.platforms .card { display: flex; flex-direction: column; }
+.platforms .get { margin-top: auto; padding-top: 1.2rem; }
+.platforms .size { margin-left: 0.7rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
 
 /* Get page: the installation videos, two by two */
 .install { margin-top: 3rem; }

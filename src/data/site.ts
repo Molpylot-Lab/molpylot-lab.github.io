@@ -8,9 +8,11 @@ export const site = {
     'Molpylot is a molecular-modeling suite for structure preparation, parameterization, molecular dynamics, ' +
     'free energies, docking and trajectory analysis: a desktop application, an MCP server for language models ' +
     'and a Python library, from one code base.',
-  // CITATION.cff
-  version: '0.19.1',
-  released: '2026-11-20',
+  // The version of the packages (CITATION.cff of the release that published them). Packages are published
+  // only when the first number changes: the versions in between reach an installed Molpylot as code updates,
+  // offered at start-up, and the site does not announce them.
+  version: '1.0.0',
+  released: '2026-11-26',
   author: 'Stefano Motta',
   affiliation: 'University of Milano-Bicocca',
   copyright: 'Università degli Studi di Milano-Bicocca',
@@ -28,11 +30,24 @@ export const site = {
   preprintId: 'bioRxiv 2026.11.24.768932',
   paperAuthors: ['Stefano Motta', 'Anna Ranaudo', 'Lara Callea', 'Gianluca Santini'],
   paperTitle: 'Molpylot: a shared workspace for human–AI collaboration in molecular simulation',
-  // Set when release 1.0 publishes the packages; the Get page shows "coming with 1.0" until then.
-  downloadsUrl: '',
+  // The packages are the files of the latest release of the repository of the releases; its README has the
+  // written steps of the installation.
+  downloadsUrl: 'https://github.com/Molpylot-Lab/releases/releases/latest',
+  installNotes: 'https://github.com/Molpylot-Lab/releases#install',
 };
 
-// molpylot.mcp.server.tools_by_area() and TOOL_GROUPS, version 0.19.1 (the same numbers as src/data/manual.json).
+// The packages of the release: the names and the sizes of its files
+// (gh release view v<version> -R Molpylot-Lab/releases --json assets). What each one runs on is in
+// docs/install/packages-and-updates.md of the Molpylot repository.
+export const packages = [
+  { platform: 'Windows', text: 'Windows 10 and 11, as a native program.', file: 'Molpylot-1.0.0-windows-x64.zip', size: '1.3 GB' },
+  { platform: 'Linux', text: 'Desktops, workstations, servers and clusters with x86-64 processors: RHEL 8, Ubuntu 20.04 and newer.', file: 'Molpylot-1.0.0-linux-x86_64.tar.gz', size: '1.4 GB' },
+  { platform: 'macOS', text: 'macOS 13.3 or newer, on Apple Silicon.', file: 'Molpylot-1.0.0-macos-arm64.tar.gz', size: '0.85 GB' },
+].map((item) => ({ ...item, href: `https://github.com/Molpylot-Lab/releases/releases/download/v${site.version}/${item.file}` }));
+
+// The tools and the areas of the reference of the manual, version 1.0.0 (`tools` and `toolGroups` of
+// src/data/manual.json). molpylot.mcp.server.tools_by_area() counts four more, which belong to the server
+// and not to the catalog of the menus: find_tools, list_jobs, get_job, cancel_job.
 export const stats = [
   { value: '256', label: 'tools in one catalog' },
   { value: '32', label: 'areas, from preparation to figures' },

@@ -116,15 +116,26 @@ The site has no videos of the tutorials.
 
 ## At every release of Molpylot
 
-1. `src/data/site.ts`: `version` and `released` from `CITATION.cff`; the numbers of `stats` from the tool
-   catalog (`molpylot.mcp.server.tools_by_area()`).
+Since 1.0 a release reaches the users in one of two ways (`docs/install/packages-and-updates.md` of the Molpylot
+repository), and the site follows them differently:
+
+- **A release of fixes (`X.Y.Z`) changes nothing here.** It is a code update that an installed Molpylot offers
+  at start-up. The owner's rule: the site does not announce it, and no page names "the current version". The Get
+  page gives the version of the packages, which stays true.
+- **A release with new features (`X.Y.0`)** is a code update too: steps 2 to 4, where the tools, the manual or
+  the features changed. The version of the packages stays.
+- **New packages (`X.0.0`)**: all the steps.
+
+1. `src/data/site.ts`: `version` and `released` from `CITATION.cff`; `packages`, the names and the sizes of
+   the files of the release (`gh release view -R Molpylot-Lab/releases --json assets`). Check that the three
+   download links, `downloadsUrl`, `installNotes` and `issues` answer.
 2. The documentation: from a checkout of the released Molpylot, with its Python environment, run
    `python scripts/sync_manual.py` of this repository. It builds the manual in a temporary folder and rewrites
    `src/manual/`, `src/data/manual.json` and the figures; nothing is written in the Molpylot repository. Do not
    edit the pages of the manual here: correct the sources in `molpylot/manual/src/`.
-3. `src/data/features.ts`: compare with `docs/reference/features.md` and add what the release exposes.
-4. When release 1.0 publishes the packages: set `downloadsUrl` in `site.ts`, and check that `issues` opens for
-   everybody (the repository of the releases is private until then).
+3. The numbers: `stats` in `site.ts` are `tools` and `toolGroups` of `src/data/manual.json` after the sync;
+   the profile sizes of `agentPoints` in `features.ts` are `profile_tools()` of `molpylot.mcp.server`.
+4. `src/data/features.ts`: compare with `docs/reference/features.md` and add what the release exposes.
 5. When the paper is published in a journal: replace the preprint in `site.ts` and on the Paper page.
 
 ## Working on the site
