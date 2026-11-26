@@ -12,7 +12,7 @@ export const reasons = [
   },
   {
     title: 'The long simulations are already run',
-    text: 'The tutorials come with a data package of simulations computed with Molpylot, microseconds of them. A two-hour session analyzes five replicas of 1 µs instead of waiting days for one.',
+    text: 'A data package of simulations computed with Molpylot, microseconds of them, comes with the journal version of the paper: a two-hour session then analyzes five replicas of 1 µs instead of waiting days for one. Until then the tutorials run on simulations of your own.',
   },
   {
     title: 'An ordinary computer is enough',

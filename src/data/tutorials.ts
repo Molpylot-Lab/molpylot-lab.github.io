@@ -13,7 +13,7 @@ export interface Tutorial {
 }
 
 export const tutorials: Tutorial[] = [
-  { n: 0, title: 'About the tutorials and their data', short: 'The tutorial data', text: 'Thirteen small complete projects, 30 to 90 minutes each, with the long simulations already run for you.', minutes: null, needs: 'Reading only', href: 'tutorials/00-tutorial-data/' },
+  { n: 0, title: 'About the tutorials and their data', short: 'The tutorial data', text: 'Thirteen small complete projects, 30 to 90 minutes each. Their long simulations, already run, come in a data package with the journal version of the paper.', minutes: null, needs: 'Reading only', href: 'tutorials/00-tutorial-data/' },
   { n: 1, title: 'Your first simulation', short: 'A first simulation', text: 'Ubiquitin from the Protein Data Bank to a molecular dynamics simulation of your own.', minutes: 45, needs: 'Internet; a GPU makes the short run take minutes', href: 'tutorials/01-first-simulation/' },
   { n: 2, title: 'Importing a trajectory without its water', short: 'Importing trajectories', text: 'A simulation made elsewhere, loaded keeping only the part you need.', minutes: 30, needs: 'No GPU, no internet', href: 'tutorials/02-importing-trajectories/' },
   { n: 3, title: 'Replicas and trajectory analysis', short: 'Replicas and analysis', text: 'Five independent 1 µs simulations of ubiquitin analyzed together.', minutes: 40, needs: 'No GPU, no internet', href: 'tutorials/03-replicas-and-analysis/' },
