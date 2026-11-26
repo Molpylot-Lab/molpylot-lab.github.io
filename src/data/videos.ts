@@ -170,8 +170,8 @@ export const installVideos: Video[] = [
     summary:
       'The package is unpacked and Molpylot.exe started; the Start menu shortcut and the terminal commands are ' +
       'added, AmberTools is installed from Help → Components… and an AI client is connected to the MCP server.',
-    duration: '2:20',
-    youtube: 'cVLQbVPe5p8',
+    duration: '2:18',
+    youtube: 'VP72elwTUBo',
   },
   {
     slug: 'install-linux',
