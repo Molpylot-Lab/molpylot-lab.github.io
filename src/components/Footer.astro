@@ -49,6 +49,10 @@ const years = year > site.copyrightSince ? `${site.copyrightSince}–${year}` : 
           <li><a href={`mailto:${site.contact}`}>{site.contact}</a></li>
         </ul>
         <p class="footer-note">Questions, courses, licenses and collaborations.</p>
+        <h4 class="team-title">The Team</h4>
+        {/* The photo as given (public/team.jpg): not resized, not cropped, not a link (the owner's rule) */}
+        <img class="team-photo" src={url('team.jpg')} alt="The Molpylot team" width="2000" height="1497"
+             loading="lazy" decoding="async" draggable="false" />
       </div>
     </div>
     <p class="legal">

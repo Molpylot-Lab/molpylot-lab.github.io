@@ -471,6 +471,10 @@ pre .c { color: #8f89bd; }
 .site-footer .brand img { filter: brightness(1.35) saturate(1.1); }
 .site-footer .cols { display: grid; grid-template-columns: 1.5fr 0.8fr 1fr 1.1fr; gap: 2.5rem; }
 .site-footer .footer-note { margin-top: 0.6rem; font-size: 0.86rem; }
+.site-footer .team-title { margin-top: 1.5rem; }
+/* the team's photo, small in the corner of the footer: shown whole (no crop) at its own proportions, not a link */
+.site-footer .team-photo { display: block; width: 200px; max-width: 100%; height: auto; margin-top: 0.8rem;
+  border-radius: 6px; user-select: none; }
 .site-footer .wordmark .w-mol { color: #a993f5; }
 .site-footer .wordmark .w-py { color: #fff; }
 .site-footer .wordmark .w-lot { color: #6fd6f0; }
