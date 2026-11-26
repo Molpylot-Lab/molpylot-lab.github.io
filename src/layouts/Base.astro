@@ -34,6 +34,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image" content={new URL(url('og.jpg'), Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#130f2d" />
+    {/* The visit counter (`counter` in site.ts). Its script does not count pages opened from localhost. */}
+    <script is:inline data-goatcounter={site.counter} async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <Header />

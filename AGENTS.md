@@ -115,6 +115,13 @@ look for its slug in `features.ts` (`demo`), `index.astro` and `teaching.astro`.
 
 The site has no videos of the tutorials.
 
+## Privacy
+
+The pages set no cookies and ask nothing of other servers, with two exceptions that the footer names on every
+page: the visit counter (GoatCounter, account `molpylot`, `counter` in `site.ts`: no cookies, no personal data
+kept) and the YouTube player, loaded only after a click on a video. Anything else that contacts another server
+(a font, a script, a map, an embedded page) needs the owner's yes, and the sentence of the footer changes with it.
+
 ## At every release of Molpylot
 
 Since 1.0 a release reaches the users in one of two ways (`docs/install/packages-and-updates.md` of the Molpylot
