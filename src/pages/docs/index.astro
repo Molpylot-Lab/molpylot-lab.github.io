@@ -9,10 +9,10 @@ const chapters = manual.pages.filter((page) => page.kind === 'chapter');
 const lessons = tutorials.filter((item) => item.n > 0).length;
 ---
 
-<Docs description={`The user manual of Molpylot ${manual.version}: its chapters and the reference of every tool.`}>
+<Docs description={"The user manual of Molpylot: its chapters and the reference of every tool."}>
   <h1>Documentation</h1>
   <p class="lead">
-    The user manual of Molpylot {manual.version}: {chapters.length} chapters and the reference of its {manual.tools} tools.
+    The user manual of Molpylot: its chapters and the reference of every tool.
   </p>
   <p>
     It is the manual that comes with the program, where it opens from <span class="menu">Help ▸ User manual</span> or with <kbd>F1</kbd>. To look for something, type a word of a section or the name of a tool in the box of the

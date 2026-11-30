@@ -5,7 +5,7 @@ export const site = {
   name: 'Molpylot',
   tagline: 'A shared workspace for scientists and AI agents in molecular simulation',
   description:
-    'Molpylot is a molecular-modeling suite for structure preparation, parameterization, molecular dynamics, ' +
+    'Molpylot is a molecular modeling suite for structure preparation, parameterization, molecular dynamics, ' +
     'free energies, docking and trajectory analysis: a desktop application, an MCP server for language models ' +
     'and a Python library, from one code base.',
   // The version of the packages (CITATION.cff of the release that published them). Packages are published

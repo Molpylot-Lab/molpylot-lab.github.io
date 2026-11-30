@@ -19,7 +19,7 @@ const { page, previous, next } = Astro.props;
 const body = resolveLinks(bodies[`../../manual/${page.slug}.html`]);
 ---
 
-<Docs slug={page.slug} title={`${page.title} · Manual`} description={`${page.title}: a page of the user manual of Molpylot ${manual.version}.`}>
+<Docs slug={page.slug} title={`${page.title} · Manual`} description={`${page.title}: a page of the user manual of Molpylot.`}>
   <Fragment set:html={body} />
   <nav class="docs-pager" aria-label="Pages of the manual">
     {previous && <a href={url(pagePath(previous.slug))}><span>Previous</span><strong>{previous.title}</strong></a>}

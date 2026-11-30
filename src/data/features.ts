@@ -48,14 +48,14 @@ export const areas: FeatureArea[] = [
       'The lipid library of AmberTools when it is installed',
       'Orientation of the protein in the bilayer, shown in 3D before building',
       'Asymmetric leaflets and lipid mixtures by ratio',
-      'Water models OPC, TIP3P, OPC3, TIP3P-FB, SPC/E and TIP4P-Ew; ions to neutralize and to a concentration',
+      'Water models OPC, TIP3P, OPC3, TIP3P-FB, SPC/E and TIP4P-Ew; ions to neutralize the system and salt at a chosen concentration',
     ],
     demo: 'membrane',
   },
   {
     id: 'md',
     title: 'Molecular dynamics',
-    lead: 'Equilibration and production as one protocol, run here or written as a folder for another machine.',
+    lead: 'Equilibration and production as one protocol, run locally or written as a folder for another machine.',
     points: [
       'Equilibration built stage by stage from published presets: minimizations, heating ramps, restrained NVT and NPT runs',
       'Production with OpenMM, or inputs written for GROMACS and Amber',
@@ -95,7 +95,7 @@ export const areas: FeatureArea[] = [
   },
   {
     id: 'analysis',
-    title: 'Trajectory analysis',
+    title: 'MD trajectory analysis',
     lead: 'More than thirty analyses that run in the background, keep their results with the entry and plot them linked to the 3D view.',
     points: [
       'RMSD, RMSF, radius of gyration, distances, hydrogen bonds, salt and water bridges, SASA, contacts, secondary structure',
@@ -124,12 +124,13 @@ export const areas: FeatureArea[] = [
   {
     id: 'sequences',
     title: 'Sequences, databases and literature',
-    lead: 'Database entries, sequence searches and literature for the structure at hand, mapped on its residues where they apply.',
+    lead: 'Structures, annotations, related sequences and literature from public databases for the protein at hand; functional sites and conservation are shown on its 3D structure.',
     points: [
       'Structures from the Protein Data Bank and models from the AlphaFold database',
       'UniProt entries with their functional sites mapped on the structure',
       'BLAST searches, multiple alignments and conservation colored on the 3D view',
-      'ChEMBL molecules and activities; PubMed searches with abstracts',
+      'ChEMBL molecules and activities',
+      'PubMed searches with abstracts',
     ],
   },
 ];

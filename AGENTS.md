@@ -21,14 +21,19 @@ The audience is computational chemists and structural biologists who have never 
 - **Only what is released.** Nothing frozen, planned or under development: no coarse-grained models,
   ML/MM dynamics, constant-pH dynamics or built-in chat assistant until the program exposes them.
 - **Results of the paper** appear only after the preprint is online, and as the paper states them.
-- **Never name other molecular-modeling or visualization programs**, and never compare Molpylot with them.
+- **Never name other molecular modeling or visualization programs**, and never compare Molpylot with them.
   The open-source engines and libraries Molpylot runs (OpenMM, RDKit, OpenFF, PySCF, AutoDock Vina, OpenFE,
   PLUMED, AmberTools ...) and the public databases it reads are named freely.
 - The license summary on the Get page follows the `README.md` of the Molpylot repository word for word
   in substance. The `LICENSE` file of the program is the text that counts: do not paraphrase it further.
   Where the license is named in short (the footer), the name is "PolyForm Strict License 1.0.0 with additional
   permissions", as in the paper: the PolyForm name alone leaves out what Molpylot adds to it.
+  What the license forbids (distribution, commercial use without an agreement) is in a box of its own on the Get
+  page, above the installation: the owner wants it in sight before the download is used.
 - Plain style: short sentences, no superlatives, no marketing adjectives the program cannot prove.
+- "Molecular modeling" is written without a hyphen, also before a noun ("a molecular modeling suite").
+- The Documentation page names no version of the manual and counts neither its chapters nor its tools: a
+  sentence that has to change at every release does not go there.
 - Undo is not a feature to point out: nearly every program has one. Do not list it among what Molpylot offers.
 - One contact address for every question: `contact` in `site.ts`. Do not add another one. Bugs and suggestions
   go to the issue page of the repository of the releases (`issues` in `site.ts`): the section "Bugs and
