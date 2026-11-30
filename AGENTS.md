@@ -80,6 +80,7 @@ and not with a slogan. No headings such as "From X to Y" or "A that works like B
 | Videos (demos, home, installation): titles, steps, YouTube ids | `src/data/videos.ts` |
 | Gallery of systems | `src/data/gallery.ts`, images in `src/assets/gallery/` |
 | The team's photo, small under *Contact* in the footer | `public/team.jpg` (`src/components/Footer.astro`), the file as the owner gave it: never resized, cropped or made clickable |
+| Google Search Console ownership check | `public/google773f5d5655a20a99.html`, the file Google gave, served at the site's root: never edit, move or remove it (Google checks it again to keep the site verified) |
 | Tutorials list, with times and needs from the manual | `src/data/tutorials.ts` |
 | Teaching page: learn-then-delegate stages, reasons | `src/data/teaching.ts` |
 | The preprint: link, DOI, authors | `src/data/site.ts` |
