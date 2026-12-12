@@ -90,6 +90,8 @@ and not with a slogan. No headings such as "From X to Y" or "A that works like B
 | Where a page of the manual is served (`docs/` or `tutorials/`) and how its links are rewritten | `src/lib/manual.ts` |
 | Pages | `src/pages/*.astro` |
 | Header, footer, video player | `src/components/` |
+| Privacy notice: the data controller, what each service receives | `src/pages/privacy.astro` |
+| The visit counter's script (GoatCounter's, unchanged) | `public/count.js` |
 | All the styling (design tokens at the top) | `src/styles/global.css` |
 
 Text that appears in more than one place lives in `src/data/`: change it there, not in the pages.
@@ -123,10 +125,21 @@ The site has no videos of the tutorials.
 
 ## Privacy
 
-The pages set no cookies and ask nothing of other servers, with two exceptions that the footer names on every
-page: the visit counter (GoatCounter, account `molpylot`, `counter` in `site.ts`: no cookies, no personal data
-kept) and the YouTube player, loaded only after a click on a video. Anything else that contacts another server
-(a font, a script, a map, an embedded page) needs the owner's yes, and the sentence of the footer changes with it.
+The pages set no cookies and ask nothing of other servers, with two exceptions: the visit counter (GoatCounter,
+account `molpylot`, `counter` in `site.ts`: no cookies, no personal data kept) and the YouTube player, loaded only
+after a click on a video. The footer names them on every page and links to the privacy notice
+(`src/pages/privacy.astro`), which says what GitHub Pages, GoatCounter and YouTube receive.
+
+- The counter's script is GoatCounter's `count.js`, served from this site (`public/count.js`): the pages load
+  nothing from GoatCounter's servers, only the count goes there. It is https://gc.zgo.at/count.js as copied on
+  2026-12-12 (ISC license, `sha384-2UjvVpptg4JlEVgJI2PdscrjOjPcil/4F1ZvIMJ81CShQnEDSlPI+l4PfogvTLYi`). Never edit
+  it; to update it, copy that file again (GoatCounter keeps its `/count` endpoint compatible with older copies).
+- The data controller named in the notice is the owner (the owner's decision of 2026-12-12).
+- The notice states only what the services say about themselves: the GitHub Pages documentation and GitHub's
+  privacy statement, GoatCounter's privacy and GDPR pages, Google's privacy policy and YouTube's help on the
+  privacy-enhanced mode. Read them again when you change the notice, and change its date.
+- Anything else that contacts another server (a font, a script, a map, an embedded page) needs the owner's yes,
+  and the footer and the privacy notice change with it.
 
 ## At every release of Molpylot
 
