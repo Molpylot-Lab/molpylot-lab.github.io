@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+// The date of the last change to this notice: change it with the text ("Privacy" in AGENTS.md).
+const updated = '12 December 2026';
+const mail = `mailto:${site.contact}`;
+---
+
+<Base title="Privacy" description="What this site does with the data of its visitors, and what the services it relies on receive.">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Privacy</h1>
+      <p class="lead">
+        What this site does with the data of its visitors, and what the services it relies on receive, as the EU
+        General Data Protection Regulation (GDPR) asks a site to say.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap page-body">
+    <div class="prose">
+      <h2>Who is responsible</h2>
+      <p>
+        The site is run by Dr. {site.author}, the controller of the data described here. For any question about
+        them, write to <a href={mail}>{site.contact}</a>.
+      </p>
+
+      <h2>In short</h2>
+      <ul>
+        <li>The site sets no cookies and stores nothing in your browser.</li>
+        <li>Its pages are served by GitHub Pages, which logs your IP address for security.</li>
+        <li>Visits are counted with GoatCounter, which does not store your IP address.</li>
+        <li>A video connects you to YouTube only when you start it.</li>
+        <li>Nothing else is sent to other servers until you follow a link.</li>
+      </ul>
+
+      <h2>Hosting: GitHub Pages</h2>
+      <p>
+        The site is published on GitHub Pages, a service of GitHub. Every request of your browser carries the IP
+        address of your device: GitHub logs it and stores it for security purposes, whether or not you are signed in
+        to GitHub. GitHub handles these data under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>, and it takes part in the EU-U.S. Data Privacy Framework for the
+        transfers to the United States.
+      </p>
+      <p>Legal basis: the legitimate interest in publishing the site and keeping it secure (Art. 6(1)(f) GDPR).</p>
+
+      <h2>Visit counter: GoatCounter</h2>
+      <p>
+        Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, a service operated from Ireland, with its servers in Finland and Germany. The script that counts is served by this site. At each
+        page view it sends GoatCounter the address and the title of the page, the page you came from and the width of
+        your screen, together with what every browser sends: your IP address, your browser and its language.
+      </p>
+      <p>
+        GoatCounter derives your country from the IP address, and keeps the IP address with your browser in memory
+        for up to eight hours, to tell repeated visits apart. It does not store the IP address, the full
+        identification of your browser or any identifier of you, and it sets no cookies. What it stores are counts
+        (pages, referring pages, browsers and systems, screen widths, countries, languages) that identify no one.
+        See its <a href="https://www.goatcounter.com/help/privacy">privacy policy</a>.
+      </p>
+      <p>Legal basis: the legitimate interest in knowing how much the site is read (Art. 6(1)(f) GDPR).</p>
+
+      <h2>Videos: YouTube</h2>
+      <p>
+        The videos are on YouTube. A page shows only the cover of a video, served by this site. When you start a
+        video, the page loads the YouTube player from youtube-nocookie.com, the privacy-enhanced mode of YouTube:
+        from then on your browser exchanges data with YouTube, starting with your IP address, and Google handles them
+        under its own <a href="https://policies.google.com/privacy">privacy policy</a>. For users in the European
+        Economic Area and Switzerland the controller is Google Ireland Limited. In the privacy-enhanced mode, Google
+        says, the view of an embedded video is not used to personalize your experience of YouTube or the advertising
+        shown to you elsewhere.
+      </p>
+      <p>Legal basis: your choice to start the video (Art. 6(1)(a) GDPR).</p>
+
+      <h2>E-mail</h2>
+      <p>
+        If you write to <a href={mail}>{site.contact}</a>, your address and your message are used only to answer
+        you, and they are kept as long as the exchange needs them.
+      </p>
+      <p>Legal basis: your request and the legitimate interest in answering it (Art. 6(1)(b) and (f) GDPR).</p>
+
+      <h2>Links to other sites</h2>
+      <p>
+        Nothing is sent to the sites this one links to (GitHub for the downloads and the issues, bioRxiv, the
+        University of Milano-Bicocca) until you follow a link. Each of them has its own privacy policy.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You can ask for access to your data, their correction or deletion, a restriction of their processing and
+        their portability, and you can object to a processing based on a legitimate interest (Articles 15 to 21
+        GDPR). A consent can be withdrawn at any time, without effect on what came before. Write to <a href={mail}>{site.contact}</a>. Apart from e-mails, the data described here are held by GitHub, GoatCounter and
+        Google, and you can also turn to them directly.
+      </p>
+      <p>
+        You can lodge a complaint with the Italian data protection authority, the <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>, or with the authority of the country where you live or
+        work.
+      </p>
+      <p>No data are sold or passed to anyone else, and none are used for profiling or automated decisions.</p>
+      <p>Last updated: {updated}.</p>
+    </div>
+  </div>
+</Base>

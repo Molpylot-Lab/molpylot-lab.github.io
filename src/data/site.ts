@@ -22,8 +22,9 @@ export const site = {
   // Where problems and suggestions go: the issues of the repository of the releases, the one everybody can
   // open (the same address as ISSUES in molpylot/gui/report_dialog.py).
   issues: 'https://github.com/Molpylot-Lab/releases/issues',
-  // The visit counter of the site: GoatCounter, account `molpylot`. It sets no cookies and keeps no personal
-  // data; the footer says so on every page (see "Privacy" in AGENTS.md).
+  // The visit counter of the site: GoatCounter, account `molpylot`, its script served from this site
+  // (public/count.js). It sets no cookies and keeps no personal data; the footer says so on every page and the
+  // privacy notice says what it receives (see "Privacy" in AGENTS.md).
   counter: 'https://molpylot.goatcounter.com/count',
   // The one address for every question: courses, licenses, collaborations (COMMERCIAL-LICENSE.md).
   contact: 'stefano.motta@unimib.it',
