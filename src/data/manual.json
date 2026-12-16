@@ -1,9 +1,9 @@
 {
- "version": "1.0.1",
- "commit": "7d7b9d29",
- "tools": 256,
+ "version": "1.1.0",
+ "commit": "f17d726e",
+ "tools": 258,
  "toolGroups": 32,
- "figures": 206,
+ "figures": 207,
  "pages": [
   {
    "slug": "00-welcome",
@@ -360,6 +360,11 @@
      "level": 3
     },
     {
+     "anchor": "delete-frames",
+     "title": "Deleting frames",
+     "level": 3
+    },
+    {
      "anchor": "frame-entries",
      "title": "Frames as new entries",
      "level": 3
@@ -617,6 +622,16 @@
      "anchor": "views-and-states",
      "title": "Views and states",
      "level": 2
+    },
+    {
+     "anchor": "display-rows",
+     "title": "The display as rows",
+     "level": 2
+    },
+    {
+     "anchor": "display-rows-edit",
+     "title": "Editing the rows",
+     "level": 3
     },
     {
      "anchor": "publication-views",
@@ -1638,6 +1653,11 @@
      "anchor": "the-menu-of-a-result",
      "title": "The menu of a result",
      "level": 3
+    },
+    {
+     "anchor": "unlinked-results",
+     "title": "Unlinked results",
+     "level": 3
     }
    ]
   },
@@ -2022,6 +2042,11 @@
     {
      "anchor": "uniprot-search",
      "title": "UniProt",
+     "level": 3
+    },
+    {
+     "anchor": "uniprot-on-structure",
+     "title": "UniProt annotations on the structure",
      "level": 3
     },
     {
@@ -3507,6 +3532,11 @@
      "level": 3
     },
     {
+     "anchor": "tool-copy_display",
+     "title": "Copy an entry's display (or read it as rows and a script)",
+     "level": 3
+    },
+    {
      "anchor": "tool-define_selection",
      "title": "Define named selection",
      "level": 3
@@ -3538,7 +3568,7 @@
     },
     {
      "anchor": "tool-get_entry_history",
-     "title": "History of an entry's calculations",
+     "title": "History of calculations (an entry's or the project's)",
      "level": 3
     },
     {
@@ -3709,6 +3739,11 @@
     {
      "anchor": "tool-delete_states",
      "title": "Delete conformational states",
+     "level": 3
+    },
+    {
+     "anchor": "tool-delete_frames",
+     "title": "Delete trajectory frames",
      "level": 3
     },
     {
