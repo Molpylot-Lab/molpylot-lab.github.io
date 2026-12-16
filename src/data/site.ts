@@ -49,11 +49,11 @@ export const packages = [
   { platform: 'macOS', text: 'macOS 13.3 or newer, on Apple Silicon.', file: 'Molpylot-1.0.0-macos-arm64.tar.gz', size: '0.85 GB' },
 ].map((item) => ({ ...item, href: `https://github.com/Molpylot-Lab/releases/releases/download/v${site.version}/${item.file}` }));
 
-// The tools and the areas of the reference of the manual, version 1.0.0 (`tools` and `toolGroups` of
+// The tools and the areas of the reference of the manual, version 1.1.0 (`tools` and `toolGroups` of
 // src/data/manual.json). molpylot.mcp.server.tools_by_area() counts four more, which belong to the server
 // and not to the catalog of the menus: find_tools, list_jobs, get_job, cancel_job.
 export const stats = [
-  { value: '256', label: 'tools in one catalog' },
+  { value: '258', label: 'tools in one catalog' },
   { value: '32', label: 'areas, from preparation to figures' },
   { value: '3', label: 'ways in: GUI, agent, Python' },
   { value: '3', label: 'platforms: Linux, macOS, Windows' },

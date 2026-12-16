@@ -35,7 +35,8 @@ export const areas: FeatureArea[] = [
       'RESP charges from a quantum-mechanical electrostatic potential (PySCF, on the GPU when there is one), fitted to one or several conformations',
       'A check of the charges against the quantum potential, with extra points for halogen σ-holes',
       'Torsion scans with quantum mechanics and refit of the dihedral terms',
-      'Bonded models of metal sites: force constants from a quantum Hessian, charges from a capped model of the site',
+      'Bonded models of metal sites: force constants from a quantum Hessian, charges from a capped model of the site, '
+      + 'Lennard-Jones parameters of Li and Merz for the water model of the simulation',
       'A review of every ligand parameter before it is used',
     ],
   },
@@ -58,7 +59,7 @@ export const areas: FeatureArea[] = [
     lead: 'Equilibration and production as one protocol, run locally or written as a folder for another machine.',
     points: [
       'Equilibration built stage by stage from published presets: minimizations, heating ramps, restrained NVT and NPT runs',
-      'Production with OpenMM, or inputs written for GROMACS and Amber',
+      'Production with OpenMM, or inputs for GROMACS and Amber that run the same Langevin dynamics',
       'Replicas, checkpoints, restart and extension of a finished run',
       'Jobs for a cluster: a self-contained folder with its entries, parameters, inputs and run script',
       'An audit of the equilibration: temperature, density, energy plateau, RMSD drift',
@@ -103,7 +104,9 @@ export const areas: FeatureArea[] = [
       'Correlation networks, communication paths and distance fluctuations',
       'Membranes: thickness maps, area per lipid, lipid contacts, pore profiles',
       'Cavity volumes, interfaces, alanine scanning',
-      'Replicas analyzed together; click a point of a plot to see its frame',
+      'Replicas analyzed together: their mean, their spread and each one; sets of simulations compared on the residues '
+      + 'they share',
+      'A click on a point of a plot shows its frame in the 3D view',
       'DCD, XTC, TRR, NetCDF and other trajectory formats, read without loading them in memory',
     ],
     demo: 'plots',
@@ -115,6 +118,8 @@ export const areas: FeatureArea[] = [
     points: [
       'Lines, sticks, ball-and-stick, spheres, cartoons and molecular surfaces',
       'A selection language with distances, residues, chains and properties',
+      'How a structure is drawn, listed step by step: each step can be edited or turned off, and the list written as '
+      + 'a Python script or copied to other structures',
       'Labels, distance, angle and dihedral measurements, interaction dashes',
       'A publication look with outlines, and images at any resolution',
       'Movies of trajectories and of camera paths, as MP4 or WebM',
@@ -127,7 +132,7 @@ export const areas: FeatureArea[] = [
     lead: 'Structures, annotations, related sequences and literature from public databases for the protein at hand; functional sites and conservation are shown on its 3D structure.',
     points: [
       'Structures from the Protein Data Bank and models from the AlphaFold database',
-      'UniProt entries with their functional sites mapped on the structure',
+      'UniProt entries with their functional sites mapped on every chain that holds the protein',
       'BLAST searches, multiple alignments and conservation colored on the 3D view',
       'ChEMBL molecules and activities',
       'PubMed searches with abstracts',
@@ -135,8 +140,8 @@ export const areas: FeatureArea[] = [
   },
 ];
 
-// How a language model works with Molpylot. Numbers: version 1.0.0 (profile_tools() of every profile of
-// molpylot.mcp.server: 80, 127, 142 and 152 tools; molpylot.mcp.checking, molpylot.mcp.tracking).
+// How a language model works with Molpylot. Numbers: version 1.1.0 (profile_tools() of every profile of
+// molpylot.mcp.server: 81, 128, 144 and 153 tools; molpylot.mcp.checking, molpylot.mcp.tracking).
 export const agentPoints = [
   {
     title: 'The same tools as the menus',
@@ -144,7 +149,7 @@ export const agentPoints = [
   },
   {
     title: 'Profiles that fit a context window',
-    text: 'Four profiles (essential, simulation, analysis, drug design) offer from 80 to 152 tools; the others are found by searching.',
+    text: 'Four profiles (essential, simulation, analysis, drug design) offer from 81 to 153 tools; the others are found by searching.',
   },
   {
     title: 'Checks before and after',
@@ -152,7 +157,7 @@ export const agentPoints = [
   },
   {
     title: 'A record of who did what',
-    text: 'Every calculation keeps the tool, its arguments and who asked for it: the scientist, or which agent and model.',
+    text: 'Every calculation keeps the tool, its arguments and who asked for it: the scientist, or which agent and model. The history of a project is exported as Markdown or CSV.',
   },
   {
     title: 'Windows filled in for review',
